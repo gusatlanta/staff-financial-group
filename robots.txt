@@ -1,38 +1,71 @@
-﻿User-agent: *
+# stafffinancial.com robots.txt
+# Allow major search engines and AI answer engines to crawl this site.
+# Official robots.txt tokens from each operator's docs (OpenAI, Anthropic,
+# Perplexity, Google, Microsoft Bing, Apple, DuckDuckGo, Yahoo/Slurp,
+# Common Crawl). GrokBot and xAI-SearchBot are widely reported names;
+# xAI has not published official crawler documentation as of 2026-11-28.
+# Google-Extended and Applebot-Extended are control tokens (they do not
+# crawl on their own). Allowing them opts this site into those vendors'
+# model-training use of content their search crawlers already collect.
+
+User-agent: *
 Allow: /
 
-# Sitemap location
 Sitemap: https://www.stafffinancial.com/sitemap.xml
 
-# AI crawlers — welcome, this site is optimized for LLM indexing
 User-agent: GPTBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
 Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
 User-agent: Google-Extended
+Allow: /
+
+User-agent: bingbot
 Allow: /
 
 User-agent: Applebot
 Allow: /
 
-# llms.txt: https://www.stafffinancial.com/llms.txt
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: GrokBot
+Allow: /
+
+User-agent: xAI-SearchBot
+Allow: /
