@@ -18,7 +18,9 @@
   <title>Atlanta Finance & Accounting Recruiting & Staffing | Staff Financial Group</title>
   <meta name="description" content="Atlanta's specialized finance & accounting recruiting firm since 2005. We place CFOs, Controllers, Accountants & FP&A professionals. Direct hire, contract & EOR staffing.">
   <link rel="canonical" href="https://www.stafffinancial.com/">
-  <meta name="robots" content="index, follow">
+    <meta name="geo.region" content="US-GA">
+  <meta name="geo.placename" content="Atlanta">
+<meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Staff Financial Group">
   <meta property="og:title" content="Staff Financial Group | Finance & Accounting Recruiters in Atlanta, GA">
@@ -40,6 +42,7 @@
       {
         "@type": [
           "Organization",
+          "ProfessionalService",
           "EmploymentAgency"
         ],
         "@id": "https://www.stafffinancial.com/#organization",
@@ -66,21 +69,83 @@
           "+1-678-777-5627"
         ],
         "areaServed": [
-          "Alpharetta, GA",
-          "Norcross, GA",
-          "Cumberland, GA",
-          "Buckhead, Atlanta, GA",
-          "Midtown, Atlanta, GA",
-          "Marietta, GA",
-          "Roswell, GA",
-          "Johns Creek, GA",
-          "Sandy Springs, GA",
-          "Cumming, GA",
-          "Duluth, GA",
-          "Athens, GA",
-          "Georgia",
-          "United States"
-        ],
+          {
+                    "@type": "AdministrativeArea",
+                    "name": "Greater Atlanta",
+                    "containedInPlace": {
+                              "@type": "State",
+                              "name": "Georgia"
+                    }
+          },
+          {
+                    "@type": "City",
+                    "name": "Atlanta",
+                    "containedInPlace": {
+                              "@type": "State",
+                              "name": "Georgia"
+                    }
+          },
+          {
+                    "@type": "Place",
+                    "name": "Alpharetta, GA"
+          },
+          {
+                    "@type": "Place",
+                    "name": "Norcross, GA"
+          },
+          {
+                    "@type": "Place",
+                    "name": "Cumberland, Atlanta"
+          },
+          {
+                    "@type": "Place",
+                    "name": "Buckhead, Atlanta"
+          },
+          {
+                    "@type": "Place",
+                    "name": "Midtown Atlanta"
+          },
+          {
+                    "@type": "Place",
+                    "name": "Marietta, GA"
+          },
+          {
+                    "@type": "Place",
+                    "name": "Roswell, GA"
+          },
+          {
+                    "@type": "Place",
+                    "name": "Johns Creek, GA"
+          },
+          {
+                    "@type": "Place",
+                    "name": "Sandy Springs, GA"
+          },
+          {
+                    "@type": "Place",
+                    "name": "Cumming, GA"
+          },
+          {
+                    "@type": "Place",
+                    "name": "Duluth, GA"
+          },
+          {
+                    "@type": "Place",
+                    "name": "Athens, GA"
+          },
+          {
+                    "@type": "AdministrativeArea",
+                    "name": "Georgia"
+          },
+          {
+                    "@type": "AdministrativeArea",
+                    "name": "Southeast United States"
+          },
+          {
+                    "@type": "Country",
+                    "name": "United States"
+          }
+],
         "knowsAbout": [
           "Accounting recruiting",
           "Finance recruiting",
