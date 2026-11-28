@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <script>/* SFG_DOMAIN_REDIRECT_v1: stafffinancialgroup.com serves these pages but isn't on the human-check key; send visitors to the same page on stafffinancial.com */ if (/(^|\.)stafffinancialgroup\.com$/i.test(location.hostname)) location.replace('https://www.stafffinancial.com' + location.pathname + location.search + location.hash);</script>
@@ -300,12 +300,13 @@
   color: #fff;
 }
 .ps-points,
-.ps-fine {
+.ps-fine,
+.ps-subhead {
   margin: 0.55rem 0 0;
   max-width: 40rem;
   font-family: var(--font-body);
-  font-size: 1.02rem;
-  line-height: 1.45;
+  font-size: 1.08rem;
+  line-height: 1.5;
   color: rgba(255, 255, 255, 0.86);
 }
 .ps-bonus {
@@ -314,6 +315,32 @@
   font-size: 1.05rem;
   font-weight: 600;
   color: #fff;
+}
+.ps-bullets {
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  max-width: 36rem;
+  text-align: left;
+}
+.ps-bullets li {
+  position: relative;
+  padding: 0.35rem 0 0.35rem 1.35rem;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.9);
+}
+.ps-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.85em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8EC8E6;
+  transform: translateY(-50%);
 }
 .ps-actions {
   display: flex;
@@ -354,7 +381,7 @@
 }
 @media (max-width: 640px) {
   .ps-banner { padding: 32px 0 36px; }
-  .ps-points, .ps-fine, .ps-bonus { font-size: 0.98rem; }
+  .ps-points, .ps-fine, .ps-bonus, .ps-subhead, .ps-bullets { font-size: 0.98rem; }
   .ps-actions { flex-direction: column; align-items: stretch; width: 100%; }
   .ps-btn, .ps-sample { width: 100%; }
   .ps-sample { padding: 4px 0; }
@@ -450,9 +477,9 @@
   </div>
 </nav>
 
-<section class="ps-banner" aria-label="HireSmart">
+<section class="ps-banner" aria-label="For hiring managers">
   <div class="container ps-banner-inner">
-    <a href="/hiresmart.html" class="brand brand--light" aria-label="Staff Financial Group, HireSmart">
+    <a href="index.html" class="brand brand--light" aria-label="Staff Financial Group">
       <img src="img/sfg-mark.png" alt="" class="brand-mark" width="38" height="45">
       <span class="brand-text">
         <span class="brand-name">StaffFinancial</span>
@@ -461,14 +488,15 @@
       </span>
     </a>
     <p class="ps-eyebrow">FOR HIRING MANAGERS</p>
-    <h2>Watch your next hire first.</h2>
-    <p class="ps-price">HireSmart: $995/month on a 12-month membership</p>
-    <p class="ps-points">Ranked shortlists · Up to 3 active searches · Temp-to-Hire &amp; Payrolling</p>
-    <p class="ps-bonus">Bonus: Your own AI recruiting assistant for 3 of your team</p>
-    <p class="ps-fine">Finds candidates 24/7 · No placement fee on hires you make with it</p>
+    <h2>An empty finance seat costs you every week it stays open.</h2>
+    <p class="ps-subhead">We fill accounting and finance jobs so the close, the audit, and the team don't keep waiting on a hire.</p>
+    <ul class="ps-bullets">
+      <li>A controller or accountant resigns and the work piles up on everyone else</li>
+      <li>A weak hire is already in the seat, and the team is paying for it</li>
+      <li>Busy season is coming and you still have gaps</li>
+    </ul>
     <div class="ps-actions">
-      <a class="ps-btn" href="/hiresmart.html">Start for Free</a>
-      <a class="ps-sample" href="/hiresmart.html#how-it-works">See a sample search</a>
+      <a class="ps-btn" href="opt-in.html">Get Started</a>
     </div>
   </div>
 </section>
