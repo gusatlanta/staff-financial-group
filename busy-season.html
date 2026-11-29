@@ -381,7 +381,7 @@
     footer.site a { color: #C9E6F5; text-decoration: none; }
     footer.site a:hover { text-decoration: underline; color: var(--white); }
 
-    /* BUSY_OPTIN_v1: opt-in form, blinded résumé search, tax pros scrolling across the bottom */
+    /* BUSY_OPTIN_v1: opt-in form, candidate preview search, tax pros scrolling across the bottom */
     section { scroll-margin-top: var(--header-h); }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
     .find-box { max-width: 760px; margin: 32px auto 0; }
@@ -567,7 +567,7 @@
         <div class="section-head center" style="margin-bottom:0;">
           <p class="eyebrow">Search tax résumés</p>
           <h2>Tell us what you need</h2>
-          <p class="section-intro">Type the role, returns, or software you need. Matching tax professionals show up below as blinded résumés: no names, employers, or schools. Request the ones you want.</p>
+          <p class="section-intro">Type the role, returns, or software you need. Matching tax professionals show up below as candidate previews: no names, employers, or schools. Request the ones you want.</p>
         </div>
         <form class="find-box" id="findForm" role="search">
           <div class="find-row">
@@ -799,13 +799,13 @@
 
   <script src="js/human-check.js"></script>
   <script>
-  /* BUSY_OPTIN_v1 (Gus 11-15): opt-in form, "tell us what you need" search over blinded tax résumés,
+  /* BUSY_OPTIN_v1 (Gus 11-15): opt-in form, "tell us what you need" search over candidate previews,
      Request résumé, and tax pros scrolling across the bottom bar. Feeds from 100xrecruiting.com. */
   (function () {
     /* all=1 = the whole tax bench (TAX_FEED_ALL_v1 on 100X); an older 100X ignores it and sends its top 48 */
     var TAX_API = "https://100xrecruiting.com/api/public/tax-candidates?all=1&limit=48";
     /* Confidential: a card only links to a résumé through the first-click link, which is always
-       blinded with the video off. Any other link is left off the page. */
+       hiding the name and leaving the video off. Any other link is left off the page. */
     var safeUrl = function (u) { return /\/api\/public\/tax-candidates\/\d+\/resume$/.test(u || "") ? u : ""; };
     var INQUIRY_API = "https://100xrecruiting.com/api/public/inquiry";
     var PAGE = 6;

@@ -16,19 +16,19 @@
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
   <link rel="apple-touch-icon" href="img/favicon-180.png">
   <title>Atlanta Finance & Accounting Temp and Contract Talent | Staff Financial Group</title>
-  <meta name="description" content="Browse blinded finance & accounting contractor profiles available in Atlanta. Search CFO, Controller, CPA & Accountant temp talent. Submit a request and our EOR handles payroll, taxes & compliance.">
+  <meta name="description" content="Browse candidate previews of finance and accounting contractors available in Atlanta. Search CFO, Controller, CPA & Accountant temp talent. Submit a request and our EOR handles payroll, taxes & compliance.">
   <link rel="canonical" href="https://www.stafffinancial.com/temps.html">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Staff Financial Group">
-  <meta property="og:title" content="Hire Finance & Accounting Contractors | Blinded Temp Profiles | Staff Financial Group">
-  <meta property="og:description" content="Browse blinded finance & accounting contractor profiles in Atlanta. CFO, Controller, CPA & Accountant temp talent. EOR handles payroll & compliance.">
+  <meta property="og:title" content="Hire Finance & Accounting Contractors | Candidate Previews | Staff Financial Group">
+  <meta property="og:description" content="Browse candidate previews of finance and accounting contractors in Atlanta. CFO, Controller, CPA & Accountant temp talent. EOR handles payroll & compliance.">
   <meta property="og:url" content="https://www.stafffinancial.com/temps.html">
   <meta property="og:image" content="https://www.stafffinancial.com/img/logo-badge.png">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hire Finance & Accounting Contractors Atlanta | Staff Financial Group">
-  <meta name="twitter:description" content="Browse blinded contractor profiles for CFO, Controller, CPA, Accountant & more. EOR back-office included. Staff Financial Group, Atlanta.">
+  <meta name="twitter:description" content="Browse candidate previews for CFO, Controller, CPA, Accountant, and more. EOR back-office included. Staff Financial Group, Atlanta.">
   <meta name="twitter:image" content="https://www.stafffinancial.com/img/logo-badge.png">
   <meta name="theme-color" content="#0c1f47">
   <script type="application/ld+json">
@@ -47,7 +47,7 @@
         "serviceType": "Contract and Temporary Finance Staffing",
         "provider": { "@type": "Organization", "@id": "https://www.stafffinancial.com/#organization" },
         "name": "Contract & Temp Finance Staffing with EOR Back-Office",
-        "description": "Browse available finance and accounting contractors in Atlanta through Staff Financial Group. All profiles are blinded. We act as Employer of Record — handling payroll, taxes, workers compensation, and W-2 compliance. Roles include Interim CFO, Interim Controller, Contract Accountant, temp-to-hire Financial Analyst, ERP implementation support, and month-end close support.",
+        "description": "Browse available finance and accounting contractors in Atlanta through Staff Financial Group. Every profile is a candidate preview. We act as Employer of Record — handling payroll, taxes, workers compensation, and W-2 compliance. Roles include Interim CFO, Interim Controller, Contract Accountant, temp-to-hire Financial Analyst, ERP implementation support, and month-end close support.",
         "areaServed": { "@type": "State", "name": "Georgia" }
       }
     ]
@@ -377,7 +377,7 @@ document.getElementById('navToggle').addEventListener('click',function(){documen
   <div class="container">
     <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Find Talent</div>
     <h1>Available Finance &amp; Accounting Talent</h1>
-    <p>Real-time, blinded profiles from our active candidate pool. Search by title, skills, or location — then request a resume or a temp in one click.</p>
+    <p>Real-time candidate previews from our active candidate pool. Search by title, skills, or location — then request a resume or a temp in one click.</p>
   </div>
 </section>
 
@@ -393,7 +393,7 @@ document.getElementById('navToggle').addEventListener('click',function(){documen
 
     <!-- ── Temp Hotlist Tab ─────────────────────── -->
     <div id="tab-hotlist" class="tab-panel active">
-      <p style="color:var(--text-muted);margin-bottom:24px;font-size:.93rem;">These professionals have flagged themselves as actively available for temp or contract assignments. All profiles are blinded — no names or contact details are shown. Click <strong>Request</strong> to connect through our team.</p>
+      <p style="color:var(--text-muted);margin-bottom:24px;font-size:.93rem;">These professionals have flagged themselves as actively available for temp or contract assignments. Every profile is a candidate preview — no names or contact details are shown. Click <strong>Request</strong> to connect through our team.</p>
 
       <!-- Hotlist search bar -->
       <div class="search-bar-wrap">
@@ -425,7 +425,7 @@ document.getElementById('navToggle').addEventListener('click',function(){documen
 
     <!-- ── Search All Tab ─────────────────────── -->
     <div id="tab-search" class="tab-panel">
-      <p style="color:var(--text-muted);margin-bottom:24px;font-size:.93rem;">Search our full database of finance and accounting professionals. All profiles are blinded. Request a résumé and our team will reach out within one business day.</p>
+      <p style="color:var(--text-muted);margin-bottom:24px;font-size:.93rem;">Search our full database of finance and accounting professionals. Every profile is a candidate preview. Request a résumé and our team will reach out within one business day.</p>
 
       <!-- Search bar -->
       <div class="search-bar-wrap">
@@ -725,7 +725,7 @@ function renderPagination() {
 function openModal(cand, reqType) {
   document.getElementById('modal-cand-title').textContent = cand.title || 'Finance Professional';
   const meta = [cand.location && cand.location, cand.years && `${cand.years} exp`].filter(Boolean).join(' · ');
-  document.getElementById('modal-cand-meta').textContent = (reqType === 'temp_request' ? 'Request this temp — ' : 'Request résumé — ') + (meta || 'Blinded candidate');
+  document.getElementById('modal-cand-meta').textContent = (reqType === 'temp_request' ? 'Request this temp — ' : 'Request résumé — ') + (meta || 'Candidate preview');
   document.getElementById('req-cid').value  = cand.id || '';
   document.getElementById('req-type').value = reqType;
   document.getElementById('req-success').style.display = 'none';

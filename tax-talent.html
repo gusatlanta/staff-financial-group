@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
   <link rel="apple-touch-icon" href="img/favicon-180.png">
   <title>Tax Talent Available Now | Staff Financial Group</title>
-  <meta name="description" content="Tax professionals available now - CPAs, EAs, tax seniors and managers, remote and local. Blinded profiles built from each candidate's tax application: years in tax, return types, specialties and software.">
+  <meta name="description" content="Tax professionals available now - CPAs, EAs, tax seniors and managers, remote and local. Candidate previews built from each candidate's tax application: years in tax, return types, specialties and software.">
   <link rel="canonical" href="https://www.stafffinancial.com/tax-talent.html">
   <link rel="stylesheet" href="css/styles.css">
   <style>
@@ -362,7 +362,7 @@ function card(c) {
     + (c.review_level ? '<div class="tax-k">Review</div><div class="tax-v">' + esc(c.review_level) + "</div>" : "")
     + (sws.length ? '<div class="tax-k">Software</div><div class="tax-v">' + esc(sws.join(" · ")) + "</div>" : "")
     + ((c.clients || []).length ? '<div class="tax-k">Clients</div><div class="tax-v">' + esc(c.clients.join(", ")) + "</div>" : "")
-    + '<div class="tax-foot">' + (c.share_url ? '<a href="' + esc(c.share_url) + '" target="_blank" rel="noopener">View blinded profile →</a>' : "")
+    + '<div class="tax-foot">' + (c.share_url ? '<a href="' + esc(c.share_url) + '" target="_blank" rel="noopener">Preview candidate →</a>' : "")
     + '<button class="tax-req" onclick="openModal(' + Number(c.id) + ', \'' + esc(c.title).replace(/'/g, "&#39;") + '\')">Request this candidate</button></div></div>';
 }
 function drawTax() {
