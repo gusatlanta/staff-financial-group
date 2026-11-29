@@ -1,0 +1,379 @@
+{
+  "atlanta": {
+    "duties": [
+      "This Atlanta page is for an audit manager, and it covers two backgrounds that employers keep mixing up. One is internal audit inside a company: plan the work, pull samples, test controls, review workpapers, talk with the people who own the process, and write a finding a controller can act on. The other is a person who has managed external-audit fieldwork and can bring that review discipline into a company or into a firm's field team. A staff auditor who only prepares tests is a different search. Do not retitle that seat and expect this page to fill it.",
+      "Downtown and Midtown give the work a local shape. Professional services firms, distributors, and healthcare operators do not share one control set. A services firm cares about time, billing, and who can change a bill. A distributor cares about inventory and credits. A healthcare operator cares about department results and cash from payers. SOX may sit in one of those files. It is not the definition of the hire. An operational finding can matter more than a control narrative written only for a checklist.",
+      "Say which background you will actually accept. A company that wants an internal manager to live with process owners all year is not the same request as a firm that needs someone who has already run fieldwork. Both can be right. Posting them as one blur brings candidates who have done a piece of each and owned neither."
+    ],
+    "skills": [
+      "Planning is the first screen. Can they say what they will not test, and why, before they talk about sample size? Sampling is the second. A sample that cannot be explained to a controller is a hobby. Testing controls is the third, including the difference between a control that exists on paper and a control they saw operate. Review of workpapers is the fourth. Their notes should change the next draft, not decorate it.",
+      "Conversation with process owners is the fifth skill, and it is where intown searches are won or lost. A distribution supervisor and a clinic manager will not sit through a lecture. The audit manager has to leave with facts and with a relationship that still works on Monday. Writing is the sixth. The finding needs a cause, an effect, and a next step a controller can assign. A long memo with no owner is not a finding.",
+      "Ask who signed the review note on the last two files. People who have only been reviewed, and have never reviewed, belong on a staff search. Years in a title do not replace that signature."
+    ],
+    "software": [
+      "Workpapers and a spreadsheet carry most of this job. Some departments add an audit management package. Some firms have a standard file structure the manager must keep. None of that is an Atlanta platform we can assume. A healthcare internal audit shop and a professional services firm a few blocks away will not document the same way. Excel still shows up when a sample has to be tied back to a source report.",
+      "We ask what they personally reviewed in the file, not which logo they can log into. If your package is mandated, name it. If the real file is a binder of sheets, say that too. A candidate who can only work inside one branded tool, and cannot show a sample in a spreadsheet, will struggle when the process owner exports something ugly."
+    ],
+    "pay": [
+      "The pay line on the public 2027 Salary Guide is labeled Audit (all levels). The median desired base on that line is $110K. It comes from 805 questionnaires collected from January through October 2026, and the field was desired base. The label means every audit level sits in one figure. It is not an audit-manager-only wage. We will not invent a manager premium and place it beside the table.",
+      "Use $110K as the middle of what people across audit levels asked. Your offer for a true manager seat can be higher or lower than that middle. The guide will not make that choice for you, and it does not print a high and a low. Tell us the base. A 2026 ask is not the salary of the last person who held a manager title in your building."
+    ],
+    "hiring": [
+      "Fieldwork and close-adjacent testing still pull people into downtown and Midtown rooms. MARTA reaches some of those buildings. A deck is part of the week for many others. If process owners will only meet in person, say which weeks. A plan that pretends every interview can be a call, and then demands a badge during testing, will lose the candidate who scheduled the month.",
+      "Direct Hire fits an internal manager you want through the next annual plan. Contract fits a finite testing push, a vacancy during fieldwork, or coverage while the Direct Hire search runs. Tell us internal or fieldwork management, whether SOX is even in scope, and who the findings must persuade. The people introduced to you have names."
+    ],
+    "faqs": [
+      {
+        "q": "Is this internal audit or external fieldwork?",
+        "a": "It can be either, and you should pick. Internal means a company program: plan, sample, test, review, and a finding a controller can use. Fieldwork management means this person has already run an external team. Name the one you need."
+      },
+      {
+        "q": "Will you send staff auditors for this title?",
+        "a": "No. Someone who only prepares tests is a different search. This seat reviews workpapers and owns the finding. A longer title on a staff resume does not close that gap."
+      },
+      {
+        "q": "Is the job limited to SOX?",
+        "a": "No. SOX can be part of a file downtown. Operational and financial controls in services, distribution, and healthcare are often the real work. Say what is actually on the plan."
+      },
+      {
+        "q": "Why is the pay figure not a manager rate?",
+        "a": "The guide line is Audit (all levels), and the median desired base is $110K, from 805 questionnaires gathered January through October 2026. Every level is in that median. There is no manager premium to quote."
+      },
+      {
+        "q": "What should the opening note contain?",
+        "a": "Internal or fieldwork, the processes in scope, whether SOX is included, days in the building, and Direct Hire or a contract push. Add the base you can pay and who must act on the findings."
+      }
+    ]
+  },
+  "alpharetta": {
+    "duties": [
+      "Audit manager searches along GA-400 usually sit inside software and payments companies, or they sit with people who have managed fieldwork and now want that kind of company. The internal version plans the year, selects samples, tests controls, reviews the workpapers, and spends real time with process owners in product, finance, and operations. The written product is a finding the controller can use the next week, not a speech. The fieldwork version has already directed a team on client work and can review seniors without rewriting every page.",
+      "Windward and the rest of this corridor add multi-entity noise. Revenue controls, change controls, and access around a payments platform show up more often than a binder whose only purpose is SOX. SOX can exist. It is not the page. A company with three entities can need a manager who sees how a control breaks across all three, not a tester who repeats one script.",
+      "Do not advertise a staff seat with a manager label because the team is small. If nobody reviews the workpapers except the candidate, say that. If a senior already prepares and this hire reviews, say that too. Those are different jobs, and the second one is the one this page is for."
+    ],
+    "skills": [
+      "Start with a control they have killed. Which change-management step failed, what the sample showed, and what the owner of the process did afterward. Payments companies need someone who can talk about reconciliations and access without turning the interview into a product demo. Software companies need someone who can separate a revenue control from a story about growth.",
+      "Review skill is non-negotiable. Ask for a note they left on another person's workpaper that changed the conclusion. People who have only cleared review notes written to them are staff, however senior the email signature looks. Planning skill is the partner to that: what they dropped from the plan when the company added an entity and the hours did not grow.",
+      "Writing for a controller in a software company has to be short. A finding that needs a translator will sit in a folder. We ask for the last finding that actually changed a process, and for the sentence the process owner agreed was fair."
+    ],
+    "software": [
+      "Documentation here is a mix. Workpapers in a firm style, a spreadsheet sample, and sometimes a lightweight audit tool the company bought and half adopted. The brand on the file is not the point. For audit, the question is whether a sample can be reperformed. No package is standard for Alpharetta. A payments firm and a software firm on the same parkway can document testing in completely different places, including a shared drive that has no brand at all.",
+      "We ask whether they can tie a sample back to the system of record without a specialist sitting beside them the whole time. If your evidence lives in a ticketing tool plus a ledger export, say so. Candidates should be screened on that evidence, not on a logo from a previous firm."
+    ],
+    "pay": [
+      "All levels of audit share one median desired base, and that median is $110K. Eight hundred five questionnaires, answered from the opening of 2026 through October, are the source. The 2027 guide is where it was published, under a line that means the whole audit population rather than managers alone. An audit manager does not get a separate premium in that guide. We will not type one.",
+      "A GA-400 manager who owns a multi-entity plan may be a harder search than a narrow testing role. You can price the offer to match the chair. You cannot pretend the guide already did. Tell us the base. The statistic is a 2026 ask across all audit levels, not a manager quote from a north Fulton offer letter."
+    ],
+    "hiring": [
+      "Say how many days testing happens in a Windward or other GA-400 office, and how many conversations with process owners must be in the room. People driving from Roswell or Milton already accepted the corridor. They did not accept a surprise daily badge in a distant tower during a testing month. State the rule before the first meeting.",
+      "Direct Hire is the right path when this person should own the next annual audit plan. Contract is the right path for a defined testing window, a system launch, or a gap while you hire. Send the processes, whether the background you want is internal or fieldwork leadership, and whether SOX is even on the calendar. Names stay on the people we introduce."
+    ],
+    "faqs": [
+      {
+        "q": "Software company or payments company. Same audit manager?",
+        "a": "Same title, different controls. Revenue and change controls dominate in software. Settlement, access, and reconciliations show up in payments. Multi-entity issues hit both. Tell us which file is real so the examples in the interview match."
+      },
+      {
+        "q": "Can a senior who wants to be a manager qualify?",
+        "a": "Only if they have already reviewed someone else's workpapers and planned work, or have managed fieldwork. Wanting the title is not the seat. Staff preparation, however fast, stays on a different search."
+      },
+      {
+        "q": "Is SOX the main calendar up GA-400?",
+        "a": "Often it is not. Change management, access, and revenue controls fill the year at many of these companies. If SOX is truly the core, say so. We will not assume a checklist is the whole plan."
+      },
+      {
+        "q": "Does the guide pay managers more than other audit levels?",
+        "a": "It does not say. All levels share one median desired base of $110K, from questionnaires answered from the opening of 2026 through October and printed in the 2027 guide. No manager premium is published."
+      },
+      {
+        "q": "What do you need before you talk to anyone?",
+        "a": "The processes, internal versus fieldwork leadership, days in the office during testing, SOX or not, and Direct Hire versus a contract window. The base you can pay belongs there too."
+      }
+    ]
+  },
+  "marietta": {
+    "duties": [
+      "Along I-75 an audit manager is often the person who can stand in a plant or on a job and still write something an owner will read. The work is planning, sampling, testing controls, reviewing workpapers, and talking with process owners who may be a superintendent, a buyer, or a warehouse lead. The finding has to be something an owner or a controller can do something about. People who have managed external-audit fieldwork at operating companies belong on this page too. A staff auditor executing a program someone else designed does not.",
+      "Job cost, inventory, purchasing, and payroll controls show up here because the business is built on them. SOX may be absent entirely. The page is not a SOX page. A missing receiving control that leaks margin is a real finding. So is a job-cost approval that exists only in a story. Construction adds another version of the same idea: hours and cost codes that do not match what the field did.",
+      "Say whether you want an internal manager who will stay, or someone whose proof is a stack of fieldwork they have already led. Owners sometimes want the second and describe the first. We will ask until those match. A blended ad wastes the people who are actually good at one of them."
+    ],
+    "skills": [
+      "The screen is whether they can test a control that lives on a shop floor without embarrassing the person who runs it. Ask about an inventory count, a three-way match, or a job-cost approval they sampled. What failed. What the process owner said. What changed afterward. A candidate who can only describe a conference-room control will struggle when the evidence is a stack of tickets and a skeptical supervisor.",
+      "Review still matters when the team is one senior and a manager. Notes have to be usable by that senior the next morning. Planning has to respect a plant that will not stop for an audit. Fieldwork managers from outside firms are useful when they have already directed testing in this kind of operation, not only in a clean corporate headquarters.",
+      "Writing for an owner is a separate test. Short, numeric, and fair. A finding that sounds like a textbook will be ignored, and a finding that blames a person instead of a broken step will poison the next visit. We ask for both the words and the result."
+    ],
+    "software": [
+      "Evidence in these companies is often an export, a scanned ticket, and a workbook. Some plants have an audit module nobody loves. Some owners still want a paper sample they can flip through. The ledger logo is not an audit tool, and there is no Marietta standard for how findings are filed. The manager has to be fluent in the evidence the business actually keeps.",
+      "We ask them to show how a sample tied to a job or to a receiving log. If your only system of record is the ERP the plant argues with, say that. A person who needs a polished audit suite before they can test anything will not last the first inventory week."
+    ],
+    "pay": [
+      "Cite $110K with the label attached. The salary guide for 2027 prints a median desired base for Audit covering all levels, built from 805 questionnaires in the first ten months of 2026. Staff, seniors, and managers are in that one bucket. Do not lift a manager-only salary out of it. Do not add a premium the guide left blank. The field on the forms was desired base, and the result is a median, not a quote for your plant.",
+      "An owner can still decide the offer based on whether this person will lead fieldwork or stand up an internal plan alone. That decision is not in the table. Tell us the base that is real. What audit candidates asked for, across all levels, is not the wage of the last consultant who walked the floor for a month."
+    ],
+    "hiring": [
+      "Testing at a plant or a job trailer is usually on site. Candidates who live with I-75 understand that. They did not agree to a daily connector drive so a meeting could have been a call. If the owner wants the kickoff in the building and the sample work in the warehouse, say both. A hybrid story that dies when the count starts will not survive the project.",
+      "Direct Hire fits a manager who should still be here for the next physical inventory. Contract fits a single count, a controls cleanup, or the gap before that Direct Hire starts. Send the processes, especially job cost or inventory if those are the pain, and say whether SOX is even relevant. Introductions are named."
+    ],
+    "faqs": [
+      {
+        "q": "Can this audit manager work a plant or a job site?",
+        "a": "That is often the point. Samples in inventory, purchasing, and job cost require time with the people who run those steps. A conference-room-only background will show itself quickly. Say if the floor is in scope."
+      },
+      {
+        "q": "We have no SOX program. Is the search still real?",
+        "a": "Yes. This page is not a SOX page. Operating controls around cost, inventory, and approvals are enough to justify a manager. Say that plainly so we do not screen for a checklist you do not have."
+      },
+      {
+        "q": "Who should not be submitted?",
+        "a": "A staff auditor who carries out steps someone else planned. This hire plans, reviews workpapers, talks with process owners, and writes a finding an owner can use. Preparation alone is a different seat."
+      },
+      {
+        "q": "Is $110K the manager wage?",
+        "a": "No. The salary guide for 2027 shows $110K as the median desired base for Audit, all levels, from 805 questionnaires in the first ten months of 2026. Managers are inside the bucket. They do not have a private line."
+      },
+      {
+        "q": "What do owners need to send?",
+        "a": "The painful processes, whether the person is internal or a fieldwork lead, on-site expectations, and Direct Hire or a contract for one project. Include the base and who will read the findings."
+      }
+    ]
+  },
+  "sandy-springs": {
+    "duties": [
+      "Perimeter headquarters, hospitals, and insurers hire audit managers for a program, not for a single checklist. The internal seat plans work across functions, samples, tests controls, reviews workpapers, and spends time with process owners in operations, finance, and compliance. Findings have to be specific enough that a controller can assign them. The other seat is someone who has run external audit fieldwork and might join a company program or keep leading field teams. Calling a staff tester a manager because the roster is large does not make it this search.",
+      "A hospital and an insurer do not fail in the same place. Clinical operations, revenue from payers, claims handling, and access to systems create different tests. A regional headquarters may be auditing a control that a home office designed. SOX can be one chapter. It is not the book. If your plan is mostly operational, say so. If it is mostly financial-statement support, say that instead.",
+      "Scale changes the review load. A manager here may have seniors in the file every week. The duty is still review, not hero testing. Write the team size. A posting that hides three seniors will attract someone who wants to test alone, and a posting that invents a team will attract someone who will not pick up a sample."
+    ],
+    "skills": [
+      "We listen for sampling judgment at volume. How they choose what to test when the population is a large claims file or a month of hospital charges. How they know a control operated, not merely that a policy exists. How their review notes teach a senior without redoing the workpaper. How they talk to a process owner who is defensive and busy, which is the normal condition in a hospital and in an insurer.",
+      "A fieldwork manager from an outside firm has to show they have directed people, not only that they have been present on large clients. An internal candidate has to show a plan they built and a finding that moved. Neither story needs to be SOX. Both need a controller, or a compliance leader, who could act on the words.",
+      "Writing at a regional headquarters gets forwarded. The finding has to survive a reader who was not in the meeting. Cause, effect, owner, and what done looks like. We ask for a paragraph they are willing to stand on."
+    ],
+    "software": [
+      "Documentation varies with the parent. Some groups use an audit management system. Some still live in structured workpapers and spreadsheets. Evidence may be a claims extract, a payroll file, or a system log. There is no Perimeter standard we will pretend exists. Name the place findings are stored and the place evidence comes from. Those two answers do more than a preferred brand.",
+      "Screen for whether the person has reviewed in your kind of file. A login demo is not a review. If a home office locks the methodology, say what the local manager is still allowed to decide. We will not reject someone for lacking setup rights your parent will never grant."
+    ],
+    "pay": [
+      "Read $110K as all levels of audit together. That is the median desired base. The public guide dated 2027 records it. The questionnaires number 805 and come from 2026, running from January up to the end of October, each one a desired base. The words on the guide are all levels. They are not a manager rate, and they do not include a premium for the manager title. We will not pencil a premium in because the headquarters is large.",
+      "You may offer more when the review load is heavy. That is your offer. Tell us the base. The published middle of the asks is not a wage you must match and not a ceiling. It pools every audit level on purpose."
+    ],
+    "hiring": [
+      "The interchange is part of hiring, just as it is for every other seat in this market. People come from Dunwoody and from up the corridor, sometimes with a train and a last mile. Testing weeks in the building should be a number. Process owners in a hospital do not keep a polite calendar. If those meetings are in person, the audit manager has to be available for real, not only on a slide that says hybrid.",
+      "Direct Hire fits a program owner who should still be here next planning cycle. Contract fits a surge of testing, a vacancy in the middle of fieldwork, or cover while you hire. Tell us hospital, insurer, or headquarters scope, team size, and whether SOX is a chapter or the whole story. The introductions are specific people."
+    ],
+    "faqs": [
+      {
+        "q": "Hospital audit and insurer audit. Do you treat them as one skill?",
+        "a": "No. Payer cash, clinical operations, and claims handling fail differently. A regional headquarters plan can be different again. Name the population. We will not sell you a generic large-company auditor."
+      },
+      {
+        "q": "How is this different from a senior tester?",
+        "a": "The manager plans, reviews workpapers, directs the conversation with process owners, and owns the finding. A senior who only executes steps is not who this page recruits, even inside a big department."
+      },
+      {
+        "q": "What if SOX is only a slice of the plan?",
+        "a": "Then say that. The page is not limited to SOX. Operational testing can be the majority of the year at a hospital or an insurer. We screen to the plan you actually run."
+      },
+      {
+        "q": "Is $110K what audit managers asked for?",
+        "a": "It is the median desired base for Audit, all levels, not a manager-only ask. The guide dated 2027 records $110K from 805 questionnaires running from January up to the end of October 2026. No manager premium sits on top."
+      },
+      {
+        "q": "Which hiring path fits a headquarters program?",
+        "a": "Direct Hire when you want the same owner next planning cycle. Contract when a testing surge or an empty chair cannot wait. Include team size and the days people must be in the building."
+      }
+    ]
+  },
+  "buckhead": {
+    "duties": [
+      "Audit work on Peachtree is usually close to a partner or a principal. Investment firms and real estate groups need someone who can plan, sample, test controls, review workpapers, and speak with the person who owns a process without turning the meeting into a performance. The finding should be short enough that a partner will act, and clear enough that a controller can. Some of these hires are internal. Some are people who have managed external-audit fieldwork on funds, property companies, or operating businesses and can do it again.",
+      "This is not a staff-auditor search wearing a better noun. If the person has never left a review note, they are not the hire. It is also not a SOX search by default. Plenty of partnership and real estate groups have no SOX duty and still leak cash through weak approvals, weak valuations support, or property-level books nobody ties. Those are audit problems.",
+      "Say whether property companies and the main investment entity share one plan. A stack of buildings can create more testing than a sleek headquarters headcount suggests. A small firm can create harder judgment because the process owner is the partner. Those are different weeks. Describe the week you have."
+    ],
+    "skills": [
+      "Judgment in a small room is the skill. Can they challenge a control around capital calls, expense allocations, or property cash without humiliating the person across the table? Can they sample a population that is small and still say something fair? Can they review a senior's workpaper, or an outside firm's, and mark the page that does not support the conclusion?",
+      "Fieldwork managers have an advantage when they have already led a team through this kind of entity. They have a disadvantage if they can only speak in firm jargon a partner will not finish reading. Internal candidates have an advantage when they have lived with a process owner all year. They need to show the finding changed something, not that the report was thick.",
+      "Discretion is required and insufficient. A wrong number delivered politely is still wrong. We ask for one finding they would still sign, and for the sentence they cut because it was clever instead of useful."
+    ],
+    "software": [
+      "Files on this street range from a structured workpaper set to a workbook a controller built. Some real estate groups keep evidence in a property system plus a spreadsheet. Some investment firms keep it in a fund package plus email. No product is the Buckhead audit standard. We do not assign one. Excel remains the place a sample often becomes understandable.",
+      "Ask where the support actually lives before you demand a brand. If an outside firm holds the official file and your hire reviews from exports, that is a legitimate design. Screen for review quality. Do not screen for an administrator role inside a system the firm will not share."
+    ],
+    "pay": [
+      "The guide will not give you a manager-only audit wage. It prints all levels at a median desired base of $110K, taken from desired bases on 805 forms written between January and October of 2026, and shown in the 2027 Salary Guide. No premium is stacked on the manager title. Quoting one would be a fiction. The figure is every audit level pooled, which is what the label says.",
+      "A partner-facing manager can still receive an offer that reflects the room they sit in. You set that offer. The table does not. Tell us the base. Desired base across all levels is not a promise about bonus, carry, or anything else a partnership might pay, and it is not a band."
+    ],
+    "hiring": [
+      "Time in the office is heavier when a partner expects the person nearby, and heavier again when testing interviews are in the building. State the days. Parking belongs in that description. A candidate who is told the work is light and then learns every process-owner meeting is on Peachtree will not stay through the planning cycle.",
+      "Direct Hire fits when the next year's plan should belong to someone you keep. Contract fits a transaction-heavy quarter, a one-time control review, or the weeks you need while a Direct Hire search runs. Tell us fund, property, or operating company, internal or fieldwork leadership, and who will read the finding. You will meet a person, not a blank profile.",
+      "Deal weeks change the calendar. A property purchase or a fund closing can dump samples into a month already full of partner meetings. Say whether that spike is normal. Someone who has only known a steady annual plan will feel the compression. Someone who has lived inside transactions may fit better. The note should show which rhythm you actually run."
+    ],
+    "faqs": [
+      {
+        "q": "Do partnership and property controls belong on this page?",
+        "a": "Yes. Allocations, approvals, and property-level records are real audit work even when SOX never applies. The manager still plans, samples, tests, reviews workpapers, and writes something a partner or controller will use."
+      },
+      {
+        "q": "What disqualifies a candidate immediately?",
+        "a": "Never having reviewed another person's file. This is not a staff search. Fieldwork exposure counts when they managed it. Sitting in the room while someone else managed it does not."
+      },
+      {
+        "q": "How long should a finding be for a partner?",
+        "a": "Short enough to be read, specific enough to assign. Cause, effect, and the next step. A thick report that a principal will not finish is a failed product, however careful the sample was."
+      },
+      {
+        "q": "Can I tell a partner the guide's manager premium?",
+        "a": "There is not one. All levels are printed together at a median desired base of $110K in the 2027 Salary Guide, from 805 forms written between January and October of 2026. Do not invent an add-on."
+      },
+      {
+        "q": "How often is this person on Peachtree?",
+        "a": "You decide, then say it. Partners notice absences during interviews with process owners. Include parking and include whether the busy testing weeks are daily. Direct Hire and contract are both available once the days are honest."
+      }
+    ]
+  },
+  "johns-creek": {
+    "duties": [
+      "In a Johns Creek company the audit manager may be the whole audit function. The seat is still not a staff-auditor job. One person can plan the work, choose the sample, test the controls, review their own file against a standard a controller understands, talk to every process owner, and write findings that can be carried out. That is a heavy manager seat with no team. It is not a junior tester who was given a larger title because the campus is small. People who have managed external-audit fieldwork are in the pool when you want that discipline in a thin department.",
+      "Companies along Medlock Bridge and State Bridge are often technology, healthcare offices, or private firms with a short list of processes that actually matter. Cash, revenue, access, and a handful of approvals may be the whole plan. SOX may not exist. The absence of SOX does not shrink the page into something else. A small plan still needs an owner who will say what will not be tested.",
+      "If a controller is the only other reviewer, say that. The audit manager's independence is a design choice you should make on purpose. A posting that implies a department, a senior, and a SOX calendar will attract people who will be unhappy in a two-room finance team."
+    ],
+    "skills": [
+      "Breadth with a spine is the skill. They should move from a revenue sample to an access test to a conversation with the person who approves vendors, and still produce a finding the controller can execute without a translation. They should also say what they will not pretend to cover. A one-person audit function that claims to test everything will test nothing well.",
+      "Review skill shows up even without a staff. Ask how they check their own workpaper so a controller can reperform the step. Fieldwork managers sometimes do this naturally because a partner used to review them, and they learned the standard. Internal candidates sometimes do it because they have been the only auditor before. Both routes work. A person who has only prepared and never been held to a review standard does not.",
+      "Writing has to be local. The process owner is down the hall. A formal tone that hides the ask will stall. We want the sentence they used when they asked for a change, and what happened in the following month."
+    ],
+    "software": [
+      "The file is usually a workbook plus whatever system holds the evidence. A small company may have no audit package at all. That is normal, and there is no Johns Creek audit platform. Excel, a ticketing export, and a ledger report may be the entire toolkit. The manager has to be comfortable building a sample in that toolkit.",
+      "If you do own an audit package, name it, and say whether using it is required or optional. We will not invent a software gate. The test is whether the person can show a sample, a conclusion, and a finding another manager could pick up."
+    ],
+    "pay": [
+      "Treat $110K as the all-levels audit median, not as a manager price and not as a small-company discount. The number is desired base. It was taken from 805 questionnaires in a 2026 window that started in January and stopped in October, and it is the median in the guide we released for 2027. The guide marks the line as all levels. A manager title on a small campus does not unlock a second figure, and it does not create a premium.",
+      "You might pay differently because the person is the entire function. That is an offer decision. It is not a revision of the table. Tell us the base. Asks pooled across every audit level are not a rate card for north Fulton and not a band with a top and a bottom."
+    ],
+    "hiring": [
+      "People working in this part of the metro chose a shorter drive. Testing that is secretly a daily trip to a farther office will not stick, even when the audit work is appealing. If process-owner meetings are in this building, say how many days in a testing week. The rest of the plan can be lighter, and the posting should show both.",
+      "Direct Hire is how a thin company keeps an audit memory from one year to the next. Contract is how you get a plan built, or a specific process tested, while you decide whether the seat should stay. Send the process list, whether anyone else can review, and whether the background you want is internal or fieldwork management. We introduce named people."
+    ],
+    "faqs": [
+      {
+        "q": "If they are the only auditor, are they still a manager?",
+        "a": "Yes, when they plan, sample, test, talk to process owners, and write findings a controller can carry out. The title is not a staff tester with no department. Say that there is no team so the search stays honest."
+      },
+      {
+        "q": "Does a company without SOX belong here?",
+        "a": "Yes. A short plan around cash, revenue, and approvals is enough. The page is not limited to SOX. What matters is that someone owns the plan and will say what is out of scope."
+      },
+      {
+        "q": "What tools should we mention?",
+        "a": "The ones you have. Often that is a spreadsheet and an export from the ledger or a ticket system. An audit package is optional. There is no local standard to hint at."
+      },
+      {
+        "q": "Will the pay guide give us a manager-only number?",
+        "a": "It will not. $110K is the all-levels median desired base, from 805 questionnaires in the 2026 window that started in January and stopped in October. The guide released for 2027 does not add a manager premium."
+      },
+      {
+        "q": "How do we keep the commute honest?",
+        "a": "State the testing days in this office. Extra days here are reasonable. A daily drive to another submarket is a different job. Choose Direct Hire if you want the plan to have the same owner next year."
+      }
+    ]
+  },
+  "remote": {
+    "duties": [
+      "Remote audit manager work, for this firm, means metro Atlanta people who will do the job from home. The duties do not shrink. They still plan, sample, test controls, review workpapers, talk with process owners, and write findings a controller can use. Some of that background is internal audit. Some of it is people who have led external audit fieldwork and are able to review a file without sitting in the client's room. A staff auditor title with a laptop is not the seat. Distance is not an excuse to skip the review note.",
+      "The clock is Eastern. A process-owner call that only works on another coast has to be said up front. This page does not list states. Where you may employ the person is your limit to send. Evidence still has to be reachable from a house. If the sample lives in a warehouse only, part of the job is not remote, and the posting should split those weeks out.",
+      "SOX can be in a remote plan. It is not required for the plan to be real. Operational tests that use exports, logs, and interviews can be done from home when the evidence is digital. Say which tests are digital and which ones require a building. The busy testing weeks are still real."
+    ],
+    "skills": [
+      "The remote skill is making review visible. Ask how they record a note on a workpaper when the preparer is in another place. Ask how a process owner interview is documented so a controller can see what was asked and what was admitted. Ask how a sample is tied to a source the controller can open. A candidate who needs to hover over someone's shoulder has described an office job.",
+      "Planning still includes what they will not test. A home desk makes scope creep easier, not harder, because every export feels available. We want the cut. Writing has to carry the finding, because a controller may never hear the conversation. Cause, effect, and the action. Fieldwork managers often have this writing habit. Internal managers need it just as much when the hallway is gone.",
+      "Someone who has only been a staff preparer will not become a manager because the work is remote. The review standard is the same. We ask who has had to answer to their notes."
+    ],
+    "software": [
+      "The file has to open away from the building. Workpapers on a shared drive, a spreadsheet sample, and an audit package with a real login all qualify. None of them is the standard for a home-based audit hire, and this page will not rank brands. If evidence is an export from the ledger plus a ticketing tool, that combination is the system of record for the test.",
+      "Ask whether a controller can open the same file the manager reviewed. A personal workbook that never leaves one machine is not a workpaper system. If a firm portal holds the official file, describe the access. Missing access is a design problem, not a candidate flaw we should discover in week three."
+    ],
+    "pay": [
+      "A house does not create an audit-manager wage. The figure stays the all-levels median of $110K in desired base. It comes from 805 responses in the 2026 questionnaire set, months running from January into October, and it is published in the 2027 guide. The guide's audit line is all levels. It is not an audit-manager-only number, and it carries no manager premium for people who work at home or in an office. We will not add one.",
+      "You can still offer what the chair is worth. A person who plans and reviews is a different offer from a person who only tests, but the guide did not price that difference. Tell us your base. The median is the middle of asks across every audit level."
+    ],
+    "hiring": [
+      "These candidates live in the metro and will consider a home desk. Eastern overlap is the default. Say which hours process owners can actually talk, and which weeks require a building because the evidence is physical. A fully remote label that becomes a month in a plant is a different assignment. Describe the month.",
+      "Direct Hire works when the audit plan should have a continuing owner who is your employee. Contract works when a testing window has an end, or while a Direct Hire search continues. Send the processes, internal or fieldwork background, and the employment limit. States are not printed here. People are introduced with names."
+    ],
+    "faqs": [
+      {
+        "q": "Can audit testing really be done from home?",
+        "a": "When the evidence is digital, yes. Planning, sampling, workpaper review, and process-owner calls can happen on a screen. If a sample is physical, those weeks belong in a building and the posting should say so."
+      },
+      {
+        "q": "Does remote mean a staff auditor is acceptable?",
+        "a": "No. The review standard stays. This person plans and leaves notes others must answer. A preparer with a laptop is still a preparer. The title does not change at the door of a house."
+      },
+      {
+        "q": "Are we limited to SOX testing?",
+        "a": "No. A home-based plan can be operational, financial, or both. SOX is optional scope, not the definition. List the processes so the interviews use your evidence, not a generic checklist."
+      },
+      {
+        "q": "Is the pay figure different away from an office?",
+        "a": "It is the same all-levels median, $110K desired base, from 805 responses in 2026 months running from January into October, in the 2027 guide. Home work adds no premium, and the manager title adds none either."
+      },
+      {
+        "q": "What must we declare that this page will not guess?",
+        "a": "The employment limit, because no state list is printed. Also the Eastern hours you need and any week that must be on site. Say internal or fieldwork leadership, and Direct Hire or contract."
+      }
+    ]
+  },
+  "hub": {
+    "duties": [
+      "Staff Financial Group uses this hub for audit managers across the metro, and the title needs a fence around it. The person plans the work, draws samples, tests controls, reviews workpapers, speaks with process owners, and writes findings a controller can carry out. Two histories fit inside that fence. One is internal audit, living with the same company all year. The other is someone who has already led fieldwork on external audits and is able to direct a team, review seniors, and turn a file into a conclusion. A staff auditor who prepares tests for someone else is outside the fence. Retitling that work does not move the fence.",
+      "SOX is a possible slice of a plan. That slice does not define this hub. Plants test inventory and job cost. Software companies test change and revenue. Hospitals and insurers test operations that a checklist never named. Partnerships test approvals a partner would rather not discuss. A company with no SOX duty can still need this hire. A company with a SOX duty usually needs more than SOX.",
+      "Team shape changes the week without changing the standard. Some managers review two seniors. Some are the only auditor a controller has. Both must leave a trail another person can reperform. Say which shape you have before the search starts. A note that promises a department and then reveals a solo seat wastes the first slate.",
+      "The finding is the product. Cause, effect, and a next step with a name on it. A report written to impress other auditors, and unusable by the controller, fails even when the sample was clever. Ask for that standard in the posting so candidates who want to write novels can opt out early."
+    ],
+    "skills": [
+      "Screen planning before charm. What would they leave off the plan if the hours were cut in half, and what risk would they tell you remains. A manager who cannot cut scope will bury a small team. Sampling comes next. They should explain why a sample is large enough for the decision, in words a controller accepts. Mystery statistics are not a sign of rigor.",
+      "Testing is the proof the control operated. Policy binders are not proof. Review is the proof they can raise the level of someone else's workpaper. Ask for a note that changed a conclusion. People who have only received notes, and never written one that stuck, are still on a staff path, including people who managed a calendar of their own tasks and called it leadership.",
+      "Process-owner conversations are a separate screen. The owner is busy and sometimes defensive. They should exit with the facts and with the relationship still usable. Fieldwork leaders often have scar tissue from client meetings. Internal leaders often have scar tissue from the same department all year. Either scar is useful. A person who has only emailed questionnaires has not done this part.",
+      "Writing closes the screen. One paragraph a controller can assign. If the candidate cannot say the action without rereading a ten-page report, the report will not be used. That is true in a plant, a partnership, a hospital, and a software company. The industries differ. The useless finding looks the same."
+    ],
+    "software": [
+      "Audit files in this metro are not one product. Workpapers, spreadsheets, shared drives, firm portals, and the occasional audit management package all appear. Evidence comes from ledgers, ticket tools, property systems, warehouse logs, and claims extracts. We do not crown a regional tool, and we do not crown a tool for any single city. A plant and a fund can sit in the same county and never open the same screen.",
+      "The test is whether the person can build a sample from the evidence you actually keep and can review a file someone else can open. A personal workbook trapped on one machine is not a system. Administrator rights inside an audit package matter only when you will grant them. Many managers never get those rights because a firm or a parent owns the methodology. Say that at the start.",
+      "If you are switching packages, name what is live during the next testing cycle. Screen on the live file. Curiosity about the next tool is not a substitute for a review note in the current one.",
+      "A sample is only as good as the path that rebuilds it. A controller should be able to reproduce the population. If the population is a query nobody else can rerun, the workpaper will fold at the first hard question. Mention that fragility when you know it. Managers who have defended a sample will recognize the issue. Managers who have not will stop once they mention a spreadsheet."
+    ],
+    "pay": [
+      "Read the audit line before you budget a manager. The public guide that carries 2027 prints one median desired base for Audit, and the label is all levels. The median is $110K. The asks were written in 2026. After the year started and before November, 805 people completed questionnaires and named a base they wanted. We published the median of that pooled audit population. We did not publish a manager column. We did not publish a premium on top of the manager title. We did not publish a high or a low.",
+      "This page recruits managers and people who have managed fieldwork. The statistic does not. It pools staff, seniors, managers, and the other audit titles respondents used. Treating $110K as what an audit manager earns would misread the label. Treating it as a floor for managers would invent a premium. Both mistakes are available, and both are refused here.",
+      "Put your own base next to the median. A heavy review load, a solo internal plan, or a fieldwork leader in a busy season can be worth an offer you choose. That offer is not a hidden guide number. Desired base is what people asked. It is not a census of wages already paid. The same all-levels median sits behind every city note and the home-desk note. The questionnaires were not sliced by office park.",
+      "Anyone who quotes an audit-manager-only median and says this guide supplied it is adding a figure. The table has the all-levels number and stops."
+    ],
+    "hiring": [
+      "Open with the history you will accept and the product you need. Internal, fieldwork leadership, or either. The processes that hurt. Whether SOX is a slice, the whole plan, or absent. How many people the manager will review. Which weeks are in a building because process owners or physical evidence demand it. Direct Hire when the plan should keep an owner. Contract when a testing window, a count, or a vacancy has an end and the longer hire can proceed beside it.",
+      "City notes exist for commute and for the kind of company that clusters there. They are not copies of this method. The rule under them is the same. Say the days before anyone meets. Testing week is when a soft hybrid promise breaks, whether the site is a plant, a hospital, a partner office, or a software floor. People can accept a hard week. They leave when the week changes after they planned around the softer version.",
+      "The home-desk search is metro residents willing to work away from an office, on Eastern time. It is not a national book and it lists no states. Your employment limit travels with the note. A plan that is remote until the evidence is physical should describe the physical weeks on day one.",
+      "Introductions are named people. If the note says manager and the duties are staff preparation, we stop and rewrite it with you before anyone is called. That pause is the search. A fluent posting that hides the gap only delays the argument until the interview."
+    ],
+    "faqs": [
+      {
+        "q": "Who belongs on this audit manager hub?",
+        "a": "Internal managers, and people who have directed external fieldwork, when they own the plan, the sample, the review, and a finding a controller will carry out. Staff preparers stay off this hub."
+      },
+      {
+        "q": "Is SOX required for us to use this page?",
+        "a": "No. SOX can be a slice or absent. Operating controls in a plant, a software company, a hospital, or a partnership are enough. Tell us the real plan so the screen matches it."
+      },
+      {
+        "q": "Why will you not quote a manager salary from the guide?",
+        "a": "Because the guide's audit median is all levels, $110K of desired base, from 805 questionnaires answered in 2026 before November. A manager-only figure is not there. A premium on the title is not there either."
+      },
+      {
+        "q": "What does a city note add that this hub does not?",
+        "a": "The commute and the cluster of employers, from intown offices to plants, headquarters, partner suites, and thinner campuses. Method stays here. Local color stays on the city note."
+      },
+      {
+        "q": "What has to be in the first note?",
+        "a": "Internal or fieldwork leadership, the processes, SOX or not, team size, days in a building, what base you can offer, plus Direct Hire or contract. If the title and the duties disagree, we fix the note before outreach."
+      }
+    ]
+  }
+}
