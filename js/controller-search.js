@@ -574,7 +574,10 @@
           applied.skills = applied.skills.filter(function (skill) {
             return skillChoices.indexOf(skill) !== -1;
           });
-          if (!skillChoices.length && skillsMsg) skillsMsg.textContent = "No skills listed for this title.";
+          if (!skillChoices.length && skillsMsg) {
+            skillsMsg.textContent = "";
+            skillsMsg.hidden = true;
+          }
           renderSkillChoices();
           fillChoices(eduList, "talent-edu", filters.education, applied.edu);
           fillChoices(yearsList, "talent-years", filters.years, applied.minYears);
@@ -587,7 +590,10 @@
             return;
           }
           skillChoices = [];
-          if (skillsMsg) skillsMsg.textContent = "No skills listed for this title.";
+          if (skillsMsg) {
+            skillsMsg.textContent = "";
+            skillsMsg.hidden = true;
+          }
           renderSkillChoices();
           fillChoices(eduList, "talent-edu", DEFAULT_EDU, applied.edu);
           fillChoices(yearsList, "talent-years", DEFAULT_YEARS, applied.minYears);

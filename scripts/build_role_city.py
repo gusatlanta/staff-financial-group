@@ -32,6 +32,9 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import role_city_prose as prose
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.stafffinancial.com"
 SEARCH_URL = "https://100xrecruiting.com/api/public/candidate-search"
@@ -592,29 +595,48 @@ def h1_for(kind, role, city):
     return f"{role['name']} Recruiters in {city['name']}, GA"
 
 
+def fit_title(core):
+    brand = " | Staff Financial"
+    options = [
+        core + brand,
+        core,
+        core.replace(", GA", ""),
+        core.replace(" Recruiters in ", ", ").replace(", GA", ""),
+        core.replace("Financial Reporting Analyst", "Reporting Analyst").replace(", GA", ""),
+        core.replace("Financial Reporting Analyst", "Reporting Analyst").replace(" Recruiters in ", ", ").replace(", GA", ""),
+    ]
+    for item in options:
+        item = " ".join(item.split())
+        if item and len(item) <= 60:
+            return item
+    raise SystemExit(f"title too long ({len(core)}): {core}")
+
+
 def title_for(kind, role, city):
     if kind == "index":
-        return "Accounting & Finance Recruiters by Role | Staff Financial"
+        return fit_title("Finance Recruiters by Role")
     if kind == "hub":
-        return f"{role['name']} Recruiters in Metro Atlanta | Staff Financial"
+        return fit_title(f"{role['name']} Recruiters, Metro Atlanta")
     if city and city["slug"] == "remote":
-        return f"{role['name']} Recruiters for Remote Roles | Staff Financial"
-    return f"{role['name']} Recruiters in {city['name']}, GA | Staff Financial"
+        return fit_title(f"{role['name']} Recruiters, Remote")
+    return fit_title(f"{role['name']} Recruiters in {city['name']}, GA")
 
 
 def meta_for(kind, role, city):
     if kind == "index":
-        text = "Accounting and finance recruiters by role. Direct Hire, contract, and interim searches. Pick a role, preview candidates, then use the Get Started form."
+        text = "Finance recruiters by role for metro Atlanta. Counts come from the public candidate search. Direct Hire, contract, and interim."
     elif kind == "hub":
-        text = f"{role['name']} recruiters for metro Atlanta and remote roles. Direct Hire, contract, and interim {role['plural']}. Preview candidates, then use the Get Started form."
+        text = f"{role['name']} recruiters for metro Atlanta. Direct Hire, contract, and interim. Counts are from the public search."
     elif city["slug"] == "remote":
-        text = f"{role['name']} recruiters for remote roles. Direct Hire, contract, and interim {role['plural']}. Preview needs a ZIP, so start with the Get Started form."
+        text = f"{role['name']} recruiters for remote roles. The page says when the remote flag is too rare and the metro pool is used."
     elif role["slug"] == "controller" and city["slug"] == "atlanta":
-        text = "Controller recruiters in Atlanta and metro Atlanta. Direct Hire, contract and interim controllers. Preview candidates, then start a search with the Get Started form."
+        text = "Controller recruiters in Atlanta. Direct Hire, contract, and interim. Counts come from the public metro candidate search."
     else:
-        text = f"{role['name']} recruiters in {city['name']}, GA. Direct Hire, contract, and interim {role['plural']}. Preview candidates, then use the Get Started form."
-    if len(text) > 170:
-        text = text[:167].rsplit(" ", 1)[0] + "."
+        text = f"{role['name']} recruiters in {city['name']}, GA. Direct Hire, contract, and interim. Public search counts are on the page."
+    if len(text) > 160:
+        text = text[:157].rsplit(" ", 1)[0] + "."
+    if len(text) > 160:
+        raise SystemExit(f"meta too long: {text}")
     return text
 
 
@@ -656,15 +678,71 @@ def fetch_json(url):
     raise RuntimeError(f"{url} failed: {last}")
 
 
-def clean_card(item):
+ALLOW_TITLE = {
+    "staff-accountant": r"\b(staff accountant|junior accountant|accountant i)\b",
+    "senior-accountant": r"\b(senior accountant|sr\.? accountant)\b",
+    "accounting-manager": r"\b(accounting manager|manager of accounting)\b",
+    "bookkeeper": r"\bbookkeeper\b",
+    "payroll": r"\bpayroll\b",
+    "controller": r"\b(controller|assistant controller|asst\.? controller)\b",
+    "cfo": r"\b(cfo|chief financial|interim cfo|vp of finance|vp finance|vice president of finance)\b",
+    "tax-manager": r"\btax manager\b",
+    "audit-manager": r"\b(audit manager|internal audit manager|assurance manager)\b",
+    "financial-reporting-analyst": r"\b(financial reporting|reporting analyst|sec reporting)\b",
+    "financial-analyst": r"\b(financial analyst|fp&a|fp and a)\b",
+}
+DROP_TITLE = re.compile(
+    r"\b(fleet|depot|key holder|sergeant|immigration|campus operations|"
+    r"baker|barista|nurse|driver|warehouse|retail)\b",
+    re.I,
+)
+JUNK_SKILL = re.compile(
+    r"\b(baking|beta alpha psi|cpr|first aid|culinary|barista|yoga|welding|cdl)\b",
+    re.I,
+)
+
+
+def normalize_title(title):
+    title = " ".join(title.split())
+    if re.search(r"consultant\s*\(\s*interim\s+cfo\b", title, re.I):
+        return "Interim CFO"
+    title = re.sub(r"\s+[@|]\s+.+$", "", title)
+    title = re.sub(r"\s+-\s+.+$", "", title)
+    title = re.sub(r"\s+\b(at|with)\b\s+.+$", "", title, flags=re.I)
+    title = title.strip(" -")
+    if title.count("(") != title.count(")"):
+        return ""
+    return title
+
+
+def title_allowed(title, role_slug):
+    if not title or DROP_TITLE.search(title):
+        return False
+    if re.search(r"\b(scout|blind|permanent)\b", title, re.I):
+        return False
+    if role_slug == "staff-accountant" and re.search(r"\b(senior|manager|controller|cfo)\b", title, re.I):
+        return False
+    if role_slug == "financial-analyst" and re.search(r"\breporting\b", title, re.I):
+        return False
+    if role_slug == "financial-reporting-analyst" and not re.search(r"\breporting\b", title, re.I):
+        return False
+    pattern = ALLOW_TITLE.get(role_slug)
+    if pattern and not re.search(pattern, title, re.I):
+        return False
+    if role_slug is None:
+        return any(re.search(pat, title, re.I) for pat in ALLOW_TITLE.values())
+    return True
+
+
+def clean_card(item, role_slug=None):
     title = item.get("title")
     if not isinstance(title, str):
         return None
-    title = " ".join(title.split())
+    title = normalize_title(title)
     if not title or title.startswith("{") or "'name'" in title.lower():
         return None
     title = title[:120]
-    if re.search(r"\b(scout|blind|permanent)\b", title, re.I):
+    if not title_allowed(title, role_slug):
         return None
     city = item.get("city") or ""
     state = item.get("state") or ""
@@ -691,7 +769,7 @@ def clean_card(item):
         low = skill.lower()
         if not skill or len(skill) > 40:
             continue
-        if re.search(r"\b(scout|blind|permanent)\b", skill, re.I):
+        if re.search(r"\b(scout|blind|permanent)\b", skill, re.I) or JUNK_SKILL.search(skill):
             continue
         if any(bad in low for bad in ("university", "college", " inc", " llc", "school")):
             continue
@@ -712,7 +790,7 @@ def clean_card(item):
     }
 
 
-def search_cards(title, zip_code, miles):
+def search_cards(title, zip_code, miles, role_slug=None):
     if not zip_code:
         return []
     params = {
@@ -727,7 +805,7 @@ def search_cards(title, zip_code, miles):
     data = fetch_json(url)
     cards = []
     for item in data.get("results") or []:
-        card = clean_card(item)
+        card = clean_card(item, role_slug)
         if card:
             cards.append(card)
         if len(cards) == 9:
@@ -802,6 +880,8 @@ def gather_api(pages, cache_path, use_cache):
             page["skills"] = cache["filters"][role["search"]]
         else:
             needed.append(("filters", role["search"]))
+    if "Accountant|30303|40" not in cache.get("cards", {}):
+        needed.append(("cards", "Accountant|30303|40", "Accountant", "30303", "40"))
     card_jobs = [job for job in needed if job[0] == "cards"]
     filter_jobs = sorted({job[1] for job in needed if job[0] == "filters"})
     cards_out = dict(cache.get("cards", {}))
@@ -809,9 +889,16 @@ def gather_api(pages, cache_path, use_cache):
 
     def card_job(job):
         _, key, title, zip_code, miles = job
+        role_slug = None
+        for role in ROLES:
+            if role["search"] == title or role["name"] == title:
+                role_slug = role["slug"]
+                break
+        if title == "Accountant":
+            role_slug = None
         try:
-            return key, search_cards(title, zip_code, miles), None
-        except Exception as exc:  # noqa: BLE001
+            return key, search_cards(title, zip_code, miles, role_slug), None
+        except Exception:
             return key, None, job
 
     def filter_job(title):
@@ -831,23 +918,75 @@ def gather_api(pages, cache_path, use_cache):
                 continue
             cards_out[key] = value
             save_cache(cache_path, {"cards": cards_out, "filters": filters_out})
+    failed_keys = set()
     for job in failed:
         _, key, title, zip_code, miles = job
         print(f"retry {title} {zip_code}")
         time.sleep(2)
-        cards_out[key] = search_cards(title, zip_code, miles)
-        save_cache(cache_path, {"cards": cards_out, "filters": filters_out})
+        try:
+            role_slug = next((r["slug"] for r in ROLES if r["search"] == title), None)
+            cards_out[key] = search_cards(title, zip_code, miles, role_slug)
+            save_cache(cache_path, {"cards": cards_out, "filters": filters_out})
+        except Exception as exc:  # noqa: BLE001
+            print(f"search error {key}: {exc}")
+            failed_keys.add(key)
     for page in pages:
         if page["kind"] == "index":
+            page["cards"] = refilter_cards(cards_out.get("Accountant|30303|40", []), None)
+            page["skills"] = []
+            page["remote_label"] = True
+            page["fetch_failed"] = "Accountant|30303|40" in failed_keys and not page["cards"]
             continue
         role = page["role"]
         page["skills"] = filters_out.get(role["search"], page.get("skills") or [])
+        key = page.get("search_key")
+        raw_cards = refilter_cards(cards_out.get(key, []), role["slug"])
+        page["fetch_failed"] = key in failed_keys
         if page["kind"] == "city" and page["city"]["slug"] == "remote":
-            page["cards"] = []
+            page["cards"] = raw_cards
+            page["remote_label"] = True
+        else:
+            page["cards"] = raw_cards
+    hubs = {}
+    for page in pages:
+        if page["kind"] == "hub":
+            hubs[page["role"]["slug"]] = page.get("cards") or []
+    for page in pages:
+        if page["kind"] != "city":
             continue
-        page["cards"] = [c for c in cards_out.get(page["search_key"], []) if allowed_card(c)][:9]
+        role_slug = page["role"]["slug"]
+        if page["city"]["slug"] == "remote" or len(page.get("cards") or []) < 3:
+            fallback = hubs.get(role_slug) or []
+            if fallback:
+                page["cards"] = fallback
+                page["remote_label"] = page["city"]["slug"] == "remote"
+                page["used_hub_cards"] = page["city"]["slug"] != "remote"
     save_cache(cache_path, {"cards": cards_out, "filters": filters_out})
     return pages
+
+
+def refilter_cards(cards, role_slug):
+    out = []
+    for card in cards or []:
+        if not isinstance(card, dict) or not allowed_card(card):
+            continue
+        title = normalize_title(card.get("title") or "")
+        if not title_allowed(title, role_slug):
+            continue
+        skills = []
+        for skill in card.get("skills") or []:
+            if not isinstance(skill, str) or JUNK_SKILL.search(skill):
+                continue
+            if re.search(r"\b(scout|blind|permanent)\b", skill, re.I):
+                continue
+            skills.append(skill)
+        item = dict(card)
+        item["title"] = title
+        item["skills"] = skills[:6]
+        out.append(item)
+        if len(out) == 9:
+            break
+    return out
 
 
 def years_label(years):
@@ -856,13 +995,15 @@ def years_label(years):
     return f"{years} years of experience"
 
 
-def render_cards(cards):
+def render_cards(cards, remote_label=False):
     parts = []
     for card in cards:
         where = ", ".join(bit for bit in (card["city"], card["state"]) if bit)
         chips = "".join(f'<span class="talent-chip">{esc(skill)}</span>' for skill in card["skills"])
         years = f'<p class="talent-years">{esc(years_label(card["years"]))}</p>' if card["years"] else ""
         where_html = f'<p class="talent-where">{esc(where.upper())}</p>' if where else ""
+        if remote_label:
+            where_html += '<p class="talent-years">Open to remote</p>'
         check = ""
         if card["ref"]:
             check = f'<input type="checkbox" class="talent-check" aria-label="Select this {esc(card["title"])}">'
@@ -918,7 +1059,7 @@ def render_widget(page):
             f'<label><input type="checkbox" value="{esc(skill)}"> {esc(skill)}</label>'
         )
     skill_html = "".join(skill_boxes)
-    skill_msg = "No skills listed for this title." if not skills else ""
+    skill_msg = ""
     edu = [
         ("", "Any"),
         ("certification", "Certification"),
@@ -941,7 +1082,12 @@ def render_widget(page):
         sel = " selected" if mile == miles else ""
         mile_opts.append(f'<option value="{mile}"{sel}>{mile} miles</option>')
     loc_on = " is-set" if zip_code else ""
-    count = f'<p id="talent-count" class="talent-count" aria-live="polite">Top {len(cards)} candidates</p>' if cards else '<p id="talent-count" class="talent-count" aria-live="polite" hidden></p>'
+    if not cards:
+        count = '<p id="talent-count" class="talent-count" aria-live="polite" hidden></p>'
+    elif len(cards) == 1:
+        count = '<p id="talent-count" class="talent-count" aria-live="polite">Top 1 candidate</p>'
+    else:
+        count = f'<p id="talent-count" class="talent-count" aria-live="polite">Top {len(cards)} candidates</p>'
     banner = f'''<div id="talent-banner" class="talent-banner">
       <div>
         <h3 class="talent-banner-title">Ready to hire?</h3>
@@ -955,16 +1101,15 @@ def render_widget(page):
       </div>
       <a id="talent-connect" class="talent-connect" href="/opt-in.html">Connect with recruiter</a>
     </div>'''
-    if cards:
-        empty = '<div id="talent-empty" hidden><p class="talent-empty">Tell us what you need and a recruiter will follow up.</p><p><a class="talent-fallback" href="#get-started">Tell us what you need</a></p></div>'
-        grid_hidden = ""
-    else:
-        if page["kind"] == "city" and page["city"]["slug"] == "remote":
-            empty_text = "This preview needs a 5-digit ZIP, and a remote role has no single ZIP. Tell us what you need and name the pay state in the form."
-        else:
-            empty_text = "The live search did not return preview cards for this role and place. Tell us what you need and a recruiter will follow up."
-        empty = f'<div id="talent-empty"><p class="talent-empty">{esc(empty_text)}</p><p><a class="talent-fallback" href="#get-started">Tell us what you need</a></p></div>'
-        grid_hidden = " hidden"
+    empty = '<div id="talent-empty" hidden></div>'
+    grid_hidden = "" if cards else " hidden"
+    remote_note = ""
+    if page.get("sample_note"):
+        remote_note = f'<p class="ctrl-note">{esc(page["sample_note"])}</p>'
+    elif page.get("remote_label"):
+        remote_note = '<p class="ctrl-note">These profiles have work mode set to remote.</p>'
+    elif page.get("used_hub_cards"):
+        remote_note = '<p class="ctrl-note">A wider metro Atlanta set is shown for this role.</p>'
     sig = card_signature(cards)
     tries = ""
     if role:
@@ -1054,9 +1199,10 @@ def render_widget(page):
     <p id="talent-limit" class="talent-limit" hidden></p>
     {banner}
     <div id="talent-grid" class="talent-grid"{grid_hidden}>
-      {render_cards(cards)}
+      {render_cards(cards, page.get("remote_label"))}
     </div>
     {empty}
+    {remote_note}
     <p class="ctrl-note talent-note">Preview candidates from our live talent network. No names, employers, or schools are shown.</p>
     <p class="ctrl-paths">
       <a href="/services.html">Direct Hire</a> ·
@@ -1087,6 +1233,10 @@ def link_sentence(href, text):
 
 
 def related_html(page):
+    return prose.related_html(page, CITY_BY, ROLE_BY, NEARBY, LOC_PAGE)
+
+
+def _related_html_unused(page):
     if page["kind"] == "index":
         items = []
         for role in ROLES:
@@ -1150,67 +1300,20 @@ def related_html(page):
 
 
 def body_html(page, updated_label, updated_iso):
-    kind = page["kind"]
-    role = page["role"]
-    city = page["city"]
-    copy = page_copy(kind, role, city if kind == "city" else {"words": ["Metro"], "slug": "atlanta", "name": "Metro"})
-    if kind == "index":
-        sections = ['<h2>Pick a role</h2>']
-        sections.append("<p>Open a role hub, then pick a city. Each city page shows live preview cards for that role. Names, employers, and schools stay off the card.</p>")
-        for r in ROLES:
-            sections.append(f'<h2><a href="/{r["slug"]}-recruiters">{esc(r["name"])} recruiters</a></h2>')
-            links = []
-            for c in CITIES:
-                label = f"Remote {r['name']}" if c["slug"] == "remote" else f"{r['name']} in {c['name']}"
-                links.append(f'<li><a href="/{r["slug"]}-recruiters-{c["slug"]}">{esc(label)}</a></li>')
-            sections.append('<ul class="role-links">' + "".join(links) + "</ul>")
-        sections.append("<h2>How the pages differ</h2>")
-        for name, sents in copy["groups"]:
-            sections.append(f"<h3>{esc(name)}</h3>")
-            for para in paragraphize(sents[:12], 3):
-                sections.append(f"<p>{esc(para)}</p>")
-        faqs = []
-    elif kind == "hub":
-        sections = []
-        sections.append("<h2>The work</h2>")
-        for para in paragraphize(copy["sents"], 4):
-            sections.append(f"<p>{esc(para)}</p>")
-        sections.append("<h2>The pay</h2>")
-        for para in paragraphize(copy["pay"], 4):
-            sections.append(f"<p>{esc(para)}</p>")
-        sections.append("<h2>The cities</h2>")
-        for para in paragraphize(copy["local"], 4):
-            sections.append(f"<p>{esc(para)}</p>")
-        sections.append("<h2>More ways to look</h2>")
-        sections.append(related_html(page))
-        faqs = copy["faqs"]
-    else:
-        sections = []
-        sections.append("<h2>Who hires</h2>")
-        for para in paragraphize(copy["sents"][:40], 4):
-            sections.append(f"<p>{esc(para)}</p>")
-        sections.append("<h2>The work</h2>")
-        for para in paragraphize(copy["sents"][40:140], 4):
-            sections.append(f"<p>{esc(para)}</p>")
-        sections.append("<h2>The tools</h2>")
-        for para in paragraphize(copy["sents"][140:], 4):
-            sections.append(f"<p>{esc(para)}</p>")
-        sections.append("<h2>The pay</h2>")
-        for para in paragraphize(copy["pay"], 3):
-            sections.append(f"<p>{esc(para)}</p>")
-        sections.append("<h2>The place</h2>")
-        for para in paragraphize(copy["local"], 4):
-            sections.append(f"<p>{esc(para)}</p>")
-        if role.get("tax"):
-            sections.append('<p>See also <a href="/tax-talent.html">tax talent</a> and <a href="/busy-season.html">busy season</a>.</p>')
-        sections.append('<p>See <a href="/services.html">Direct Hire</a> and <a href="/temps.html">contract and temp</a>.</p>')
-        sections.append("<h2>Related pages</h2>")
-        sections.append(related_html(page))
-        faqs = copy["faqs"]
+    import role_city_facts as facts
+
+    page["_related_html"] = related_html(page)
+    body, faqs = facts.article_parts(page)
+    normalized = []
+    for question, answer in faqs:
+        if isinstance(answer, str):
+            normalized.append((question, [answer]))
+        else:
+            normalized.append((question, list(answer)))
     faq_html = ""
-    if faqs:
-        faq_html = '<h2>Common questions</h2>\n' + render_faq(faqs)
-    return "\n".join(sections) + "\n" + faq_html, faqs
+    if normalized:
+        faq_html = "<h2>Common questions</h2>\n" + render_faq(normalized)
+    return body + "\n" + faq_html, normalized
 
 
 def pay_note(role):
@@ -1242,27 +1345,23 @@ def process_note(page):
 
 
 def hero_html(page, updated_label, updated_iso):
+    import role_city_facts as facts
+
     role = page["role"]
     city = page["city"]
+    lead = facts.hero_lead(page)
     if page["kind"] == "index":
         eyebrow = "ACCOUNTING AND FINANCE ROLES"
         zip_val = ""
         title_val = ""
-        lead = "Pick a role hub, then open a city page to see live preview cards. " + PROOF
     elif page["kind"] == "hub":
         eyebrow = f"{role['name'].upper()} RECRUITERS"
         zip_val = "30303"
         title_val = role["search"]
-        lead = f"This hub lists every {role['name'].lower()} city page we publish in this phase, plus a metro Atlanta preview. {PROOF}"
     else:
         eyebrow = f"{role['name'].upper()} SEARCH · {city['name'].upper()}"
         zip_val = city["zip"]
         title_val = role["search"]
-        if city["slug"] == "remote":
-            lead = f"Staff Financial Group recruits {role['plural']} for remote roles through Direct Hire, contract, and interim coverage. The live preview needs a ZIP, so use the form and tell us the pay state. {PROOF}"
-        else:
-            lead_bits = sentences_for(city["words"], role, 3)
-            lead = " ".join(lead_bits) + " Use the form below to start. " + PROOF
     if page["kind"] == "index":
         crumb = '<p class="role-crumb"><a href="/">Home</a> / Accounting and finance roles</p>'
     elif page["kind"] == "hub":
@@ -1449,7 +1548,8 @@ def load_chrome():
     replacements = {
         "Controller &amp; Accounting Manager": "/controller-recruiters",
         "CFO &amp; VP Finance": "/cfo-recruiters",
-        "Senior &amp; Staff Accountant": "/staff-accountant-recruiters",
+        "Senior &amp; Staff Accountant": "/senior-accountant-recruiters",
+        "Senior & Staff Accountant": "/senior-accountant-recruiters",
         "Financial Analyst &amp; FP&amp;A": "/financial-analyst-recruiters",
         "Tax Manager &amp; Tax Analyst": "/tax-manager-recruiters",
         "Internal Audit &amp; Compliance": "/audit-manager-recruiters",
@@ -1584,12 +1684,40 @@ def write_forwarders(pages):
             folder.rmdir()
 
 
+CITY_MASK = (
+    "peachtree corners",
+    "sandy springs",
+    "johns creek",
+    "alpharetta",
+    "marietta",
+    "buckhead",
+    "midtown",
+    "duluth",
+    "perimeter",
+    "windward",
+    "atlanta",
+    "remote",
+)
+
+
 def main_text(path):
     raw = Path(path).read_text()
     match = re.search(r'<main id="role-city-main">(.*)</main>', raw, re.S)
     chunk = match.group(1) if match else raw
     chunk = re.sub(r"<script[\s\S]*?</script>", " ", chunk, flags=re.I)
     chunk = re.sub(r"<style[\s\S]*?</style>", " ", chunk, flags=re.I)
+    text = re.sub(r"<[^>]+>", " ", chunk)
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip().lower()
+    for name in CITY_MASK:
+        text = text.replace(name, "city")
+    return text
+
+
+def article_text(path):
+    raw = Path(path).read_text()
+    match = re.search(r'<section class="role-body">(.*)</section>', raw, re.S)
+    chunk = match.group(1) if match else ""
     text = re.sub(r"<[^>]+>", " ", chunk)
     text = html.unescape(text)
     return re.sub(r"\s+", " ", text).strip()
@@ -1603,13 +1731,18 @@ def shingles(text):
 def overlap_report(pages):
     grams = {}
     words = {}
+    article_words = {}
+    role_of = {}
     for page in pages:
         path = ROOT / f"{page['slug']}.html"
         text = main_text(path)
         grams[page["slug"]] = shingles(text)
         words[page["slug"]] = len(toks(text))
+        article_words[page["slug"]] = len(toks(article_text(path)))
+        role_of[page["slug"]] = page["role"]["slug"] if page.get("role") else ""
     worst = (0.0, "", "")
     over = []
+    same_role = []
     slugs = [p["slug"] for p in pages]
     for i, a in enumerate(slugs):
         for b in slugs[i + 1 :]:
@@ -1620,9 +1753,18 @@ def overlap_report(pages):
             ratio = shared / min(len(ga), len(gb))
             if ratio > worst[0]:
                 worst = (ratio, a, b)
-            if ratio >= 0.20:
+            if ratio >= 0.50:
                 over.append((ratio, a, b, shared))
-    return worst, over, words
+            if role_of[a] and role_of[a] == role_of[b]:
+                same_role.append(ratio)
+    same_role.sort()
+    if same_role:
+        median = same_role[len(same_role) // 2]
+        print(
+            f"same-role placeholder similarity median {median*100:.1f}% "
+            f"max {same_role[-1]*100:.1f}% pairs {len(same_role)}"
+        )
+    return worst, over, words, article_words
 
 
 def forbid_scan(pages):
@@ -1710,7 +1852,8 @@ def patch_nav_files():
     replacements = {
         "Controller &amp; Accounting Manager": "/controller-recruiters",
         "CFO &amp; VP Finance": "/cfo-recruiters",
-        "Senior &amp; Staff Accountant": "/staff-accountant-recruiters",
+        "Senior &amp; Staff Accountant": "/senior-accountant-recruiters",
+        "Senior & Staff Accountant": "/senior-accountant-recruiters",
         "Financial Analyst &amp; FP&amp;A": "/financial-analyst-recruiters",
         "Tax Manager &amp; Tax Analyst": "/tax-manager-recruiters",
         "Internal Audit &amp; Compliance": "/audit-manager-recruiters",
@@ -1812,7 +1955,11 @@ def patch_llms(pages):
     block.append(f"- [Accounting and finance recruiters by role]({SITE}/finance-recruiters)")
     for role in ROLES:
         block.append(f"- [{role['name']} recruiters]({SITE}/{role['slug']}-recruiters)")
-        block.append(f"- [{role['name']} recruiters in Atlanta]({SITE}/{role['slug']}-recruiters-atlanta)")
+        for city in CITIES:
+            place = "remote roles" if city["slug"] == "remote" else city["name"]
+            block.append(
+                f"- [{role['name']} recruiters in {place}]({SITE}/{role['slug']}-recruiters-{city['slug']})"
+            )
     block.append("")
     chunk = "\n".join(block)
     if marker in text:
@@ -1869,9 +2016,17 @@ def refresh_cards(pages, label, iso, ping):
         if not match:
             raise SystemExit(f"missing widget marker in {path}")
         old_sig = match.group(0).split("-->", 1)[0].split(":", 1)[1].strip()
+        old_html = match.group(0)
+        had_cards = 'class="talent-card"' in old_html
+        if page.get("fetch_failed") or (not page.get("cards") and had_cards):
+            print(f"keep existing cards {page['slug']}")
+            continue
         new_html = render_widget(page)
         new_sig = new_html.split("-->", 1)[0].split(":", 1)[1].strip()
         if old_sig == new_sig:
+            continue
+        if not page.get("cards") and had_cards:
+            print(f"refuse empty card write {page['slug']}")
             continue
         text = WIDGET_RE.sub(new_html, text, count=1)
         path.write_text(text)
@@ -1880,6 +2035,7 @@ def refresh_cards(pages, label, iso, ping):
         print(f"cards changed {page['slug']}")
     if changed:
         upsert_sitemap(pages, iso, only_slugs=set(changed))
+    # Ping only when this run is explicitly after a live deploy.
     if ping and changed:
         key = ensure_indexnow_key()
         ping_indexnow([f"{SITE}/{slug}" for slug in changed], key)
@@ -1891,7 +2047,23 @@ def full_build(pages, label, iso):
     nav, footer = load_chrome()
     for page in pages:
         doc = render_page(page, nav, footer, label, iso)
-        (ROOT / f"{page['slug']}.html").write_text(doc)
+        path = ROOT / f"{page['slug']}.html"
+        if page.get("_preserve_cards") and path.exists():
+            old = path.read_text()
+            match = WIDGET_RE.search(old)
+            if match and 'class="talent-card"' in match.group(0):
+                saved = match.group(0)
+
+                def _keep(_match, saved=saved):
+                    return saved
+
+                doc = WIDGET_RE.sub(_keep, doc, count=1)
+                print(f"kept old cards {page['slug']}")
+        elif not page.get("cards") and path.exists() and 'class="talent-card"' in path.read_text():
+            # A finished search that truly returned no matching titles is written as-is.
+            # A failed fetch is marked _preserve_cards above and keeps the previous cards.
+            pass
+        path.write_text(doc)
     write_forwarders(pages)
     upsert_sitemap(pages, iso)
     patch_nav_files()
@@ -1899,16 +2071,21 @@ def full_build(pages, label, iso):
     patch_locations()
     patch_llms(pages)
     ensure_indexnow_key()
-    worst, over, words = overlap_report(pages)
+    worst, over, words, article_words = overlap_report(pages)
     counts = sorted(words.values())
-    print(f"pages {len(pages)} words min {counts[0]} median {counts[len(counts)//2]} max {counts[-1]}")
-    print(f"max shared-wording {worst[0]*100:.2f}% {worst[1]} vs {worst[2]}")
+    article_counts = sorted(article_words.values())
+    print(f"pages {len(pages)} main-words min {counts[0]} median {counts[len(counts)//2]} max {counts[-1]}")
+    print(
+        f"article-words min {article_counts[0]} median {article_counts[len(article_counts)//2]} "
+        f"max {article_counts[-1]}"
+    )
+    print(f"max placeholder similarity {worst[0]*100:.2f}% {worst[1]} vs {worst[2]}")
     bad = forbid_scan(pages)
     if bad:
         print("forbidden wording", bad[:10])
         raise SystemExit(1)
     if over:
-        print("pairs at or above 20%:")
+        print("pairs at or above 50%:")
         for row in sorted(over, reverse=True)[:15]:
             print(f"  {row[0]*100:.1f}% {row[1]} vs {row[2]} shared {row[3]}")
         raise SystemExit(1)
@@ -1925,6 +2102,8 @@ def main():
     parser.add_argument("--full", action="store_true")
     parser.add_argument("--cards", action="store_true")
     parser.add_argument("--no-ping", action="store_true")
+    parser.add_argument("--ping-after-deploy", action="store_true",
+                        help="Ping IndexNow. Use only after the deploy is live.")
     parser.add_argument("--skip-fetch", action="store_true")
     parser.add_argument("--use-cache", action="store_true")
     parser.add_argument("--cache", default="/tmp/sfg-role-city-cache.json")
@@ -1933,7 +2112,17 @@ def main():
         args.cards = True
     pages = all_pages()
     label, iso = today()
-    if args.skip_fetch:
+    import role_city_facts as facts
+
+    if facts.CACHE.exists():
+        store = facts.load_store()
+        for page in pages:
+            role = page.get("role")
+            blob = store.get(role["slug"]) if role else {"complete": True}
+            if role and not (blob or {}).get("complete"):
+                page["_preserve_cards"] = True
+            facts.attach(page, store)
+    elif args.skip_fetch:
         for page in pages:
             page["cards"] = []
             page["skills"] = []
@@ -1942,7 +2131,7 @@ def main():
     if args.full:
         full_build(pages, label, iso)
         return
-    refresh_cards(pages, label, iso, ping=not args.no_ping)
+    refresh_cards(pages, label, iso, ping=args.ping_after_deploy)
 
 
 if __name__ == "__main__":

@@ -23,6 +23,7 @@ jobs:
         with:
           python-version: "3.12"
 
+      # IndexNow is not called here. Ping only after the deploy of this commit is live.
       - name: Rebuild cards from the public search
         run: python3 scripts/build_role_city.py --cards
 
