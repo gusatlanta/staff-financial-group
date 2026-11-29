@@ -201,6 +201,19 @@ img { max-width: 100%; display: block; }
 .dropdown-menu a { display: block; padding: 9px 12px; border-radius: 8px; font-size: .86rem; color: var(--text-muted); transition: all .15s; }
 .dropdown-menu a:hover { color: var(--blue); background: var(--off-white); }
 
+/* Hiring Insights: Salary Guide stays the parent link. The report sits beside it. */
+.has-sub { position: relative; }
+.has-sub::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 22px; }
+.nav-sub {
+  position: absolute; top: calc(100% + 18px); left: 0; z-index: 30;
+  background: var(--white); border: 1px solid var(--border);
+  box-shadow: var(--shadow); border-radius: 12px;
+  padding: 8px; min-width: 250px; display: none;
+}
+.nav-links > li:hover > .nav-sub { display: block; }
+.nav-sub a { display: block; padding: 9px 12px; border-radius: 8px; font-size: .86rem; color: var(--text-muted); white-space: nowrap; }
+.nav-sub a:hover, .nav-sub a.active, .nav-sub a[aria-current="page"] { color: var(--blue); background: var(--off-white); font-weight: 600; }
+
 /* Mobile toggle */
 .nav-toggle {
   display: none; background: none; border: 1px solid var(--border); border-radius: 8px; cursor: pointer;
@@ -225,7 +238,13 @@ img { max-width: 100%; display: block; }
   .nav-links { flex-direction: column; margin-left: 0; gap: 0; }
   .nav-links > li > a { padding: 13px 10px; font-size: 1rem; border-bottom: 1px solid var(--light); border-radius: 0; }
   .nav-links > li > a .chevron { display: none; }
-  .mega-menu, .dropdown-menu, .has-mega::after { display: none !important; }
+  .mega-menu, .dropdown-menu, .has-mega::after, .has-sub::after { display: none !important; }
+  .nav-links > li.has-sub { flex-direction: column; align-items: stretch; }
+  .nav-sub {
+    display: block; position: static; width: 100%; min-width: 0; padding: 0 0 6px 14px;
+    border: 0; box-shadow: none; background: transparent;
+  }
+  .nav-sub a { white-space: normal; padding: 8px 10px; font-size: .95rem; }
   .nav-ctas { flex-direction: column; margin-top: 14px; }
   .nav-ctas .btn { padding: 13px 18px; font-size: .95rem; }
 }
