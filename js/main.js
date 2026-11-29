@@ -66,7 +66,8 @@ window.switchMegaTab = function (tab, btn) {
         d.your_title   ? 'Submitter title: '  + d.your_title   : '',
         d.phone        ? 'Phone: '            + d.phone        : '',
         d.message      ? 'Message: '          + d.message      : '',
-        d.notes        ? 'Notes: '            + d.notes        : '',
+        d.notes          ? 'Notes: '            + d.notes        : '',
+        d.candidate_refs ? 'Candidates selected: ' + d.candidate_refs : '',
       ].filter(Boolean).join('\n');
 
       try {
