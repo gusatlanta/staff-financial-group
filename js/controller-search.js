@@ -1,7 +1,8 @@
 /* Live candidate preview for the Atlanta controller page.
    Skills:  GET https://100xrecruiting.com/api/public/search-filters?title=
    Results: GET https://100xrecruiting.com/api/public/candidate-search?title=&zip=&miles=&min_years=&skills=&edu=
-   Titles:  GET https://100xrecruiting.com/api/public/title-suggest?q=  (max 10, titles only)
+   Titles:  GET https://100xrecruiting.com/api/public/search-titles?q=  (max 10, titles only).
+   If that call fails, suggestions fall back to the public title catalog.
    Cards show at most 9: ref, title, city, state, degree, and titles when the API sends it.
    The count uses the real total key. It never invents a larger number. */
 (function (root, factory) {
@@ -15,7 +16,22 @@
   var RECRUITER_PHONE = "404-250-0790";
   var FILTERS_URL = "https://100xrecruiting.com/api/public/search-filters";
   var SEARCH_URL = "https://100xrecruiting.com/api/public/candidate-search";
-  var TITLES_URL = "https://100xrecruiting.com/api/public/title-suggest";
+  var TITLES_URL = "https://100xrecruiting.com/api/public/search-titles";
+  /* Titles published on https://100xrecruiting.com/search (window.PCS_TITLES). Used only if search-titles fails. */
+  var PUBLIC_CATALOG = [
+    "Controller", "Assistant Controller", "Corporate Controller", "Accounting Controller",
+    "Staff Accountant", "Senior Accountant", "General Accountant", "Accountant",
+    "Payroll Specialist", "Payroll Manager", "Payroll Administrator", "Payroll Accountant", "Payroll Supervisor",
+    "Full Charge Bookkeeper", "Bookkeeper", "Accounting Clerk",
+    "Tax Accountant", "Tax Analyst", "Tax Manager", "Tax Senior", "Tax Preparer", "Senior Tax Accountant", "Tax Associate",
+    "Accounts Payable Specialist", "Accounts Payable Manager", "Accounts Receivable Specialist", "Accounts Receivable Manager",
+    "AP Specialist", "AR Specialist",
+    "CFO", "Chief Financial Officer", "VP of Finance", "VP Finance",
+    "Financial Analyst", "Senior Financial Analyst", "FP&A Analyst",
+    "Auditor", "Senior Auditor", "Audit Manager", "Internal Auditor", "Staff Auditor",
+    "Legal Assistant", "Paralegal", "Litigation Paralegal", "Legal Secretary", "Docketing Clerk", "Legal Administrator",
+    "Attorney", "Associate Attorney", "Litigation Assistant"
+  ];
   var MAX_SELECT = 5;
   var MAX_CARDS = 9;
   var MAX_SUGGEST = 10;
@@ -138,6 +154,38 @@
       if (text && out.indexOf(text) === -1) out.push(text);
     });
     return out.slice(0, MAX_SUGGEST);
+  }
+
+  function catalogTitles(query) {
+    var q = String(query || "").trim().toLowerCase().replace(/\s+/g, " ");
+    if (q.length < 2) return [];
+    var words = q.match(/[a-z0-9]+/g) || [];
+    function rank(title) {
+      var text = title.toLowerCase();
+      if (text.indexOf(q) === 0) return 3;
+      if (text.indexOf(q) !== -1) return 2;
+      var tokens = text.match(/[a-z0-9]+/g) || [];
+      var at = 0;
+      var i;
+      for (i = 0; i < tokens.length && at < words.length; i++) {
+        if (tokens[i].indexOf(words[at]) === 0) at++;
+      }
+      return words.length && at === words.length ? 1 : 0;
+    }
+    var scored = [];
+    PUBLIC_CATALOG.forEach(function (title) {
+      var score = rank(title);
+      if (score) scored.push({ score: score, title: title });
+    });
+    scored.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      return a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1;
+    });
+    var out = [];
+    scored.forEach(function (item) {
+      if (out.length < MAX_SUGGEST && out.indexOf(item.title) === -1) out.push(item.title);
+    });
+    return out;
   }
 
   function placePhrase(city) {
@@ -893,7 +941,8 @@
         })
         .catch(function (err) {
           if (err && err.name === "AbortError") return;
-          hideSuggest();
+          if (titleValue() !== query) return;
+          showSuggest(catalogTitles(query), query);
         });
     }
 
@@ -998,6 +1047,7 @@
     titlesHeld: titlesHeld,
     whereText: whereText,
     yearsText: yearsText,
-    suggestTitles: suggestTitles
+    suggestTitles: suggestTitles,
+    catalogTitles: catalogTitles
   };
 });
