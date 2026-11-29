@@ -247,12 +247,16 @@
   <div class="container">
     <h2>Discover your next Payroll</h2>
     <h3 class="talent-headline">Available <b id="talent-role">Payroll Specialist</b> talent for hire <span id="talent-place">in Atlanta</span></h3>
-    <div class="title-suggest">
-      <label class="talent-title">
-        <span>Job Title</span>
-        <input id="talent-title" type="text" value="Payroll Specialist" autocomplete="off" aria-label="Job Title">
-      </label>
-      <ul class="title-suggest-list" hidden></ul>
+    <div class="talent-title-row">
+      <div class="talent-title-wrap">
+        <label class="talent-title">
+          <span>Job Title</span>
+          <input id="talent-title" type="text" value="Payroll Specialist" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="talent-suggest" aria-label="Job Title">
+        </label>
+        <button type="button" class="talent-clear-title" id="talent-clear-title" aria-label="Clear job title">×</button>
+        <ul id="talent-suggest" class="talent-suggest" role="listbox" hidden></ul>
+      </div>
+      <button type="button" class="talent-preview" id="talent-preview">Preview candidates</button>
     </div>
     <div class="talent-pills">
       <div class="talent-pill-wrap">
@@ -317,7 +321,7 @@
     <div id="talent-banner" class="talent-banner">
       <div>
         <h3 class="talent-banner-title">Ready to hire?</h3>
-        <p>Select up to 5 candidates to share with a recruiter or call <a href="tel:+16787775627">678-777-5627</a> or <a id="talent-phone" class="talent-phone" href="tel:+14042500790">404-250-0790</a>.</p>
+        <p>Select up to 5 candidates to share with a recruiter or call <a class="talent-phone" href="tel:+16787775627">678-777-5627</a> or <a class="talent-phone" href="tel:+14042500790">404-250-0790</a>.</p>
       </div>
       <a id="talent-connect" class="talent-connect" href="/opt-in.html">Connect with recruiter</a>
     </div>

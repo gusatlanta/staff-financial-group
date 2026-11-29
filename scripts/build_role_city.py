@@ -42,8 +42,8 @@ FILTERS_URL = "https://100xrecruiting.com/api/public/search-filters"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 PHONE = "404-250-0790"
 PHONE_LINKS = (
-    '<a href="tel:+16787775627">678-777-5627</a> or '
-    '<a id="talent-phone" class="talent-phone" href="tel:+14042500790">404-250-0790</a>'
+    '<a class="talent-phone" href="tel:+16787775627">678-777-5627</a> or '
+    '<a class="talent-phone" href="tel:+14042500790">404-250-0790</a>'
 )
 FOOTER_PHONES = (
     '<li><a href="tel:+16787775627">678-777-5627</a> or '
@@ -1130,12 +1130,16 @@ def render_widget(page):
   <div class="container">
     <h2>{"Preview accounting talent" if page["kind"] == "index" else "Discover your next " + esc(role_label)}</h2>
     <h3 class="talent-headline">Available <b id="talent-role">{esc(title or ("accounting" if page["kind"] == "index" else role_label))}</b> talent for hire <span id="talent-place">{esc(place)}</span></h3>
-    <div class="title-suggest">
-      <label class="talent-title">
-        <span>Job Title</span>
-        <input id="talent-title" type="text" value="{esc(title)}" autocomplete="off" aria-label="Job Title">
-      </label>
-      <ul class="title-suggest-list" hidden></ul>
+    <div class="talent-title-row">
+      <div class="talent-title-wrap">
+        <label class="talent-title">
+          <span>Job Title</span>
+          <input id="talent-title" type="text" value="{esc(title)}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="talent-suggest" aria-label="Job Title">
+        </label>
+        <button type="button" class="talent-clear-title" id="talent-clear-title" aria-label="Clear job title">×</button>
+        <ul id="talent-suggest" class="talent-suggest" role="listbox" hidden></ul>
+      </div>
+      <button type="button" class="talent-preview" id="talent-preview">Preview candidates</button>
     </div>
     <div class="talent-pills">
       <div class="talent-pill-wrap">

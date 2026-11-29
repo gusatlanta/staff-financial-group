@@ -1,9 +1,10 @@
 /* Live candidate preview for the Atlanta controller page.
    Skills:  GET https://100xrecruiting.com/api/public/search-filters?title=
    Results: GET https://100xrecruiting.com/api/public/candidate-search?title=&zip=&miles=&min_years=&skills=&edu=
-   Titles:  GET https://100xrecruiting.com/api/public/search-titles?q=
-   Cards use only ref, title, city, state, years, and skills.
-   total is shown only when that key is a real count. */
+   Titles:  GET https://100xrecruiting.com/api/public/search-titles?q=  (max 10, titles only).
+   If that call fails, suggestions fall back to the public title catalog.
+   Cards show at most 9: ref, title, city, state, degree, and titles when the API sends it.
+   The count uses the real total key. It never invents a larger number. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -16,13 +17,28 @@
   var FILTERS_URL = "https://100xrecruiting.com/api/public/search-filters";
   var SEARCH_URL = "https://100xrecruiting.com/api/public/candidate-search";
   var TITLES_URL = "https://100xrecruiting.com/api/public/search-titles";
-  var SHARE_URL = "https://100xrecruiting.com/share/";
+  /* Titles published on https://100xrecruiting.com/search (window.PCS_TITLES). Used only if search-titles fails. */
+  var PUBLIC_CATALOG = [
+    "Controller", "Assistant Controller", "Corporate Controller", "Accounting Controller",
+    "Staff Accountant", "Senior Accountant", "General Accountant", "Accountant",
+    "Payroll Specialist", "Payroll Manager", "Payroll Administrator", "Payroll Accountant", "Payroll Supervisor",
+    "Full Charge Bookkeeper", "Bookkeeper", "Accounting Clerk",
+    "Tax Accountant", "Tax Analyst", "Tax Manager", "Tax Senior", "Tax Preparer", "Senior Tax Accountant", "Tax Associate",
+    "Accounts Payable Specialist", "Accounts Payable Manager", "Accounts Receivable Specialist", "Accounts Receivable Manager",
+    "AP Specialist", "AR Specialist",
+    "CFO", "Chief Financial Officer", "VP of Finance", "VP Finance",
+    "Financial Analyst", "Senior Financial Analyst", "FP&A Analyst",
+    "Auditor", "Senior Auditor", "Audit Manager", "Internal Auditor", "Staff Auditor",
+    "Legal Assistant", "Paralegal", "Litigation Paralegal", "Legal Secretary", "Docketing Clerk", "Legal Administrator",
+    "Attorney", "Associate Attorney", "Litigation Assistant"
+  ];
   var MAX_SELECT = 5;
   var MAX_CARDS = 9;
+  var MAX_SUGGEST = 10;
   var REF_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/;
   var ZIP_PATTERN = /^\d{5}(?:-\d{4})?$/;
   var DEFAULT_EDU = ["Associate", "Bachelors", "Masters", "Doctorate"];
-  var DEFAULT_YEARS = ["1", "3", "5", "7", "10", "15"];
+  var DEFAULT_YEARS = ["1", "3", "5", "7", "10"];
 
   function recruiterTelHref(display) {
     var digits = String(display == null ? "" : display).replace(/\D/g, "");
@@ -55,11 +71,32 @@
     return out;
   }
 
+  function educationChoices(raw) {
+    var list = Array.isArray(raw) ? raw : [];
+    var out = [];
+    list.forEach(function (item) {
+      if (typeof item === "string") {
+        var text = cleanText(item, 80);
+        if (text) out.push({ value: text, label: text });
+        return;
+      }
+      if (!item || typeof item !== "object") return;
+      var value = item.value == null ? "" : String(item.value).trim();
+      var label = cleanText(item.label || item.name || value, 80);
+      if (!value) return;
+      out.push({ value: value, label: label || value });
+    });
+    if (!out.length) {
+      return DEFAULT_EDU.map(function (text) { return { value: text, label: text }; });
+    }
+    return out;
+  }
+
   function filtersFrom(data) {
     var bag = data && typeof data === "object" && !Array.isArray(data) ? data : {};
     var nested = bag.filters && typeof bag.filters === "object" ? bag.filters : {};
     var skills = stringList(Array.isArray(data) ? data : (bag.skills || nested.skills));
-    var education = stringList(bag.education || bag.edu || nested.education || nested.edu);
+    var education = educationChoices(bag.education || bag.edu || nested.education || nested.edu);
     var years = stringList(bag.years || bag.min_years || nested.years || nested.min_years).filter(function (item) {
       return /^\d+$/.test(item);
     });
@@ -80,7 +117,7 @@
     }
     return list.filter(function (item) {
       return item && typeof item === "object";
-    }).slice(0, 24);
+    }).slice(0, MAX_CARDS);
   }
 
   function resultTotal(data) {
@@ -99,7 +136,86 @@
 
   function countLine(shown, total) {
     if (typeof total === "number") return "Top " + shown + " of " + total + " candidates";
+    if (shown < MAX_CARDS) return "Top " + shown + " of " + shown + " candidates";
     return "Top " + shown + " candidates";
+  }
+
+  /* search-titles sometimes returns a Python dict as text, such as {'name': 'staff accountant'}. */
+  function plainTitle(value) {
+    var text = "";
+    var fromDict = false;
+    if (typeof value === "string") text = value;
+    else if (value && typeof value === "object") {
+      fromDict = true;
+      if (typeof value.name === "string") text = value.name;
+      else if (typeof value.title === "string") text = value.title;
+      else if (typeof value.label === "string") text = value.label;
+    }
+    text = String(text || "").replace(/\s+/g, " ").trim();
+    if (!text) return "";
+    if (/[{[\]]/.test(text) || /['"]\s*(?:name|title)\s*['"]\s*:/i.test(text)) {
+      var match = text.match(/['"]\s*(?:name|title)\s*['"]\s*:\s*['"]([^'"]+)/i);
+      if (!match) return "";
+      text = match[1].replace(/\s+/g, " ").trim();
+      fromDict = true;
+    }
+    if (fromDict && text && text === text.toLowerCase()) {
+      text = text.replace(/\b([a-z])/g, function (letter) { return letter.toUpperCase(); });
+    }
+    if (!text || text.length < 2) return "";
+    if (/[{}[\]<>]/.test(text) || /['"]\s*:/.test(text)) return "";
+    if (!/[A-Za-z]/.test(text)) return "";
+    if (/^(null|none|undefined|nan|n\/a)$/i.test(text)) return "";
+    return text.slice(0, 90);
+  }
+
+  function suggestTitles(data) {
+    var list = [];
+    if (Array.isArray(data)) list = data;
+    else if (data && Array.isArray(data.titles)) list = data.titles;
+    else if (data && Array.isArray(data.results)) list = data.results;
+    var out = [];
+    var seen = {};
+    list.forEach(function (item) {
+      var text = plainTitle(item);
+      var key = text.toLowerCase();
+      if (!text || seen[key]) return;
+      seen[key] = true;
+      out.push(text);
+    });
+    return out.slice(0, MAX_SUGGEST);
+  }
+
+  function catalogTitles(query) {
+    var q = String(query || "").trim().toLowerCase().replace(/\s+/g, " ");
+    if (q.length < 2) return [];
+    var words = q.match(/[a-z0-9]+/g) || [];
+    function rank(title) {
+      var text = title.toLowerCase();
+      if (text.indexOf(q) === 0) return 3;
+      if (text.indexOf(q) !== -1) return 2;
+      var tokens = text.match(/[a-z0-9]+/g) || [];
+      var at = 0;
+      var i;
+      for (i = 0; i < tokens.length && at < words.length; i++) {
+        if (tokens[i].indexOf(words[at]) === 0) at++;
+      }
+      return words.length && at === words.length ? 1 : 0;
+    }
+    var scored = [];
+    PUBLIC_CATALOG.forEach(function (title) {
+      var score = rank(title);
+      if (score) scored.push({ score: score, title: title });
+    });
+    scored.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      return a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1;
+    });
+    var out = [];
+    scored.forEach(function (item) {
+      if (out.length < MAX_SUGGEST && out.indexOf(item.title) === -1) out.push(item.title);
+    });
+    return out;
   }
 
   function placePhrase(city) {
@@ -114,21 +230,16 @@
     return REF_PATTERN.test(ref) ? ref : "";
   }
 
-  function cleanTitle(value) {
-    var text = cleanText(typeof value === "string" ? value : "", 120);
-    if (!text || text.charAt(0) === "{" || text.indexOf("'name'") !== -1) return "";
-    return text;
-  }
-
-  function titleSuggestions(data) {
-    var list = [];
-    if (Array.isArray(data)) list = data;
-    else if (data && typeof data === "object") {
-      if (Array.isArray(data.titles)) list = data.titles;
-      else if (Array.isArray(data.results)) list = data.results;
-      else if (Array.isArray(data.suggestions)) list = data.suggestions;
+  function titlesHeld(item) {
+    var titles = item && item.titles;
+    if (Array.isArray(titles)) {
+      var parts = stringList(titles);
+      if (parts.length) return parts.join(", ");
+    } else {
+      var asText = cleanText(titles, 200);
+      if (asText) return asText;
     }
-    return stringList(list).slice(0, 8);
+    return cleanText(item && item.title, 120);
   }
 
   function whereText(item) {
@@ -141,13 +252,9 @@
   function yearsText(item) {
     var years = item && item.years;
     if (typeof years === "string" && /^\d+$/.test(years.trim())) years = Number(years.trim());
-    if (typeof years !== "number" || !isFinite(years) || years <= 0) return "";
+    if (typeof years !== "number" || !isFinite(years) || years < 0) return "";
     var n = Math.round(years);
     return n === 1 ? "1 year of experience" : n + " years of experience";
-  }
-
-  function shareHref(ref) {
-    return REF_PATTERN.test(ref) ? SHARE_URL + encodeURIComponent(ref) + "#request-resume" : "";
   }
 
   function svgIcon(paths) {
@@ -195,7 +302,6 @@
     var emptyEl = document.getElementById("talent-empty");
     var fallbackEl = document.getElementById("talent-fallback");
     var bannerEl = document.getElementById("talent-banner");
-    var phoneEl = document.getElementById("talent-phone");
     var connectEl = document.getElementById("talent-connect");
     var gridEl = document.getElementById("talent-grid");
     var limitEl = document.getElementById("talent-limit");
@@ -206,11 +312,9 @@
     var skillsMsg = document.getElementById("talent-skills-msg");
     var eduList = document.getElementById("talent-edu");
     var yearsList = document.getElementById("talent-years");
-
-    if (phoneEl) {
-      phoneEl.textContent = RECRUITER_PHONE;
-      phoneEl.setAttribute("href", recruiterTelHref(RECRUITER_PHONE));
-    }
+    var suggestList = document.getElementById("talent-suggest");
+    var clearTitleBtn = document.getElementById("talent-clear-title");
+    var previewBtn = document.getElementById("talent-preview");
 
     var applied = { zip: "", miles: "", skills: [], edu: "", minYears: "" };
     var selected = [];
@@ -247,7 +351,6 @@
       var value = source.value;
       if (titleInput && titleInput !== source && titleInput.value !== value) titleInput.value = value;
       if (heroTitle && heroTitle !== source && heroTitle.value !== value) heroTitle.value = value;
-      updateRole();
       updateLinks();
     }
 
@@ -328,14 +431,17 @@
       any.appendChild(document.createTextNode("Any"));
       list.appendChild(any);
       options.forEach(function (option) {
+        var value = typeof option === "string" ? option : String((option && option.value) || "");
+        var text = typeof option === "string" ? option : String((option && (option.label || option.value)) || "");
+        if (!value) return;
         var label = document.createElement("label");
         var input = document.createElement("input");
         input.type = "radio";
         input.name = groupName;
-        input.value = option;
-        input.checked = option === current;
+        input.value = value;
+        input.checked = value === current;
         label.appendChild(input);
-        label.appendChild(document.createTextNode(groupName === "talent-years" ? option + "+ years" : option));
+        label.appendChild(document.createTextNode(groupName === "talent-years" ? value + "+ years" : text));
         list.appendChild(label);
       });
     }
@@ -407,9 +513,7 @@
     }
 
     function showResults(data) {
-      var items = resultItems(data).filter(function (item) {
-        return cleanTitle(item.title);
-      }).slice(0, MAX_CARDS);
+      var items = resultItems(data);
       if (!items.length) {
         showEmpty();
         return;
@@ -431,11 +535,7 @@
       if (gridEl) {
         gridEl.hidden = false;
         gridEl.textContent = "";
-        items.forEach(function (item) {
-          if (!cleanTitle(item.title)) return;
-          var card = renderCard(item);
-          if (card && card.classList && card.classList.contains("talent-card")) gridEl.appendChild(card);
-        });
+        items.forEach(function (item) { gridEl.appendChild(renderCard(item)); });
       }
       updateLinks();
     }
@@ -444,11 +544,10 @@
       var card = document.createElement("article");
       card.className = "talent-card";
       var ref = refId(item);
-      var title = cleanTitle(item.title);
-      if (!title) return document.createElement("span");
+      var title = cleanText(item.title, 120) || "Controller";
       var where = whereText(item);
-      var years = yearsText(item);
-      var skills = stringList(item.skills).slice(0, 6);
+      var held = titlesHeld(item);
+      var degree = cleanText(item.degree, 80);
 
       var top = document.createElement("div");
       top.className = "talent-card-top";
@@ -491,36 +590,28 @@
         place.textContent = where;
         card.appendChild(place);
       }
-      if (years) {
-        var yearsEl = document.createElement("p");
-        yearsEl.className = "talent-years";
-        yearsEl.textContent = years;
-        card.appendChild(yearsEl);
-      }
 
       var rule = document.createElement("hr");
       rule.className = "talent-rule";
       card.appendChild(rule);
 
-      if (skills.length) {
-        var chips = document.createElement("div");
-        chips.className = "talent-chips";
-        skills.forEach(function (skill) {
-          var chip = document.createElement("span");
-          chip.className = "talent-chip";
-          chip.textContent = skill;
-          chips.appendChild(chip);
-        });
-        card.appendChild(chips);
+      if (held) {
+        var titles = document.createElement("p");
+        titles.className = "talent-meta";
+        titles.appendChild(svgIcon(BUILDING_PATHS));
+        var titlesText = document.createElement("span");
+        titlesText.textContent = held;
+        titles.appendChild(titlesText);
+        card.appendChild(titles);
       }
-      if (ref) {
-        var link = document.createElement("a");
-        link.className = "talent-request";
-        link.href = shareHref(ref);
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Request this candidate";
-        card.appendChild(link);
+      if (degree) {
+        var school = document.createElement("p");
+        school.className = "talent-meta";
+        school.appendChild(svgIcon(CAP_PATHS));
+        var degreeText = document.createElement("span");
+        degreeText.textContent = degree;
+        school.appendChild(degreeText);
+        card.appendChild(school);
       }
       return card;
     }
@@ -574,10 +665,7 @@
           applied.skills = applied.skills.filter(function (skill) {
             return skillChoices.indexOf(skill) !== -1;
           });
-          if (!skillChoices.length && skillsMsg) {
-            skillsMsg.textContent = "";
-            skillsMsg.hidden = true;
-          }
+          if (!skillChoices.length && skillsMsg) skillsMsg.textContent = "No skills listed for this title.";
           renderSkillChoices();
           fillChoices(eduList, "talent-edu", filters.education, applied.edu);
           fillChoices(yearsList, "talent-years", filters.years, applied.minYears);
@@ -585,15 +673,8 @@
         })
         .catch(function (err) {
           if (err && err.name === "AbortError") return;
-          if (skillsList && skillsList.querySelector("input")) {
-            if (skillsMsg) skillsMsg.hidden = true;
-            return;
-          }
           skillChoices = [];
-          if (skillsMsg) {
-            skillsMsg.textContent = "";
-            skillsMsg.hidden = true;
-          }
+          if (skillsMsg) skillsMsg.textContent = "Skills are unavailable right now.";
           renderSkillChoices();
           fillChoices(eduList, "talent-edu", DEFAULT_EDU, applied.edu);
           fillChoices(yearsList, "talent-years", DEFAULT_YEARS, applied.minYears);
@@ -738,16 +819,21 @@
     });
 
     document.addEventListener("click", function (event) {
-      if (!openName) return;
-      if (rootEl.contains(event.target)) {
-        var inside = event.target.closest(".talent-panel, [data-panel-open]");
-        if (inside) return;
+      if (openName) {
+        var insidePanel = event.target.closest && event.target.closest(".talent-panel, [data-panel-open]");
+        if (!(rootEl.contains(event.target) && insidePanel)) closePanels();
       }
-      closePanels();
+      if (suggestList && !suggestList.hidden) {
+        var insideTitle = event.target.closest && event.target.closest(".talent-title-wrap");
+        if (!insideTitle) hideSuggest();
+      }
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closePanels();
+      if (event.key === "Escape") {
+        closePanels();
+        hideSuggest();
+      }
     });
 
     window.addEventListener("resize", function () {
@@ -756,12 +842,216 @@
       if (panel && !panel.hidden) placePanel(panel);
     });
 
+    var SUGGEST_WAIT = 200;
+    var suggestTimer = 0;
+    var suggestAbort = null;
+    var suggestActive = -1;
+
+    function cancelSuggest() {
+      window.clearTimeout(suggestTimer);
+      suggestTimer = 0;
+      if (suggestAbort) {
+        suggestAbort.abort();
+        suggestAbort = null;
+      }
+    }
+
+    function syncClearTitle() {
+      if (!clearTitleBtn) return;
+      clearTitleBtn.hidden = !titleValue();
+    }
+
+    function hideSuggest() {
+      suggestActive = -1;
+      if (!suggestList) return;
+      suggestList.hidden = true;
+      suggestList.textContent = "";
+      if (titleInput) titleInput.setAttribute("aria-expanded", "false");
+    }
+
+    function markMatches(title, query) {
+      var frag = document.createDocumentFragment();
+      var words = String(query || "").toLowerCase().split(/\s+/).filter(function (word) {
+        return word.length >= 2;
+      });
+      var lower = title.toLowerCase();
+      var ranges = [];
+      words.forEach(function (word) {
+        var from = 0;
+        while (from < lower.length) {
+          var at = lower.indexOf(word, from);
+          if (at < 0) break;
+          if (at === 0 || !/[a-z0-9]/i.test(title.charAt(at - 1))) ranges.push([at, at + word.length]);
+          from = at + word.length;
+        }
+      });
+      ranges.sort(function (a, b) { return a[0] - b[0]; });
+      var merged = [];
+      ranges.forEach(function (range) {
+        if (!merged.length || range[0] > merged[merged.length - 1][1]) merged.push(range.slice());
+        else merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], range[1]);
+      });
+      var cursor = 0;
+      merged.forEach(function (range) {
+        if (range[0] > cursor) frag.appendChild(document.createTextNode(title.slice(cursor, range[0])));
+        var strong = document.createElement("strong");
+        strong.textContent = title.slice(range[0], range[1]);
+        frag.appendChild(strong);
+        cursor = range[1];
+      });
+      if (cursor < title.length) frag.appendChild(document.createTextNode(title.slice(cursor)));
+      if (!merged.length) frag.appendChild(document.createTextNode(title));
+      return frag;
+    }
+
+    function showSuggest(titles, query) {
+      if (!suggestList) return;
+      suggestList.textContent = "";
+      suggestActive = -1;
+      if (!titles.length) {
+        hideSuggest();
+        return;
+      }
+      titles.forEach(function (title) {
+        var item = document.createElement("li");
+        item.setAttribute("role", "presentation");
+        var button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("role", "option");
+        button.setAttribute("data-suggest", title);
+        button.appendChild(markMatches(title, query));
+        item.appendChild(button);
+        suggestList.appendChild(item);
+      });
+      suggestList.hidden = false;
+      if (titleInput) titleInput.setAttribute("aria-expanded", "true");
+    }
+
+    function moveSuggest(step) {
+      if (!suggestList || suggestList.hidden) return;
+      var buttons = suggestList.querySelectorAll("[data-suggest]");
+      if (!buttons.length) return;
+      suggestActive = (suggestActive + step + buttons.length) % buttons.length;
+      buttons.forEach(function (button, index) {
+        button.classList.toggle("is-active", index === suggestActive);
+      });
+      if (buttons[suggestActive].scrollIntoView) buttons[suggestActive].scrollIntoView({ block: "nearest" });
+    }
+
+    function pickTitle(value) {
+      cancelSuggest();
+      if (titleInput) titleInput.value = value;
+      if (heroTitle) heroTitle.value = value;
+      updateRole();
+      updateLinks();
+      syncClearTitle();
+      hideSuggest();
+      applied.skills = [];
+      syncPills();
+      loadSkills();
+      search();
+    }
+
+    function loadSuggest() {
+      var query = titleValue();
+      syncClearTitle();
+      if (query.length < 2) {
+        hideSuggest();
+        return;
+      }
+      if (suggestAbort) suggestAbort.abort();
+      suggestAbort = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var params = new URLSearchParams();
+      params.set("q", query);
+      var options = { headers: { Accept: "application/json" } };
+      if (suggestAbort) options.signal = suggestAbort.signal;
+      fetch(TITLES_URL + "?" + params.toString(), options)
+        .then(function (res) {
+          if (!res.ok) throw new Error("titles failed");
+          return res.json();
+        })
+        .then(function (data) {
+          if (titleValue() !== query) return;
+          showSuggest(suggestTitles(data), query);
+        })
+        .catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          if (titleValue() !== query) return;
+          showSuggest(catalogTitles(query), query);
+        });
+    }
+
+    function scheduleSuggest() {
+      cancelSuggest();
+      syncClearTitle();
+      if (titleValue().length < 2) {
+        hideSuggest();
+        return;
+      }
+      suggestTimer = window.setTimeout(loadSuggest, SUGGEST_WAIT);
+    }
+
     function onTitleInput(event) {
       syncTitle(event.target);
-      schedule();
+      syncClearTitle();
+      scheduleSuggest();
     }
-    if (titleInput) titleInput.addEventListener("input", onTitleInput);
+    if (titleInput) {
+      titleInput.addEventListener("input", onTitleInput);
+      titleInput.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          moveSuggest(1);
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          moveSuggest(-1);
+        } else if (event.key === "Escape") {
+          hideSuggest();
+        } else if (event.key === "Enter") {
+          var chosen = suggestList && suggestList.querySelectorAll("[data-suggest]")[suggestActive];
+          if (chosen) {
+            event.preventDefault();
+            pickTitle(chosen.getAttribute("data-suggest"));
+          } else {
+            event.preventDefault();
+            cancelSuggest();
+            hideSuggest();
+            loadSkills();
+            search();
+          }
+        }
+      });
+      titleInput.addEventListener("focus", function () {
+        if (titleValue().length >= 2) scheduleSuggest();
+      });
+    }
     if (heroTitle) heroTitle.addEventListener("input", onTitleInput);
+    if (suggestList) {
+      suggestList.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-suggest]");
+        if (!button) return;
+        pickTitle(button.getAttribute("data-suggest"));
+      });
+    }
+    if (clearTitleBtn) {
+      clearTitleBtn.addEventListener("click", function () {
+        cancelSuggest();
+        if (titleInput) titleInput.value = "";
+        if (heroTitle) heroTitle.value = "";
+        updateRole();
+        updateLinks();
+        syncClearTitle();
+        hideSuggest();
+        if (titleInput) titleInput.focus();
+      });
+    }
+    if (previewBtn) {
+      previewBtn.addEventListener("click", function () {
+        hideSuggest();
+        loadSkills();
+        search();
+      });
+    }
 
     document.querySelectorAll("[data-title]").forEach(function (button) {
       button.addEventListener("click", function () {
@@ -770,127 +1060,20 @@
         if (heroTitle) heroTitle.value = value;
         updateRole();
         updateLinks();
+        syncClearTitle();
+        cancelSuggest();
+        hideSuggest();
         schedule();
       });
     });
+    syncClearTitle();
 
-    function bindCard(card) {
-      var box = card.querySelector(".talent-check");
-      if (!box || box.getAttribute("data-bound") === "1") return;
-      box.setAttribute("data-bound", "1");
-      var ref = card.getAttribute("data-ref") || "";
-      if (!ref) return;
-      box.addEventListener("change", function () {
-        if (box.checked) {
-          if (selected.length >= MAX_SELECT) {
-            box.checked = false;
-            if (limitEl) {
-              limitEl.hidden = false;
-              limitEl.textContent = "Select up to 5 candidates.";
-            }
-            return;
-          }
-          if (selected.indexOf(ref) === -1) selected.push(ref);
-        } else {
-          selected = selected.filter(function (id) { return id !== ref; });
-          if (limitEl) limitEl.hidden = true;
-        }
-        card.classList.toggle("is-selected", box.checked);
-        updateLinks();
-      });
-    }
-
-    var prerendered = rootEl.getAttribute("data-prerendered") === "1";
-    if (prerendered) {
-      applied.zip = rootEl.getAttribute("data-zip") || "";
-      applied.miles = rootEl.getAttribute("data-miles") || "";
-      if (zipInput && applied.zip) zipInput.value = applied.zip;
-      if (milesInput && applied.miles) milesInput.value = applied.miles;
-      if (gridEl) gridEl.querySelectorAll(".talent-card").forEach(bindCard);
-      syncPills();
-    }
-    if (eduList && !eduList.querySelector("input")) fillChoices(eduList, "talent-edu", DEFAULT_EDU, applied.edu);
-    if (yearsList && !yearsList.querySelector("input")) fillChoices(yearsList, "talent-years", DEFAULT_YEARS, applied.minYears);
-
-    var heroForm = document.querySelector("form.ctrl-search");
-    if (heroForm) {
-      heroForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-        var zipField = document.getElementById("ctrl-zip");
-        var zip = zipField ? zipField.value.trim() : "";
-        if (zip && !ZIP_PATTERN.test(zip)) {
-          if (zipError) zipError.hidden = false;
-          return;
-        }
-        if (zipError) zipError.hidden = true;
-        applied.zip = zip;
-        applied.miles = zip ? ((milesInput && milesInput.value) || applied.miles || "25") : "";
-        if (zipInput) zipInput.value = zip;
-        syncPills();
-        updateLinks();
-        search();
-        rootEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    }
-
-    function bindSuggest(input) {
-      if (!input) return;
-      var wrap = input.closest(".title-suggest") || input.parentElement;
-      if (!wrap) return;
-      var list = wrap.querySelector(".title-suggest-list");
-      if (!list) return;
-      var timer = 0;
-      input.addEventListener("input", function () {
-        window.clearTimeout(timer);
-        var q = input.value.trim();
-        if (q.length < 2) {
-          list.hidden = true;
-          list.textContent = "";
-          return;
-        }
-        timer = window.setTimeout(function () {
-          fetch(TITLES_URL + "?q=" + encodeURIComponent(q), { headers: { Accept: "application/json" } })
-            .then(function (res) {
-              if (!res.ok) throw new Error("titles");
-              return res.json();
-            })
-            .then(function (data) {
-              var titles = titleSuggestions(data);
-              list.textContent = "";
-              if (!titles.length) {
-                list.hidden = true;
-                return;
-              }
-              titles.forEach(function (title) {
-                var item = document.createElement("li");
-                var btn = document.createElement("button");
-                btn.type = "button";
-                btn.textContent = title;
-                btn.addEventListener("click", function () {
-                  if (titleInput) titleInput.value = title;
-                  if (heroTitle) heroTitle.value = title;
-                  list.hidden = true;
-                  updateRole();
-                  updateLinks();
-                  schedule();
-                });
-                item.appendChild(btn);
-                list.appendChild(item);
-              });
-              list.hidden = false;
-            })
-            .catch(function () { list.hidden = true; });
-        }, 250);
-      });
-    }
-    bindSuggest(titleInput);
-    bindSuggest(heroTitle);
-
+    fillChoices(eduList, "talent-edu", DEFAULT_EDU, "");
+    fillChoices(yearsList, "talent-years", DEFAULT_YEARS, "");
     updateRole();
     updateLinks();
-    if (!(skillsList && skillsList.querySelector("input"))) loadSkills();
-    else loadSkills();
-    if (!prerendered) search();
+    loadSkills();
+    search();
   }
 
   return {
@@ -904,9 +1087,10 @@
     countLine: countLine,
     placePhrase: placePhrase,
     refId: refId,
-    cleanTitle: cleanTitle,
+    titlesHeld: titlesHeld,
     whereText: whereText,
     yearsText: yearsText,
-    shareHref: shareHref
+    suggestTitles: suggestTitles,
+    catalogTitles: catalogTitles
   };
 });
