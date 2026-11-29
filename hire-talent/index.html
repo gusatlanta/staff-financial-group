@@ -144,9 +144,14 @@
     .talent-where { margin: 8px 0 0; font: 700 12px var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
     .talent-now { display: inline-block; margin-top: 8px; align-self: flex-start; background: rgba(42,156,192,.12); color: var(--blue-dark); border-radius: 999px; font: 700 12px var(--font-body); padding: 3px 8px; }
     .talent-rule { height: 2px; border: 0; background: var(--blue); margin: 14px 0 12px; }
-    .talent-assess { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; font: 700 12px var(--font-body); letter-spacing: .04em; color: var(--ink); }
-    .talent-assess img { width: 16px; height: 18px; object-fit: contain; }
-    .talent-stars { color: #c8960c; letter-spacing: .06em; }
+    .talent-grade { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; }
+    .talent-rank {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 1.5rem; height: 1.5rem; padding: 0 6px; border-radius: 999px;
+      border: 1px solid #b7d4d8; background: #fff; color: #0f5a82;
+      font: 800 13px/1 var(--font-body);
+    }
+    .talent-stars { color: #1a76a7; letter-spacing: .08em; font-size: 15px; line-height: 1; }
     .talent-stars .is-empty { color: #d5dbe3; }
     .talent-years { margin: 0 0 8px; font: 400 14px var(--font-body); color: var(--text); }
     .talent-meta { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0 0; font: 400 14px var(--font-body); color: var(--text); }
@@ -848,7 +853,7 @@
     var mark = document.createElement("img");
     mark.className = "talent-mark";
     mark.src = "/img/sfg-mark.png";
-    mark.alt = "";
+    mark.alt = "Staff Financial";
     mark.width = 22;
     mark.height = 26;
     wrap.appendChild(mark);
@@ -896,33 +901,45 @@
       now.textContent = avail;
       card.appendChild(now);
     }
+    var rank = "";
+    if (c && Object.prototype.hasOwnProperty.call(c, "rank")) {
+      var rankText = String(c.rank == null ? "" : c.rank).trim().toUpperCase();
+      if (rankText === "A" || rankText === "B" || rankText === "C") rank = rankText;
+    }
+    var stars = null;
+    if (c && Object.prototype.hasOwnProperty.call(c, "star_rating")) {
+      var starValue = c.star_rating;
+      if (typeof starValue === "string" && /^\d+$/.test(starValue.trim())) starValue = Number(starValue.trim());
+      if (typeof starValue === "number" && isFinite(starValue) && Math.floor(starValue) === starValue && starValue >= 1 && starValue <= 5) {
+        stars = starValue;
+      }
+    }
+    if (rank || stars != null) {
+      var grade = document.createElement("p");
+      grade.className = "talent-grade";
+      if (rank) {
+        var badge = document.createElement("span");
+        badge.className = "talent-rank";
+        badge.textContent = rank;
+        badge.setAttribute("aria-label", "Grade " + rank);
+        grade.appendChild(badge);
+      }
+      if (stars != null) {
+        var glyphs = document.createElement("span");
+        glyphs.className = "talent-stars";
+        glyphs.setAttribute("aria-label", stars + " out of 5 stars");
+        glyphs.appendChild(document.createTextNode("★★★★★".slice(0, stars)));
+        var emptyStars = document.createElement("span");
+        emptyStars.className = "is-empty";
+        emptyStars.textContent = "☆☆☆☆☆".slice(0, 5 - stars);
+        glyphs.appendChild(emptyStars);
+        grade.appendChild(glyphs);
+      }
+      card.appendChild(grade);
+    }
     var rule = document.createElement("hr");
     rule.className = "talent-rule";
     card.appendChild(rule);
-    var stars = starRating(c);
-    if (stars != null) {
-      var assess = document.createElement("p");
-      assess.className = "talent-assess";
-      var logo = document.createElement("img");
-      logo.src = "/img/sfg-mark.png";
-      logo.alt = "";
-      assess.appendChild(logo);
-      assess.appendChild(document.createTextNode("Recruiter Assessment"));
-      var glyphs = document.createElement("span");
-      glyphs.className = "talent-stars";
-      glyphs.setAttribute("aria-hidden", "true");
-      var filled = Math.max(0, Math.min(5, Math.round(stars)));
-      glyphs.appendChild(document.createTextNode("★★★★★".slice(0, filled)));
-      var empty = document.createElement("span");
-      empty.className = "is-empty";
-      empty.textContent = "☆☆☆☆☆".slice(0, 5 - filled);
-      glyphs.appendChild(empty);
-      assess.appendChild(glyphs);
-      var score = document.createElement("span");
-      score.textContent = stars.toFixed(1);
-      assess.appendChild(score);
-      card.appendChild(assess);
-    }
     var years = yearsLine(c);
     if (years) {
       var yearsEl = document.createElement("p");
