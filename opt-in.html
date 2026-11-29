@@ -442,6 +442,17 @@ document.getElementById('navToggle').addEventListener('click',function(){documen
   </div>
 </footer>
 
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var title = params.get('title');
+  var zip = params.get('zip');
+  var role = document.getElementById('r-role');
+  var loc = document.getElementById('r-location');
+  if (title && role) role.value = title;
+  if (zip && loc) loc.value = zip;
+})();
+</script>
 <script src="js/human-check.js"></script>
 <script src="js/main.js"></script>
 </body>
