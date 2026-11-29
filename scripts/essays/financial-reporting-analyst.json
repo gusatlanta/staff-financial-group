@@ -1,0 +1,360 @@
+{
+  "atlanta": {
+    "duties": [
+      "A reporting analyst hired by a downtown or Midtown team builds the package a controller will review. Statements have to foot. Consolidations have to tie to every entity that feeds them. Flux is the short written bridge, so a reviewer can see what moved without calling another meeting to decode a workbook. Account mappings are checked before a new account lands in the wrong grouping. During close, one file is current and older drafts are named, so a copy from earlier in the week cannot be the version that gets presented.",
+      "The analyst supports the controller and leaves the forecast alone. This search is the historical package, not an FP&A assignment. Intown employers still differ in what that package contains. A professional services firm may be tying partner balances and work in process. A distributor is folding inventory and rebate accounts into the same set. A healthcare operator is pulling department totals that have to agree to the ledger. Someone who wants a driver model and an outlook should open a planning search. This hire makes the closed numbers solid enough for a controller to sign."
+    ],
+    "skills": [
+      "The first screen is whether a skeptical reviewer will accept the bridge. Tied totals are only the start. The sentence beside a variance should name what moved, which statement line holds it, and whether the mapping still looks right. An analyst who drops a pivot on a slide and stops will struggle in close week, because nobody has time to interview them about their own file. Notes from the controller should come back as one clean version, not as a stack of unnamed copies.",
+      "Judgment about the edge of the job matters as much as the mechanics. When a question is really about the outlook, a strong reporting analyst hands it back. They stay steady if the first tie out is wrong. Several entities on one package do not throw them. Commute is part of the practical test: some desks are a MARTA ride and a walk, others depend on a deck where parking is paid, and the file discipline has to hold either way. Ease in a forecast meeting does not replace a reviewable package."
+    ],
+    "software": [
+      "Start with the consolidation tool the employer already runs. In interviews, candidates talk about Hyperion, about OneStream, or about a large workbook when the company still combines entities in cells. Those names are examples people bring up. They are not a rule for downtown desks or Midtown desks, and a capable package builder should not be discarded over a missing logo. The useful test is whether they have tied a real consolidation and can say where the difference usually hides.",
+      "Excel stays in the stack beside that tool. Movement notes, proofs that the entities agree, and the mapping review often live in workbooks even when a platform holds the official combined result. The trial balance begins in the ERP. Ask for the ledger by its real name. It may be a mid market product or a system a parent company already standardized. A person who cannot pull a trial balance from the ledger on the resume will not keep versions clean once the close is moving."
+    ],
+    "pay": [
+      "Readers who open the public 2027 Salary Guide are looking at asks people made in 2026. Financial Reporting Analyst never received a line of its own on that table. Inventing a median for the blank would be a guess, so we do not do it. The line the guide does print is FP&A / Financial Analyst, and that line describes a different seat. Its median desired base is $98.5K.",
+      "Treat the figure as news about planning pay, not as the price of a consolidation hire anywhere intown. Behind the table are 805 questionnaires gathered from January through October 2026. They record desired base, and the published summary is a median. No band was attached, and the respondents were not answering under this reporting title. A manager who repeats $98.5K as the going rate for package work has started the offer talk on the wrong job."
+    ],
+    "hiring": [
+      "Choose Direct Hire when the controller needs a partner who will still be here for the next close and the one after it. Choose contract or interim when the current close is already late, when auditors are in the building, or while a Direct Hire search is underway. State which days are in the office. Rail reaches some intown buildings and skips others. Paid parking changes the decision for people who would otherwise accept the work. Being on site while the package locks is reasonable. Treating the whole month as that lock, and revealing it late, empties the short list.",
+      "The business you run changes the package more than the block you sit on. Services firms, distribution companies, and healthcare operators do not explain the same movements. Share the industry, the ledger, and whether this person will support one controller or a small reporting pod. Those facts are enough to begin. Hiding the on site pattern until a final conversation drives off analysts who would have accepted a schedule they had heard at the start."
+    ],
+    "faqs": [
+      {
+        "q": "Is a reporting analyst the same hire as someone in FP&A?",
+        "a": "No. This person builds the historical package and supports a controller. Budget ownership and the forecast sit in a planning search. Keeping the two apart stops the interviews from filling with the wrong work."
+      },
+      {
+        "q": "Do candidates have to know Hyperion or OneStream?",
+        "a": "No brand is mandatory downtown or in Midtown. We match the consolidation method you already use, platform or workbook, and we still look for Excel plus a real ERP. A missing logo is a weak reason to cut someone who has tied the numbers."
+      },
+      {
+        "q": "What pay figure should we cite for this title?",
+        "a": "Cite none as if it were measured. The guide skipped Financial Reporting Analyst. We will not make up a midpoint. The planning line has its own median, and that median belongs with a planning hire."
+      },
+      {
+        "q": "Does this analyst run the close?",
+        "a": "The controller runs the close. The analyst keeps the package, the tie out, the written movement, the map, and the current file in order. Signature authority stays upstairs from this seat."
+      },
+      {
+        "q": "How often is the work in the office?",
+        "a": "Decide that on purpose. Close week in the building is common. Some intown offices are a rail stop plus a walk, and others depend on a paid deck. Say which pattern you mean before people travel in."
+      }
+    ]
+  },
+  "alpharetta": {
+    "duties": [
+      "Software and payments companies along GA-400, including the offices around Windward, put deferred revenue in the middle of the monthly package. The reporting analyst assembles that package, ties the entities, and writes flux a reviewer can read without a translator. Billings, recognized revenue, and the deferred balance have to agree, and the note has to say which of the three moved. Account maps need another look after a price change or a new product code. Versions matter when finance and the billing owner are both inside the bridge file while the close is open.",
+      "A controller still owns the signoff. Board or investor questions often land the same day the package does. The questions sound forward, yet this seat answers from the period that already closed. Owning the outlook is a separate hire, even when those questions arrive in the same meeting. If the room wants a bookings case, a retention view, or a cash model, that chair is FP&A. The reporting analyst keeps the historical story straight so a planner is not inventing the actuals."
+    ],
+    "skills": [
+      "Listen for someone who can describe a deferred revenue movement in ordinary sentences. They should separate a balance that grew because billings outran recognition from a balance that moved because a mapping changed. They should also know when to stop talking. A director who asks what next quarter does is knocking on a planning door. The right analyst points at that door instead of improvising an outlook under the statements.",
+      "Close support is the rest of the screen. This person takes markup from the controller and returns one agreed file. They are careful with revenue account maps after an implementation, because a payments company can add processing cost lines faster than the chart absorbs them. They do not have to star in the forecast meeting. They do have to be the colleague a controller trusts when an investor asks which file is final."
+    ],
+    "software": [
+      "Use the consolidation tool the company installed, not a corridor fashion. People interviewing here mention Hyperion, mention OneStream, or mention a workbook that outgrew its first author. Saying those names is not a local ordinance, and none of them is an automatic pass or fail for an Alpharetta seat. A smaller payments firm may still combine two entities in cells. A larger software group may already live on a platform. Match the analyst to the screen the controller opens.",
+      "Excel is usually where the revenue bridge gets proven, even if a platform stores the official consolidation. The ERP, often with a billing subledger beside it, supplies the actuals. Ask which billing system feeds the deferred account. An analyst who has only exported a generic trial balance, and has never walked bookings to billings to revenue, will write flux this market will not accept."
+    ],
+    "pay": [
+      "Compensation talk in this market has to stay glued to the right title. The 2026 salary guide does not break out Financial Reporting Analyst. We are not going to pencil in a median the table skipped. What the table does show, for a chair with another mandate, is an FP&A / Financial Analyst median of desired base equal to $98.5K. Planning pay is background. It is a poor offer anchor for the person who ties the package.",
+      "The public heading on that research is the 2027 Salary Guide. Under the heading, the figures record asks made in 2026. The sample is 805 questionnaires, taken in the span from January to October 2026. Desired base is the field they filled in. A median is the summary. Nobody published a spread, and nobody published a reporting analyst midpoint. A board that wants a model owner should budget the planning seat instead of borrowing this neighbor number."
+    ],
+    "hiring": [
+      "Direct Hire is the path when the reporting chair should still be filled after the next board meeting. Contract help fits a billing system change, a quarter that landed badly, or coverage while you look for that Direct Hire colleague. Investor calendars do not slide because a drive is annoying. Say whether the week the package is open is spent around Windward or on a call. People in Roswell or Milton chose GA-400 so the morning would stay shorter. A role that is quietly a daily trip to a distant tower will not hold them.",
+      "Tell us how many entities consolidate, whether deferred revenue is material, and who reads the flux first, the controller or the investors. Those details decide who is worth approaching. Weeks outside the close are often split between home and the office. The person supporting the controller still needs to be reachable when the package is open and someone on the board asks which version is true."
+    ],
+    "faqs": [
+      {
+        "q": "Who should answer an investor asking about next quarter?",
+        "a": "The planner owns the forward view. A reporting analyst can explain the closed period, including how deferred revenue moved, and should hand back any request to invent the outlook in that same conversation."
+      },
+      {
+        "q": "Is deferred revenue reporting work or planning work?",
+        "a": "Both desks touch it for different reasons. Reporting ties the balance and explains the movement that already happened. Planning builds the case around it. One posting that demands both needs a conscious choice."
+      },
+      {
+        "q": "How should we use the published median?",
+        "a": "Keep it on the planning title it actually describes. Package work was not given a separate median in the guide. Filling a board slide with a homemade number would misstate the research."
+      },
+      {
+        "q": "Is this a Direct Hire or a contract seat?",
+        "a": "Direct Hire when you want the chair occupied after this board cycle. Contract when a billing conversion or a rough quarter needs coverage, including the weeks a longer search is still open."
+      },
+      {
+        "q": "Will candidates drive the length of GA-400 every day?",
+        "a": "People who settled at the northern end of the corridor resist a daily trip that is really some other office. Name the building, the close week rule, and any split week in the first note."
+      }
+    ]
+  },
+  "marietta": {
+    "duties": [
+      "Controllers at plants along I-75 need a package that includes job cost, not only a tidy corporate income statement. The reporting analyst brings the plant results in, ties them, and writes the flux in words an owner can finish. Movement in labor, material, or overhead has to be visible, and it has to land on the right statement line. Links between job cost codes and the general ledger get checked when the shop adds a code. Two copies of the file, one at the plant and one in the office, are a common way the month goes wrong. Holding a single current copy is part of the assignment.",
+      "Owners want the variance told simply. Simple language is not a forecast. This analyst explains the period that closed. Volume, staffing, or scrap for a later month belongs to a planning seat when you need that view owned. The reporting hire supports the controller, who is often the person translating the statements for an owner. If that owner asks for history and outlook inside one headcount, say so before the posting goes out. You would be running two searches."
+    ],
+    "skills": [
+      "Plain speech is a real skill on these searches, and it is not a lesser one. An owner who walks the floor will not finish a memo written for a technical accounting audience. The analyst still has to be right about the tie out. We look for a person who can say, in a few sentences, why job cost moved and whether the map or the shop caused it. They should be unimpressed by a plug that forces the plant file to match the office file.",
+      "They also need a firm sense of the assignment they accepted. Helping the controller through the month is the work. Building the annual budget because an owner asked in the hallway is how the role slides into FP&A without a decision. Better candidates name that slide. They have worked where inventory and production sit inside the numbers, rather than only where revenue arrives as a subscription. That plant background is what the conversation with the owner requires."
+    ],
+    "software": [
+      "Plenty of manufacturers at this size still combine companies in a spreadsheet. Larger operations have moved that work onto a platform, and candidates from those shops will say Hyperion or OneStream. Both patterns show up when we talk to people. Neither pattern is a rule for the I-75 corridor, and a tool brand is not the price of admission. Match the person to the file the controller actually opens on the first morning of close.",
+      "The ERP matters because job cost lives there, or in a module the plant trusts more than the general ledger. Excel is where the bridge from the shop report to the statements usually gets built, and where extra copies multiply if nobody watches the folder. Ask whether purchasing, inventory, and jobs share one ledger. An analyst who has never agreed a production report to the books will write a story the owner cannot use."
+    ],
+    "pay": [
+      "Pay for this title has a hole in the published research, and the hole should stay visible to an owner. No row named Financial Reporting Analyst appears in the guide. Creating a midpoint to fill the silence would mislead the person writing the offer, so that midpoint will not be created here. Separately, FP&A / Financial Analyst is on the guide, and desired base for that planning title has its median at $98.5K. Read that figure as the planning market. The person who ties job cost into the statements is outside that market.",
+      "You will find the table on the public 2027 Salary Guide. The asks themselves were made during 2026. The count is 805 questionnaires, collected across January and the months that follow, through October 2026. Desired base is what people stated. The median is what got published. The page does not offer a spread, and it does not offer a reporting specific figure an owner can quote as if the research had measured plant package work."
+    ],
+    "hiring": [
+      "Direct Hire makes sense when the controller wants the same hands on every close this year. A contract analyst can carry a system change, a physical count, or the gap before that Direct Hire starts. Time in the building is more common at these plants than in analyst groups farther up the map. The owner wants to meet the person who wrote the variance. I-75 is a drive candidates from Kennesaw, Smyrna, and Acworth already understand. A daily trip through the connector into an intown tower is another offer, and it should be described before anyone makes it.",
+      "Before outreach starts, we need the ledger, the job cost setup, and a straight answer on whether the owner will also demand a forward view. When the forward view is real, a planning search can run beside this one rather than stuffing both jobs into a single posting. The week the numbers lock is spent at the plant or the office as a norm. Quieter weeks can be split if the shop still sees the analyst while the tie out is underway."
+    ],
+    "faqs": [
+      {
+        "q": "Can one person give the owner both history and a forward view?",
+        "a": "Only when you mean to combine two jobs and you say that out loud. This analyst explains job cost that already posted. A later story about the shop is a planning search with its own owner."
+      },
+      {
+        "q": "Does a plant reporting seat require a big consolidation brand?",
+        "a": "No. Many solid manufacturers still tie the month in a workbook. If a platform is what you run, we screen for that platform. The job cost side of the ledger matters more than a logo hunt."
+      },
+      {
+        "q": "What can I tell an owner about the market rate?",
+        "a": "Tell them the guide skipped this title. Skip any homemade midpoint. The planning median is real research about a different chair, and it makes a weak script for package work."
+      },
+      {
+        "q": "Is the analyst expected at the plant?",
+        "a": "More often than in many analyst jobs farther north. Owners want to see who wrote the variance. A drive on I-75 is normal. A connector drive should be named as a separate kind of offer."
+      },
+      {
+        "q": "What if the owner wants the story kept very short?",
+        "a": "Short is a writing test. The flux should be brief enough to finish and exact enough to tie back to job cost. Plain speech and a correct bridge are one assignment, not two styles."
+      }
+    ]
+  },
+  "sandy-springs": {
+    "duties": [
+      "Reporting work for headquarters groups around Perimeter is often a feeder into a parent. The local package has to be built and tied, and the flux has to be written so a reviewer at the parent can follow it without a translation call. Hospitals and medical groups nearby add another shape: department results, cost centers, and a calendar set by clinical operations. In both settings the analyst checks mappings, especially when the chart at the parent and the chart on site are not the same list. Versions slip when a template arrives from the home office halfway through the month and someone keeps editing the prior file.",
+      "Support still runs to the controller on the ground, even when signoff continues upward. This desk does not publish the forecast a parent planning group owns. It explains what the period already did. A consolidated outlook for the region is the other search. A package that agrees to the parent consolidation is this one. The analyst succeeds when the feeder can drop in without the parent rebuilding it from scratch."
+    ],
+    "skills": [
+      "One interview question sorts the stack quickly. Did this person own the full consolidation, or did they prepare a piece a parent consumed. Both histories can be excellent. They are not interchangeable resumes. Someone who has lived in a feeder role knows how to crosswalk local accounts into another chart and how to explain a break in the format the parent expects. Someone who has built the top total knows how that total ties. Ask which desk you have before praising the wrong past.",
+      "Hospital work and holding company work should not be treated as twins. Cost centers, volumes sitting beside dollars, and a month that waits on department managers are a different muscle from a multi entity corporate rollup. Either way, the writing has to travel. Reviewers at a parent have little patience for notes that only make sense to the author. The analyst should also label a question as planning the moment it asks what a later quarter will do."
+    ],
+    "software": [
+      "A parent usually picks the consolidation system, and the local team lives with the pick. Candidates from headquarters groups often name Hyperion or OneStream. A smaller entity that has not been pulled onto the platform may still submit a workbook. Those situations are illustrations from searches we actually see, not a standard enforced on every Sandy Springs address. Demanding a brand the parent does not use helps nobody.",
+      "Excel carries the crosswalk and the explanations, particularly when the official tool is slow to change in the middle of a close. The ERP is the one a parent standardized, or the one a hospital already ran before a transaction. Get the name right. An analyst who knows only the consolidation layer, and cannot trace a balance back to the source ledger, will stall when someone asks where a feeder number came from."
+    ],
+    "pay": [
+      "Headquarters managers sometimes assume every finance title has a published midpoint. This title does not. The salary guide omits Financial Reporting Analyst as a distinct entry, and a homemade median would only pretend the omission was filled. For context alone, FP&A / Financial Analyst shows a median on desired base of $98.5K. That statistic measures a planning title. A feeder into a parent consolidation is a different assignment, and it does not inherit a price.",
+      "The document the public can open is called the 2027 Salary Guide. Its contents are desired base asks from 2026. They come from 805 questionnaires answered between the January start of that window and the October end of it. Median is the statistic they chose to show. No range was printed beside it. Pricing a hospital reporting desk, or a corporate feeder desk, off the planning median skips the fact that those desks were not the thing measured."
+    ],
+    "hiring": [
+      "A headquarters that wants the feeder owned every month should bring the person in as a Direct Hire. Contract or interim support fits a system conversion, a parent audit, or a stretch while you recruit the Direct Hire and a leader is out. The lock calendar often belongs to the parent, which means local preference is thin on the days the group finalizes. Say that before the first conversation. People coming from Dunwoody, or from the hospital row, can reach the area, and they will still ask how many of those days are real. Hybrid wording that means most of the week in a tower will not match what they thought they heard.",
+      "Tell us whether the desk builds the top consolidation or feeds one, and whether the operation is a medical group or a corporate headquarters. The written bridge reads differently, and a strong history in one setting can be weak in the other. Resetting the profile is cheaper than sending a holding company consolidator to a hospital that needs department bridges, or sending the hospital specialist to a parent that wants a clean feeder file."
+    ],
+    "faqs": [
+      {
+        "q": "Does the Sandy Springs desk own the parent consolidation?",
+        "a": "Sometimes the desk feeds a parent, and sometimes it builds the top total. Those are different histories. Say which one you have, or the short list will be proud of the wrong months."
+      },
+      {
+        "q": "Are hospital reporting and corporate reporting one search?",
+        "a": "They share a need for a package a reviewer can trust. Department bridges and a parent feeder are not the same craft. Splitting them beats hoping a resume transfers without a scar."
+      },
+      {
+        "q": "Can we price the role from the FP&A median?",
+        "a": "That median describes planners. This research published no reporting analyst median, and a mime of one would not become evidence. Use the planning figure when you are hiring a planner."
+      },
+      {
+        "q": "Who sets the close calendar?",
+        "a": "Often a parent, or the clinical operation, rather than local preference. Say so before candidates plan a split week the lock dates cannot keep."
+      },
+      {
+        "q": "Which system belongs in the posting?",
+        "a": "The one your team opens. Headquarters groups often live in a platform a parent chose. A smaller entity may still send a workbook. Name the real tool and the screen will follow it."
+      }
+    ]
+  },
+  "buckhead": {
+    "duties": [
+      "Real estate sponsors and investment firms hire a reporting analyst when partners insist on reading every line. The package may start at a property or a fund and then consolidate. The analyst builds it, ties it, and writes flux that can survive a reader who stops on a single row. A link from a property account to the rolled up line gets tested, not assumed. Versions are a live problem, because a partner will mark last month file and expect this month file to answer the mark without mixing the two drafts.",
+      "The controller, or the finance lead a partnership trusts, still signs. This analyst does not own a projection of rents, capital calls, or what the sponsor earns. That projection is planning work, and partners who want it should request it under a planning title. What they get from this search is a closed period that can stand a line by line reading. Plugs that force a total to look tidy are how these hires fail. Each account has to be explainable on its own."
+    ],
+    "skills": [
+      "Precision is the screen. We want an analyst who is bothered by a rounding difference they cannot name, because a partner on Peachtree will ask. The writing can be short. It cannot be foggy, and it cannot hide inside a footnote nobody can tie. Property level statements, debt, or capital accounts are useful proof when that is the asset you report. A long stretch inside a giant corporate shared service is often the wrong proof for this room.",
+      "Boundaries are the second screen. A partner who says, while you are in the file, show me next year, has changed the job. Strong candidates notice the change. They have supported a controller through a month in which any page might be challenged. They keep a record of which file a partner already saw. They do not confuse a question about last quarter sponsor income with a request to model the next raise."
+    ],
+    "software": [
+      "Tool choice follows the sponsor. A family office may still consolidate in a workbook. A larger platform may run Hyperion or OneStream, and candidates name those systems because that is what they touched, not because an office on Peachtree requires them. Treat the names as examples people cite. The requirement is the system your controller opens when the month begins.",
+      "Excel is rarely optional. Partners circulate a workbook even when another system is the record. The source may be a property or fund application plus an ERP. Ask for both names. An analyst who can live inside only one consolidation brand, and cannot trace a capital account back to the partnership books, will fade in a partner review."
+    ],
+    "pay": [
+      "Partners sometimes want one number to anchor an offer. The guide will not hand them that number for this title. Financial Reporting Analyst is absent as its own line, and we will not invent the median that absence tempts people to draft. The published neighbor, which belongs to people who build the outlook, reads $98.5K where FP&A / Financial Analyst lists median desired base. It is weak evidence for what a line by line reporting analyst should be offered.",
+      "Open the 2027 Salary Guide and remember the page is showing 2026 asks. The research rests on 805 questionnaires. Coverage runs from January 2026 through October of that same year. Desired base was the question on the form. A median was the figure they released. They did not add a range, and they did not isolate package work for properties or funds. Quote the planning median when the seat is a planner."
+    ],
+    "hiring": [
+      "Direct Hire is the usual request when partners want one person they can keep asking. Interim or contract cover a transaction, a refinance package, or the months a Direct Hire needs to land. Time with the team runs higher here than in many analyst shops. If the partnership expects most of the week on Peachtree, put that in the first note. Parking is part of the decision, not a trivia item. Candidates who live close will weigh a deck against the work, and candidates farther out will weigh the days.",
+      "We need the structure you report, whether that is properties, funds, or a family balance sheet, and the name of the role that reads every line. That reader sets the standard for the flux. We also need a clear line on projection work. If partners will demand a forward view from the same hire, the search has become two seats and we will say so. Surprises at the offer, about days in the office or about who signs, are how a finalist leaves."
+    ],
+    "faqs": [
+      {
+        "q": "Why do partners pass on analysts who look strong on paper?",
+        "a": "A line failed to tie, or the note fogged the break. This audience reads row by row. A long shared service history often never trained that habit, so the paper can overstate the fit."
+      },
+      {
+        "q": "Should the same hire project rents or capital calls?",
+        "a": "Put projections under a planning title. This search delivers a closed period that can take a challenge on any single row. Mixing the two asks produces an argument about the job itself."
+      },
+      {
+        "q": "Is there a local pay figure for this title in the guide?",
+        "a": "There is no reporting figure for this title in the guide at all. The planning median is a different subject. We will not localize a statistic the questionnaires never collected."
+      },
+      {
+        "q": "How often do they need to be with the partners?",
+        "a": "As often as the partners require. If that is most of the week on Peachtree, write it down and mention parking. A late change to days in the office is a common way finalists leave."
+      },
+      {
+        "q": "Workbook or a consolidation platform?",
+        "a": "Whichever the sponsor already uses. Family offices often stay in a workbook. Larger groups name a platform. We match that choice, plus the property or fund system that feeds the package."
+      }
+    ]
+  },
+  "johns-creek": {
+    "duties": [
+      "Thin finance teams near Medlock Bridge and State Bridge still need a package that ties. The reporting analyst builds it, checks that the few entities agree, and writes movement notes the controller can forward with almost no rewrite. Mappings matter even when the chart is short, because one wrong rollup line is a large share of a small statement. Versions are easy to lose when the same two people trade a file all month. On some of these teams the analyst also pulls the board deck. The deck is an extra product. It is not a quiet handoff of the forecast into this chair.",
+      "The controller may be the only other finance person, which is why the edges creep. A founder who wants a projection column on the slides is asking for FP&A labor. We will name that request. This search supports the controller on the historical package. It does not install a planner under a reporting title just because headcount is small. If you need both a tied package and an owned outlook, decide whether you mean two seats or a planning seat that also touches reporting, and say which bargain you mean."
+    ],
+    "skills": [
+      "Range helps, and blur hurts. The analyst should be able to assemble a short deck from a package that already ties, without turning an appendix into a model. They should write notes a controller can send to a founder with light editing. They should notice when a request leaves the closed period. Small company generalists sometimes adopt this title after a year of touching every finance task. Ask what they personally tied and what they personally forecast. Those are separate verbs.",
+      "Comfort with a short chart is not the same as loose work. Fewer accounts means each mapping error is louder. The profile we trust has been a second pair of hands for a controller, not a person who needs a large reporting department before a month can finish. Ask about the board deck directly. Some people like building it. Others will resent it by the second quarter, and that resentment is cheaper to hear now."
+    ],
+    "software": [
+      "A workbook is the consolidation method more often here than inside a headquarters. That is a size fact. When the company sits under a larger owner, candidates may instead describe Hyperion or OneStream. A campus address does not convert any of those choices into a requirement. Screen for the file that produces the package you will review this month, whether it is cells or a platform.",
+      "Excel carries the slides as well as the tie out, so workbook habits are central rather than optional. The ERP is often a smaller ledger that grew up with the company. Healthcare offices nearby may add a billing extract. Technology offices may add balances for revenue billed ahead of delivery, even when the firm is not a famous software name. Ask what actually feeds the month. Hunting logos will miss the person who has kept a small consolidation honest."
+    ],
+    "pay": [
+      "Small teams feel the missing guide line sharply, because one salary has to be explained to a founder with no corporate band to hide inside. The guide still does not list Financial Reporting Analyst by itself. Drafting a median to make that conversation easier is not something we will do. If you want a published median of desired base, the available figure is $98.5K, and it sits on the FP&A / Financial Analyst line. That line is the planning seat, rather than the person who keeps the package.",
+      "The page to cite out loud is the 2027 Salary Guide. Figures there are asks gathered in 2026. There were 805 questionnaires. Collection ran from January through to October in 2026. Respondents gave a desired base, and what was released is a median across the answers. No range sits beside the median. Paying for package work as though that planning result had measured it is a story the research does not tell."
+    ],
+    "hiring": [
+      "Direct Hire is how a two person finance team gets continuity. Contract work fits a cleanup, a system move, or a board cycle that needs extra hands without a long commitment. The risk in a thin team is a posting that lists the package, the slides, the outlook, and the ledger close as if they were one chair. Narrow that list before anyone is approached. Candidates coming from Suwanee, or from the Alpharetta side of the same commute, picked the area for a short trip. Recasting the chair as a daily haul to a tower well south of here breaks the bargain.",
+      "Say how many people are in finance today, who builds the board materials now, and whether anyone already owns the outlook. If the analyst will pull slides, describe what the slides contain. Charts drawn from a tied package belong in this search. A driver model and a monthly operating dialogue belong in a financial analyst search. The week of the close still matters in person when the controller is in the office and needs the second person in the room."
+    ],
+    "faqs": [
+      {
+        "q": "Can the analyst also assemble the board deck?",
+        "a": "Yes, when the slides restate a package that already ties. A deck that is really the forecast is another job. Describe the slides before the posting treats them as free."
+      },
+      {
+        "q": "Our finance team is two people. Can one posting cover everything?",
+        "a": "You can write that posting, and the search will come back blurry. Agree the boundary first. This page is the historical package in support of a controller, not an all purpose finance seat."
+      },
+      {
+        "q": "How do we talk about pay when there is no band?",
+        "a": "Say the guide has no standalone line for the title, and refuse a stand in median. The planning figure is there for a planning hire. It is a thin script for a founder discussing package work."
+      },
+      {
+        "q": "Will people accept a long drive from this area?",
+        "a": "Most people who settled in this part of north Fulton wanted a short trip. If the chair is actually somewhere else on most days, describe that chair honestly."
+      },
+      {
+        "q": "Is a small ledger a weaker training ground?",
+        "a": "A short chart still has to map cleanly, and mistakes show up faster. We look for the extra pair of hands a controller has trusted, not for a big department pedigree."
+      }
+    ]
+  },
+  "remote": {
+    "duties": [
+      "The reporting work does not shrink because the desk is in a house. Someone still builds the package, ties the consolidation, and writes the movement so a controller can follow it on a screen rather than across a table. Mappings still get checked. The failure that grows away from the office is version control. Two people edit one bridge, save on separate laptops, and the call opens with three files that all say final. This seat exists to prevent that. It supports the controller. Quiet afternoons are not an invitation to absorb the forecast because nobody is walking by.",
+      "The people we can discuss are in metro Atlanta and are open to working away from a shared office. That is a willingness. It is not a national roster. Calls that lock the package sit on Eastern time. A standing meeting that truly needs early hours on the Pacific clock should be stated up front, because that availability will not be assumed. The package still has a deadline. A home office is not a softer month."
+    ],
+    "skills": [
+      "Writing has to carry what a hallway used to carry. A controller cannot glance over and guess the intent. Notes should stand up alone: what moved, which entity, whether the map changed, which file is current. Analysts who have already closed with a scattered team, and can describe the ritual they used to lock a version, are the ones to pursue. Analysts who need a neighbor at the next monitor to finish a tie out will struggle, even when the technical history looks impressive.",
+      "Boundaries matter more when the day has no structure. Open hours invite extra projects, including an outlook nobody officially assigned. The person you want asks before absorbing planning work. They can hold Eastern time calls during the lock without a fight about the clock. They are specific about which systems they can reach from their own connection, and they do not treat access trouble as an office problem for someone else."
+    ],
+    "software": [
+      "The consolidation tool has to function from a house. Candidates will still mention Hyperion, OneStream, or a shared workbook. Those stay examples, not a house rule and not an office rule. A platform that only runs on an internal network is a hiring fact. If the workbook is the method, it has to live where both the analyst and the controller can open it, with a history, rather than in a private download named final.",
+      "Excel is part of the handoff, so sharing and permissions belong in the screen. The ERP must open without a badge at a downtown turnstile. Ask how the last home based close pulled the trial balance. An analyst who has only formatted numbers somebody else exported has not really worked from the ledger, and the written bridge will show the gap."
+    ],
+    "pay": [
+      "A house does not create the reporting median the guide never published. Financial Reporting Analyst remains off the table as a separate line, and a location adjustment invented for that missing line would be fiction. Planners are the population behind the FP&A / Financial Analyst result, which lands at $98.5K for median desired base. It is the wrong benchmark for a home package role, in the same way it is the wrong benchmark for a tower role.",
+      "Publicly, the research sits under the name 2027 Salary Guide. The asks date from 2026. Altogether, 805 questionnaires were included, filled out from January of 2026 until October 2026. The measure is desired base, and the result shown is a median. No range will be added on top, and no home premium or home discount will be added either, because the research never stated one. Pay gets discussed from the job."
+    ],
+    "hiring": [
+      "Direct Hire fits when the person working away from the office should be your employee. Contract fits when you need a cycle or a project covered and the worker is employed through our payroll. Both can happen on a screen. There is no national shopping list behind this page. The candidates in view are metro Atlanta residents who have said they will consider a setup with no shared office. Where your company is allowed to employ someone is a search question. It is not answered here by a catalog of states.",
+      "Send the lock calendar in Eastern time, the systems that must open from home, and whether any week requires a trip into a building. A fully house based package role is a different search from a split week with several days downtown. That difference belongs in the opening conversation. The controller should expect the same tie outs they would expect in a conference room, delivered in a file whose current status is obvious."
+    ],
+    "faqs": [
+      {
+        "q": "Do you recruit reporting analysts from across the country?",
+        "a": "No. People in view live in the metro and will consider work away from a shared office. There is no national roster on this page, and there is no catalog of states."
+      },
+      {
+        "q": "What clock do the close calls use?",
+        "a": "Plan on Eastern time. If a standing call really falls in early Pacific hours, say so at the start. That availability will not be treated as universal."
+      },
+      {
+        "q": "Does a house setup change the salary research?",
+        "a": "The guide still has no reporting median to adjust. A house premium and a house discount would both be inventions. Talk about pay from the job in front of you."
+      },
+      {
+        "q": "How do versions stay straight away from the office?",
+        "a": "That question is part of the screen. Ask how a shared file gets locked. Separate laptop saves that all claim to be final are the usual way this setup breaks."
+      },
+      {
+        "q": "Can a home based reporting role be a Direct Hire?",
+        "a": "Yes, when the person should be your employee. Contract fits a cycle or a project, with employment handled on our side. Either path needs systems that open from the house."
+      }
+    ]
+  },
+  "hub": {
+    "duties": [
+      "Reporting searches and FP&A searches hire different accountability, and postings across the metro keep blending them. The reporting analyst makes sure a package exists, the consolidation ties, the flux can be reviewed, the account map is right, and the controller is looking at the current file. The financial analyst makes sure a budget and a forecast exist, variances are explained from operating drivers, and operators get a monthly conversation about the outlook. One person reads a closed ledger to build a forward view. The other helps produce the closed package. Finalists argue when a posting demanded both.",
+      "Package contents change with the employer. The split does not. An intown week can bring a partnership worksheet, a warehouse rebate tie out, or a clinic department rollup, and each of those is still historical reporting. Product and payments businesses up GA-400 put billed but unearned amounts at the center of the statements, then directors ask questions that sound like forecasts. Reporting answers the closed period. Planning owns the later quarter those directors are actually asking about.",
+      "Plant companies want ordinary words because an owner is listening. Those words can describe job cost that already happened, or a projection of overtime and scrap. Handing both sentences to one person by habit is how the posting goes wrong. Headquarters groups and hospitals add another wrinkle: a local pack often drops into a parent consolidation on a clock the local team did not set. The feeder is reporting. A regional outlook is planning, usually from someone who never maintains the crosswalk.",
+      "Real estate and investment books raise the reading standard. A challenged line is a reporting problem. A forward view of occupancy or calls is a model. Small teams blur the paperwork because someone has to build slides. Slides from a tied package can stay with reporting. Slides that are the forecast belong with the person who will defend the drivers. Home setups, staffed by metro residents who will take Eastern time calls, change the room only. A quiet house multiplies version mistakes. It does not turn the package owner into the outlook owner."
+    ],
+    "skills": [
+      "Interview reporting candidates for evidence rather than for vocabulary. Ask them to walk a tie out they personally finished. Ask where a mapping was wrong and who caught it. Ask what the reviewer sent back and what the next file changed. Planners deserve different questions: which drivers they chose, how an operator disagreed, and what they changed in the forecast after actuals landed. A candidate who can only discuss dashboards, and cannot say what they tied or what they predicted, is early for either search.",
+      "The audience changes the writing and leaves the test alone. A reviewer at a parent wants the feeder in a format already on their desk. A partner wants a sentence that survives a pause on one line. An owner wants ordinary speech about job cost. A founder with a short team wants notes they can forward. A controller joining by phone wants the note to stand without a second call. Reporting skill is still the ability to make a closed package reviewable. Planning skill is still the ability to hold a forward conversation with the people who run the operation. Score the person against the search you opened.",
+      "Scope control shows up in both interviews and points in opposite directions. A reporting analyst shows it by leaving the forecast with the planning seat. A financial analyst shows it by leaving the ledger close with accounting while still reading actuals from that close. Candidates who say they will do whatever finance needs are sometimes the right generalist, and sometimes a warning that a thin team is about to become one exhausted chair. Hear that answer against the title you actually posted."
+    ],
+    "software": [
+      "Tool talk is where postings get lazy. For a reporting hire, the honest requirement is the consolidation method already in place, plus Excel, plus the ERP that holds the trial balance. Candidates reach for Hyperion, for OneStream, or for a spreadsheet, depending on how large the last employer was. Those names are illustrations. They are not a metro ticket that every resume must punch. A plant that still ties in a workbook and a headquarters group on a platform can both be serious reporting shops.",
+      "Planning searches use another stack and should be screened as another stack. Excel is still present, usually as the driver model or as the place a model gets checked. A planning product such as Adaptive or Anaplan may be what the company bought. The model may still be a workbook with assumptions laid out by hand. Those are examples, not an ordinance for any one city. The ERP shows up as the source of actuals, not as a system this analyst is closing.",
+      "A single software list for both hires is a mistake, even though both lists contain Excel and a ledger. Shared tools do not create a shared job. Ask a reporting candidate how a consolidation was tied and how a version was locked. Ask a planning candidate how actuals entered a model and how an operator used what came out. If the company is midway through a tool change, say that. People who have lived through a migration are often stronger than people who have only known the destination."
+    ],
+    "pay": [
+      "Pay questions show up in every corner of the metro with the same habit. Managers want the reporting title to carry a published median, and the research does not give them one. What readers meet on the public page called the 2027 Salary Guide is built from 2026 asks. There is no Financial Reporting Analyst line in it. Inventing a median to soothe a posting would look precise and would be false. We leave the blank visible.",
+      "The guide does publish one adjacent line, labeled FP&A / Financial Analyst. The median desired base on that line is $98.5K. The line covers that planning population. It is not a concealed measurement of people who build consolidations, and it is not two results glued together for someone else to pull apart. No split between the FP&A wording and the financial analyst wording is supplied, so none will be imagined. No range is supplied around the median either.",
+      "Count the source and you get 805 questionnaires, collected from January through October 2026. People stated a desired base. What they released is the median across those statements. When a headquarters group, a plant, a fund, or a small team asks what reporting analysts want, the honest sentence is that this research did not say. You can still discuss an offer. You should not cite $98.5K as if the respondents had been tying packages. Cite it when the seat owns the outlook, and keep either offer from using the other search as proof."
+    ],
+    "hiring": [
+      "A reporting search starts with a short list of facts. Who does the analyst support. What does the package contain. Which systems are real. How does the lock week work. Is anyone hoping this hire will also own the outlook. Missing the last fact is how reporting searches become unhappy planning searches. Direct Hire is the instrument when the seat should remain. Contract and interim are the instruments when the need is a conversion, an audit, a late month, or coverage while the Direct Hire proceeds. None of those paths is a claim about speed.",
+      "Time in a building moves the slate more than the city label does. Some controllers need the analyst in the room when the package locks. Others can review on a call if the file is clean and the version is obvious. Work with no shared office, when that is truly the setup, draws on metro residents who will keep Eastern time. It does not draw on a national bench, and it does not come with a printed catalog of states. A split week that is described one way in the posting and another way in the interview wastes the first round on both sides.",
+      "The operation still decides who is credible. An analyst who has tied rebates is not automatically the analyst who has tied a fund waterfall, a hospital cost center, or a job cost report. Hearing the real operation is more useful than stretching a generalist story over it. If planning is also required, name it as its own search. Running both at once is ordinary. Pretending they are one posting is how you hire a frustrated person and begin again."
+    ],
+    "faqs": [
+      {
+        "q": "How do I tell a reporting search from an FP&A search?",
+        "a": "Reporting delivers a closed package a controller can review. FP&A delivers the budget, the forecast, and a monthly talk with operators. A posting that demands the full set of both is two hires."
+      },
+      {
+        "q": "Why is there no median for reporting analysts?",
+        "a": "The guide gave the title no line. A homemade median would be false precision. The median people like to quote sits on the planning line and measures planners."
+      },
+      {
+        "q": "Are Hyperion, OneStream, Adaptive, or Anaplan required?",
+        "a": "No. Candidates use those names to describe a past employer. Match reporting hires to the consolidation method you have, and match planners to the planning method you have."
+      },
+      {
+        "q": "Does the place name change the job?",
+        "a": "It changes the audience, the drive, and what sits inside the package. It does not merge reporting with planning. A plant, a fund, a hospital feeder, and a house desk still need the split."
+      },
+      {
+        "q": "When is contract the better path?",
+        "a": "Use contract for a conversion, an audit, a late month, or a bridge while Direct Hire is underway. A seat you intend to keep is a Direct Hire. Neither path is a promise about timing."
+      }
+    ]
+  }
+}

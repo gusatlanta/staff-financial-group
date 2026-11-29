@@ -1,0 +1,377 @@
+{
+  "atlanta": {
+    "duties": [
+      "Employers downtown, and in Midtown, open two different payroll seats, and we keep them apart. The specialist runs the cycle: brings time in, enters changes, files the payroll taxes, keeps garnishments current, and reviews the register before it is released. That same specialist is who an employee calls when a check is wrong. The work is the run and the explanation after the run.",
+      "A manager is a different chair even when the team is small. The manager owns the calendar and the relationship with the payroll system admin. A downtown or Midtown company may pay a professional services group, a distribution floor, and a clinic on dates that do not line up. Codes differ. The manager gets the admin to correct a code and protects the lock dates. The specialist still has to finish the approved run. If you mix those duties into one fuzzy posting, you will meet the wrong people.",
+      "Intown payroll also picks up off-cycle payments and year-end forms without creating a third job. A professional services bonus, a warehouse overtime week, and a clinic differential can land in the same month. The specialist has to show each population on the register. The manager has to decide which of those dates can move. Say which chair is empty before we talk to anyone."
+    ],
+    "skills": [
+      "The skill that matters is tracing one hour from the time file to a net line the employee will accept. Garnishments, support orders, and benefit deductions cause most of the noise, particularly where an office and a clinic share an entity and not a code set. Ask the specialist to show how an exception was cleared on a recent run. Ask the manager when the file locks and who may approve a payment outside the cycle.",
+      "Titles travel poorly. We care who pressed the release, not who formatted a workbook for the person who did. Phone manner belongs in the specialist screen, because a short check becomes a long problem if the answer is sharp. For the manager screen, listen for someone who can brief a controller on what will and will not make this pay date.",
+      "Distribution overtime and clinic differentials also test whether someone can keep populations straight inside one company. Ask which group they would recheck first if the totals looked right and a single department looked wrong. A specialist who only trusts the grand total will miss the employee who calls on Monday. A manager who cannot say which population locks first will miss the deposit."
+    ],
+    "software": [
+      "ADP is common on resumes from intown offices. Paychex, UKG, and Paylocity are common too. A number of companies run the payroll module inside a bigger ERP and need a journal that the ledger will take. None of those is the Atlanta standard. Two employers near the same train stop can be on different products, and both searches are valid.",
+      "Match the product you actually operate. Ask whether the person filed payroll taxes in it, and whether they held admin rights or worked as a user under someone else's setup. Contact with the administrator sits with the manager. A specialist who knows the screens is not automatically the person who can get a new earning code built."
+    ],
+    "pay": [
+      "The guide line for this page is a median desired base of $70K. Readers see it on the public 2027 Salary Guide. The inputs were 805 questionnaires collected from January through October 2026, and the field was desired base. Managers and specialists are mixed in that median. There is no separate manager number, and we will not create one.",
+      "Pay the manager more if the calendar and the admin relationship are truly in the job. Just do not describe $70K as the floor of a spread the guide never printed. It is the middle of the asks. Send the base you can offer. An ask on a questionnaire is not the pay of the last person in the seat."
+    ],
+    "hiring": [
+      "Register review in this market usually happens in the building. Some candidates can use MARTA to a downtown station or a Midtown station. Many others will drive, and a deck is part of the day. State the on-site rule for processing week before you book a meeting. A home Friday that disappears when the file locks is how you lose a finalist.",
+      "Direct Hire fits a seat you want through the following year-end. A contract cover fits a system change or a hole that cannot sit empty. Tell us weekly or biweekly, the headcount, the share that is hourly, and whether the open chair is the specialist or the manager. People we introduce are named to you. We do not shop a stack of anonymous sheets."
+    ],
+    "faqs": [
+      {
+        "q": "How do I tell the two payroll chairs apart?",
+        "a": "The specialist runs the cycle, files the taxes, and answers a wrong check. The manager holds the pay-date calendar and works with the system admin. Post the chair that is actually empty."
+      },
+      {
+        "q": "Why is there not a separate manager salary?",
+        "a": "The public 2027 Salary Guide prints one payroll median. It is $70K of desired base from 805 questionnaires gathered January through October 2026. Both levels are inside it."
+      },
+      {
+        "q": "Is ADP required?",
+        "a": "No. Paychex, UKG, Paylocity, and an ERP payroll module show up beside ADP. None is the default for intown employers. Screen the product you run, including whether the person filed taxes in it."
+      },
+      {
+        "q": "Where does register review happen?",
+        "a": "Usually in the office. MARTA helps some people reach a downtown or Midtown station. A deck is the plan for many others. Say so before you set a meeting."
+      },
+      {
+        "q": "What should the first note include?",
+        "a": "Weekly or biweekly, headcount, hourly or salaried, the product, on-site days, and Direct Hire or contract. Write specialist or manager in that note."
+      }
+    ]
+  },
+  "alpharetta": {
+    "duties": [
+      "Along GA-400 the split is the same and the population is not. Software and payments companies around Windward often run more than one entity, pay commissions, and hire in a burst after a large customer or a funding event. The specialist produces each entity run, files the employment taxes that follow, applies wage orders, and reads the register before release. Employees who see a bad commission line call that specialist.",
+      "Do not hand the specialist the manager job under a broader title. The manager keeps the master calendar across entities and is the person who deals with the payroll system admin when a new earning code is required for a spiff or a draw. Smaller firms near North Point still need the distinction. If you only have one payroll person, decide whether that person is producing runs or protecting dates.",
+      "We recruit the job you name. A blended wish list brings candidates who have processed a single salaried roster and candidates who have supervised a service team. Neither is automatically right for a multi-entity file on this corridor. Tell us how many entities hit the same pay date and who approves a clawback."
+    ],
+    "skills": [
+      "Commissions and multi-entity transfers are the skills to test, ahead of a generic line that says the person processed payroll. Can they explain why one entity register will not tie to the funding account? Can they set a garnishment that touches both a bonus and a regular wage without taking the order twice? For a manager, the test is sequence: which entity locks first, who on the payments team approves a reversal, and how the admin is briefed before a code goes live.",
+      "People who have only paid one salaried roster will struggle here even with a calm manner. Ask how many off-cycle payments they ran last quarter. A candidate who has never rebuilt a file after a commission correction is a risky bet for a sales-heavy shop along this highway."
+    ],
+    "software": [
+      "Resumes up here mention Paylocity often, and also UKG, ADP, and Paychex. Some younger companies put payroll inside the ERP they already bought to track revenue. That is a module. It is not a personality type. No one of those tools is standard for Alpharetta. A payments firm and a software firm on the same parkway can differ.",
+      "We ask which database they filed from. Watching a supervisor click is not the same as submitting the tax filing. Admin rights matter for the manager seat, because that seat owns the vendor or internal admin relationship. A specialist can be excellent inside a locked-down user role.",
+      "A conversion is common after a company outgrows the first pay tool it bought early. Say whether that move is this quarter or only a rumor. Judge candidates on the system that pays people now. Interest in the next system is not a substitute for having filed on the current one. Mappings across entities are where those projects stall, because each entity brings its own earnings and its own bank account."
+    ],
+    "pay": [
+      "Put $70K in the budget conversation. That amount is the median desired base for the payroll row, and it pools both levels. Eight hundred five questionnaires, answered from the opening of 2026 through October, are the source. The 2027 guide is where we published the median. We did not calculate a side premium for managers.",
+      "A multi-entity manager may be a harder assignment than a single-cycle specialist. You can offer what the work is worth. You cannot cite a second guide number. There is only the one median. Tell us your base. Questionnaire answers are wants, not a transcript of what employers on this corridor paid last spring."
+    ],
+    "hiring": [
+      "Windward offices and the rest of the GA-400 cluster can be hybrid until the week the registers are reviewed. Say how many days are in the building for that week. Candidates coming from Roswell or Milton will drive the corridor. They will balk if the job is secretly a daily trip to a farther office. State the desk rule early.",
+      "Direct Hire is right when this person should own the next bonus cycle and the one after it. Contract help is right when you are changing systems or covering a resignation in the middle of commission season. Send entity count, whether sales pay hits the file, headcount, the product, and the seat.",
+      "Also say who releases the funding and whether commission math is built inside payroll or imported from a sales system. Those facts decide whether we look for a careful importer or for someone who constructs variable pay inside the run. Leave them out and the early conversations wander."
+    ],
+    "faqs": [
+      {
+        "q": "Several entities and one payroll person. Which seat is that?",
+        "a": "Count the entities, then still name the chair. Producing each run is specialist work. Sequencing lock dates and briefing the administrator is manager work. A hiring spike after a funding event does not erase the difference."
+      },
+      {
+        "q": "Do commissions change who we should hire?",
+        "a": "They change the test, not the title. A specialist has to explain a bad commission line. A manager has to get a new earning code built before the spiff hits. Tell us if sales pay is in the file."
+      },
+      {
+        "q": "Which system dominates the GA-400 corridor?",
+        "a": "None. Paylocity, UKG, ADP, Paychex, and ERP modules all appear inside software and payments companies. We match the live product. A parkway is not a vendor territory."
+      },
+      {
+        "q": "How many days are people in the Windward office?",
+        "a": "You set that number. Be precise about review week. People who already drive the corridor from nearby towns will resist a posting that is quietly a farther daily trip."
+      },
+      {
+        "q": "Should this be Direct Hire or a short cover?",
+        "a": "Direct Hire if the person should own the next bonus cycle. Contract if a resignation lands during commission season or you are moving products. Send the entity count with the product name."
+      }
+    ]
+  },
+  "marietta": {
+    "duties": [
+      "On the I-75 side of Cobb, payroll is often an hourly problem with the owner somewhere on the approval. Plants and construction companies put job numbers on time. The specialist builds that run, files the payroll taxes, keeps wage garnishments accurate, and walks the register before anyone is paid. A crew member with a short check calls this person, not a distant shared inbox.",
+      "Manager work is the calendar and the tie to whoever administers the pay application. An owner may want the Friday register on Thursday night. That pressure does not turn the specialist into the manager. If the owner is the approver, someone still has to protect the dates and the admin, and someone still has to make the numbers explainable to the crew. Tell us which of those you are hiring.",
+      "A plant that posts one blended role will interview people who only want half of it. Job cost on the paycheck, overtime, and a shutdown in the middle of a week are ordinary here. They belong in the note so the specialist we speak with has actually paid a crew, and so the manager we speak with has actually held a calendar an owner could live with."
+    ],
+    "skills": [
+      "Job cost is the screen. Can the person take hours from a superintendent, land them on the right job, and show why overtime hit one cost code and not another? Garnishments for a crew that moves between jobs need the same care as a salaried deduction. Ask for a time the register caught a duplicate hour before money moved. That story is worth more than a software logo.",
+      "Owners hire people who will sit at the table and explain a figure. For a manager, ask how the year of pay dates is built, what happens when a job stops mid-week, and how they get a cost code added without holding up the crew. For a specialist, ask who calls the employee and which documents they open first. A short check needs courtesy and it needs to be right.",
+      "Name shift premiums at a plant, and name per diem on a construction crew, if you actually pay them. Both change the listing a processor must read and the codes a calendar owner must keep available. If you pay neither, say that. A straight hourly file is an easier screen than a guess about premiums that are not real."
+    ],
+    "software": [
+      "You will meet Paychex users from smaller shops and ADP users from larger plants. UKG and Paylocity show up as well. Some owners already bought an ERP and expect payroll to live in that module so job cost reaches the ledger without a second workbook. None of this is the Marietta system. The corridor does not have one.",
+      "We test use, not recognition. Did the person file payroll taxes out of that product? Did a bad time file from the field break the run, and did they repair it? Authority over the setup is a manager question. A strong processor can still route every new code through someone else. That routing is fine when your manager chair is already filled."
+    ],
+    "pay": [
+      "Cite $70K. It is the median of desired base pay on the combined payroll line. The salary guide for 2027 is the public page. Under it sit 805 candidate questionnaires from the first ten months of 2026. The line does not split a specialist wage from a manager wage. We have nothing measured that would let us invent the split.",
+      "A construction or plant manager who truly owns the calendar may be harder to find than a specialist who runs one weekly crew. Your offer can reflect that difficulty. The guide cannot. There is one median, not a high and a low. Tell us the base that is real for this chair. What people wrote down as a desired base is not a price quote from your last hire."
+    ],
+    "hiring": [
+      "Most of this work happens on site. Candidates are used to I-75. They did not sign up for a daily drive through the connector to an intown tower. If the owner wants the register reviewed in the building, say that in plain numbers. A hybrid promise that dies on payroll Thursday will not survive the first month.",
+      "Use Direct Hire when you want the same person through the next round of raises and the next set of W-2s. Use a contract when a system change or a sudden vacancy would stop a crew from being paid correctly. Send the mix of hourly and salaried, whether job cost rides on the check, the product name, and the seat. Introductions carry names."
+    ],
+    "faqs": [
+      {
+        "q": "How does job cost change this hire?",
+        "a": "The specialist has to land crew hours on the right job before the register is blessed. Overtime on the wrong code shows up in job margin, and the owner will ask why. Ask for that story, not only for a payroll title."
+      },
+      {
+        "q": "If the owner reviews every register, is the owner the manager?",
+        "a": "The owner can approve without holding the manager chair. Manager work is the calendar and the link to the person who administers the system. Specialist work is the run and the crew member who was paid short."
+      },
+      {
+        "q": "What products show up along I-75?",
+        "a": "Paychex in smaller shops, ADP in larger plants, plus UKG, Paylocity, and payroll modules inside an ERP the company already owns. No single product is the Cobb default."
+      },
+      {
+        "q": "Can the seat stay hybrid?",
+        "a": "Only if you mean it on payroll day. Most plants and construction offices review the register on site. Say that before someone plans a home Thursday and then loses it."
+      },
+      {
+        "q": "What do you need from us to open the search?",
+        "a": "Hourly mix, whether job numbers ride on the paycheck, headcount, product, and the chair. Direct Hire if you want them through the next raise cycle. Contract if a vacancy would stop a crew from being paid."
+      }
+    ]
+  },
+  "sandy-springs": {
+    "duties": [
+      "Regional headquarters around Perimeter, plus the hospitals and the insurers nearby, run payroll at a different scale than a single shop. The specialist on this search still has a defined job: produce the cycle, file payroll taxes, administer garnishments, review the full register before release, and take the employee question when net pay looks wrong. A hospital differential and a salaried headquarters roster can share a week and still need separate checks of the math.",
+      "The manager is not simply the specialist with more years. Calendar ownership sits in the manager chair, and so does day-to-day contact with the administrator of that system. A regional group may lock a headquarters file while a medical shift is still posting hours. The manager sets the order and pulls the administrator in when a deduction code fails across a large roster. Write the posting for one seat.",
+      "A blended ad attracts people who have done neither job at this size. Off-cycle payments for a hospital weekend, open-enrollment deductions, and a headquarters bonus should be named in the duties you actually need. The specialist executes the approved file. The manager decides whether the file should have been reopened."
+    ],
+    "skills": [
+      "Volume changes the way a mistake spreads. One bad deduction copied across a large insurer roster is a different failure than a single bonus typo. Ask the specialist how they sample a register before they bless it, and how they answer a nurse or a claims employee who was paid short. Ask the manager how the calendar bends when a holiday lands on a hospital weekend, and who has authority to open the file again.",
+      "A tour of menu screens is not the interview. We want the last time this person stopped a release. For a manager we want the last time they pushed an administrator to correct a code before the same error repeated on the next cycle. Clear writing matters, because a headquarters employee will forward the explanation to a director.",
+      "Insurer rosters add a further test when benefit deductions move on a different timetable from base wages. Name that interaction if it is real. Someone who has only paid a clean salary file will meet the difference in the first exception listing. The person who owns the dates has to know which deduction can wait a cycle and which becomes a problem if it waits. A headquarters title will not tell us. The last file will."
+    ],
+    "software": [
+      "UKG appears in some regional centers. ADP appears in others. Paylocity and Paychex appear too, including at medical groups that are smaller than the hospital beside them. Payroll as a module of a larger ERP is ordinary where benefits and the general ledger were bought together. That variety is the point. Employers around Perimeter do not share a standard platform.",
+      "Confirm filings, not a nickname for the product. A person can know the click path and still never have submitted a payroll tax file. Separate ordinary user access from administrator access when you describe the seat. The manager keeps the administrator relationship. The specialist has to be fluent in the screens that build the register."
+    ],
+    "pay": [
+      "The median desired base to use is $70K, and it is one number for both titles. The public guide dated 2027 records it. Behind the figure are 805 questionnaires from 2026, running from January up to the end of October, and each form recorded a desired base. We will not carve out a manager-only salary. The guide did not carve one out.",
+      "Headquarters scope does not create a second published figure. If your manager role carries the calendar for a large headcount, price the offer yourself and tell us the base. Do not treat $70K as the start of a band. It is the middle of what candidates asked. Asks are not the wages you have already paid."
+    ],
+    "hiring": [
+      "The interchange is the daily cost of this commute. People come from Dunwoody and from farther up the corridor, and some combine a train with a last mile that is still a drive. Processing days in the office should be a number, not a mood. Weeks that collide with benefits changes fill the deck. Pretending every week is light will cost you the candidate who counted on two days at home.",
+      "Direct Hire is the right path when this seat should outlast a single plan year. Contract coverage is the right path when open enrollment, a merger of rosters, or an empty chair threatens the next file. Tell us headcount, the mix of hospital and headquarters people, the product, and which seat. The people we introduce are named."
+    ],
+    "faqs": [
+      {
+        "q": "Are hospital payroll and headquarters payroll the same specialist job?",
+        "a": "Often one employer and not the same math. Differentials and a salaried roster can share a week. The specialist still owns the cycle and the person who was paid short. Say which groups are in the file."
+      },
+      {
+        "q": "Who keeps the calendar when the roster is large?",
+        "a": "The manager. A holiday that collides with a hospital weekend is a calendar problem, and a broken deduction at volume is an administrator problem. Do not hand both to a processor and hope."
+      },
+      {
+        "q": "Do insurers around here imply one system?",
+        "a": "No. UKG, ADP, Paylocity, Paychex, and ERP payroll modules all appear near this interchange, including at medical groups. Match the product that is actually installed."
+      },
+      {
+        "q": "How should I describe coming into the office?",
+        "a": "Give a day count for processing week. The interchange is real, and some people add a train plus a last mile. A vague hybrid line will not survive the first file that must be reviewed in the building."
+      },
+      {
+        "q": "Which hiring path should I request?",
+        "a": "Direct Hire when the seat should outlast a plan year. Contract when open enrollment, a roster merger, or an empty chair threatens the next release. Put headcount and the chair in the note."
+      }
+    ]
+  },
+  "buckhead": {
+    "duties": [
+      "Peachtree payroll is usually a short roster and a sharp audience. Investment firms and real estate groups pay staff, and sometimes people who work at properties, while partner money may be a draw that never enters the payroll system. The specialist still runs a real cycle. Changes go in, payroll tax filings go out, garnishments stay current, the register is studied before release, and someone has a direct conversation when a bonus or a regular check is wrong.",
+      "The manager owns the dates around those bonuses and is the company contact for the payroll administrator. A partner who wants a manual payment on a Wednesday does not get to collapse the two chairs. If you need the person who will decline a sloppy off-cycle, that is a manager judgment. If you need the person who will rebuild the listing after the decision, that is the specialist. Small headcount is not a reason to blur them.",
+      "Say whether property employees and office staff share a run. That single fact changes the file more than the prestige of the address. A real estate group with several buildings can look operational. A small investment office can look like a handful of complicated bonuses. We need to know which one you are."
+    ],
+    "skills": [
+      "The test is discretion plus arithmetic. A wrong bonus is visible immediately, and the explanation has to be accurate without turning into a speech. Ask how the specialist separates an amount that belongs on payroll from an amount that should have stayed off it. Ask how wage orders are handled when variable pay spikes. Ask the manager which dates cannot move and how a new code is ready before the next distribution week.",
+      "Someone who has only worked inside a thousand-person shared service may be a poor fit for a Peachtree office where the person who was paid wrong will see them in the lobby. We listen for that comfort. We also listen for whether they released runs themselves or only built schedules for a bureau that did the release.",
+      "Hours at a building rarely look like hours inside an investment office. If a leasing coordinator or a building engineer shares a file with the deal team, put that in the note. Those groups should not inherit each other's earnings. And a property timetable should not collide with a distribution week unless you mean for it to. Leave the property group out and the search drifts toward bonus processing only."
+    ],
+    "software": [
+      "A shorter employee list does not mean a toy system. Paychex and ADP both show up. Paylocity and UKG show up too. A family investment office may run payroll only as a module inside the accounting ERP. None of those choices is the usual platform on this stretch of Peachtree. We do not assign a vendor to Buckhead.",
+      "What we verify is whether filings and register reviews happened in the product you have today, or in the product you are moving to if the move is already funded. Setup rights belong in the manager conversation. A specialist who can produce a clean register with limited access is a finished specialist, not a manager you have not promoted yet."
+    ],
+    "pay": [
+      "Use one published midpoint: $70K of desired base. The 2027 Salary Guide shows a single payroll median, taken from desired bases written on 805 forms between January and October of 2026. Both levels sit inside that midpoint. A manager-only number is not in the table, and we will not quote one beside it.",
+      "A partner-facing manager can still be a different offer from a specialist who processes one semi-monthly file. You set that offer. The guide gives the middle of the asks and stops there. Send the base you can pay. Please do not ask us to stretch the midpoint into a high and a low."
+    ],
+    "hiring": [
+      "Time in the office runs heavier along Peachtree than it does in an analyst shop farther north. Parking is part of the conversation, and so is the number of days a partner expects to see the person. Say the number. A candidate who hears a soft hybrid promise and then learns the register is reviewed in the office every cycle will walk.",
+      "Direct Hire fits when the next bonus season should belong to someone you keep. Contract fits a system move, or a gap you cannot cover by borrowing the controller for a month. Tell us headcount, whether property staff share the office run, the product, and the seat. You will meet a person, not a nameless packet."
+    ],
+    "faqs": [
+      {
+        "q": "Do partner draws belong in this search?",
+        "a": "Draws often never enter the payroll system. Staff checks do, and so do property employees if you have them. The specialist runs that file and explains a wrong bonus. Tell us what stays off the system."
+      },
+      {
+        "q": "Our roster is small. Can one person hold both chairs?",
+        "a": "You can ask one person to process and also keep the dates, but say that on purpose. Those are still two kinds of work. A Wednesday manual check demanded by a partner is a judgment test, not a keystroke test."
+      },
+      {
+        "q": "Is there a house payroll system on Peachtree?",
+        "a": "No. ADP, Paychex, Paylocity, UKG, and a plain ERP module can all sit within a short walk. We verify filings in your product. The neighborhood does not have a house vendor."
+      },
+      {
+        "q": "How often will this person be in the office?",
+        "a": "More often than in a north-corridor analyst shop. Partners notice an empty desk. State the days, and state whether register review is one of them. Mention parking in the same breath."
+      },
+      {
+        "q": "Which pay figure is fair to cite to a partner?",
+        "a": "The combined midpoint of desired base, $70K, from 805 forms written between January and October of 2026 and shown in the 2027 Salary Guide. It is not a manager rate. Your offer can still differ by chair."
+      }
+    ]
+  },
+  "johns-creek": {
+    "duties": [
+      "Teams along Medlock Bridge and State Bridge are thin, and one payroll person often covers a wide set of chores. That fact does not merge the seats. A specialist still runs the cycle, files payroll taxes, maintains garnishments, checks the register before anything is released, and talks with the employee whose check is wrong. A manager still owns the year of dates and the contact with whoever administers the payroll platform.",
+      "If you can fund only one human, pick the chair and name who covers the other half. Sometimes the controller keeps the dates and you need a specialist who can release a file without a team. Sometimes you need a manager and there is no staff underneath, which means that manager also processes. Both can look lonely on an org chart. They are not the same posting.",
+      "Write the job, not the loneliness. A campus employer that asks for every payroll chore plus the accounting close will hear from people who are sure they do everything and who have released nothing. New-hire setups, a simple tax notice, and the regular run can share an afternoon here. Say so. Do not also imply a department that does not exist."
+    ],
+    "skills": [
+      "Breadth is the skill, and it has a limit. The person should move from a new-hire setup to a garnishment to a payroll tax question without skipping the register check. They should also know what they will hand back. Ask what they return to a controller because it sits outside the chair you defined. A specialist who quietly becomes the administrator, the accountant, and the benefits desk will tire, and the run will slip.",
+      "We ask for a recent pay date they owned. What broke, who they called, and how the employee heard the answer. In a small company the employee is often down the hall. A ticket number and a shrug will not do. For a manager chair with no staff, ask how the dates stay protected when that same person is also deep in the register on pay morning."
+    ],
+    "software": [
+      "The installed product is usually whatever the last hire turned on. Paylocity in one low office, Paychex in the next, ADP or UKG where a parent company insisted. Payroll inside a larger ERP shows up when the books and the pay file were meant to share a login. There is no Johns Creek standard among those names. A campus of small buildings did not converge on one vendor.",
+      "Screen for the chores your single person will actually perform in that product. Filing payroll taxes is a yes or no question. Building a new earning code is a separate yes or no, and it may belong to an outside administrator rather than to your hire. If the controller already owns the calendar and the admin calls, say so. We will not test candidates for a relationship you have placed with someone else."
+    ],
+    "pay": [
+      "One payroll person does not get a private wage line. The median people named, as a desired base, is $70K, and specialist asks are already pooled with manager asks. Those asks were collected on 805 questionnaires in a 2026 window that started in January and stopped in October, then reduced to a median in the guide we released for 2027. No manager-only figure sits beside it.",
+      "You might want to pay less because the company is small, or more because the person wears two hats. The guide will not referee either impulse. It offers the middle of the desired bases and no band around them. Tell us the base for the chair you picked. Desired base means the ask, not a rate card for this part of north Fulton."
+    ],
+    "hiring": [
+      "People who work along these roads chose a shorter drive on purpose. They will not quietly accept a daily trip to a tower farther south. If payroll week is in this office, say how many days. The rest of the month can be lighter, and you should write that down so the interview does not invent a second job.",
+      "Direct Hire is how you keep someone who already holds too many threads to retrain every spring. Contract is how you cover a leave or a cleanup of the pay file when the chair cannot be empty. Send headcount, what else the person will touch, the product, and a clear specialist or manager label. If the controller owns the dates, say that in the same note. We introduce people by name."
+    ],
+    "faqs": [
+      {
+        "q": "We have only one payroll person. Which search is this?",
+        "a": "It is the search for the chair you refuse to leave open. If the controller keeps the dates, hire a specialist who can release a clean file. If nobody keeps the dates, you are hiring a manager, even with zero staff."
+      },
+      {
+        "q": "What does covering a wide set of chores include?",
+        "a": "New hires, garnishments, a tax notice, and the register check, sometimes in a single afternoon. It does not include quietly absorbing the accounting close and the benefits desk. Ask what they will hand back."
+      },
+      {
+        "q": "Which software should a small campus expect?",
+        "a": "Whatever is already installed. Paylocity, Paychex, ADP, UKG, or an ERP module are all plausible. None of them is the local standard. Being able to file from that product is the test."
+      },
+      {
+        "q": "Will strong candidates drive to a farther office every day?",
+        "a": "Do not plan on it. People who chose this area want the short drive. If processing days are here, give the number. If they are actually somewhere else, the posting should say that instead."
+      },
+      {
+        "q": "Does a smaller company get a smaller guide number?",
+        "a": "No. The median desired base stays $70K, with both levels pooled, from 805 questionnaires in the 2026 window that opened in January and closed in October. Company size does not create a second line."
+      }
+    ]
+  },
+  "remote": {
+    "duties": [
+      "This page is for metro Atlanta people who will take payroll work at home. The specialist still produces the cycle from a house: time, changes, payroll tax filings, garnishments, and a register read on a shared screen before release. An employee with a wrong check gets a phone call rather than a visit to a desk. Distance does not delete the tasks or the deadline on the tax deposit.",
+      "The manager chair travels too, and it stays a different chair. The year's dates remain the manager's problem, and so does the person who administers the system, even when both are a string of calls. Do not hire only a specialist and hope the calendar keeps itself because nobody shares a hallway to notice a missed deposit. Eastern time is the clock. Say if the file needs a person at the keyboard earlier or later than a normal Eastern processing day.",
+      "Year-end forms and off-cycle payments are still in scope. They just happen without a conference room. The specialist documents what changed. The manager decides whether the off-cycle is allowed. If your leaders vanish on approval day, that is a manager problem we need to hear about before we describe the job to anyone."
+    ],
+    "skills": [
+      "Home payroll fails in the handoff. Ask how the specialist proves the register was reviewed when nobody is looking over a shoulder. Ask how they record a garnishment that arrived by email an hour before the file locked. Ask the manager how the calendar moves when approvers are slow, and how they reach the system administrator without a hallway conversation.",
+      "Writing has to carry the employee explanation when a call is not enough. A short deposit needs plain language the worker can save. We ask for that habit. We also ask whether the person released payroll personally. Sitting on a screen share while another user clicked the final step is a different skill, and we will not treat it as the same.",
+      "Access rules belong in the description. Nobody can review a listing on a personal machine if your security rules forbid it, and nobody can chase an administrator if the ticket queue is unreachable away from the building. Say what is allowed. A surprise rule in the second week is how a home-based arrangement fails before the following cycle."
+    ],
+    "software": [
+      "The product has to work from a house. ADP can. UKG can. Paychex and Paylocity can. So can the payroll module of a larger ERP, if the login and the journal export do not require a desk in the building. None of those is the standard for a home-based hire. People in this metro bring whatever they last ran, and this page does not rank the logos.",
+      "Test the filing path, not the brand. Could they submit payroll taxes without sitting on an office network? Who holds setup rights when a code breaks late in the day? If a vendor is the administrator, the manager is still the person who opens the ticket and stays on it. Do not grade a specialist on a relationship you assigned to somebody else."
+    ],
+    "pay": [
+      "A house does not change the guide. Home desks use the same combined midpoint, $70K in desired base, covering specialists and managers together. The figure comes from the 2026 questionnaire set, 805 responses, in months running from January into October, and readers find it in the 2027 guide. We do not print a home-office uplift, and we do not print a wage that belongs only to managers.",
+      "Price the chair you are actually filling. A manager who keeps the calendar from home can be a different offer than a specialist who runs one cycle. The guide still has a single median. It is not a floor we calculated and it is not a ceiling. Tell us your base. Desired base is the ask people wrote down."
+    ],
+    "hiring": [
+      "The candidates already live in the metro and have said they will consider working from home. For this search the day runs on Eastern time. The page does not list states where a company may employ someone. You have to tell us the limit. We will not guess it, and we will not invent a national book to make a posting look larger.",
+      "Direct Hire works when the person will be your employee and the duties fit on a screen. Contract works when you need the file covered while a Direct Hire search continues. Send the cycle, the headcount, the product, the chair, and the hours that must overlap a normal Eastern day. Names stay attached to the people we introduce."
+    ],
+    "faqs": [
+      {
+        "q": "Who is in this home-based pool?",
+        "a": "Metro Atlanta candidates who will consider payroll from a house. This is not a national book. The day we recruit against runs on Eastern time. Tell us if your file locks at an odd hour."
+      },
+      {
+        "q": "How does anyone review a register with no office?",
+        "a": "On a shared screen, with a record of what was checked. A wrong deposit is a phone call plus a note the employee can keep. Being at home is not a reason to release a file nobody read."
+      },
+      {
+        "q": "Which states can you hire in for us?",
+        "a": "This page lists none. Limits on where you can employ someone are yours to declare when the search opens. We will not guess, and we will not paper over a rule you have not stated."
+      },
+      {
+        "q": "Does the manager chair vanish if everyone is home?",
+        "a": "No. Dates and the administrator relationship stay manager work. A specialist who only processes will not catch a missed deposit just because the team has no hallway."
+      },
+      {
+        "q": "Is the guide number different for home desks?",
+        "a": "It is the same combined midpoint, $70K of desired base, from 805 responses during 2026 months running from January into October, and it is in the 2027 guide. No home uplift is printed, and no manager-only wage is printed."
+      }
+    ]
+  },
+  "hub": {
+    "duties": [
+      "Staff Financial Group runs payroll searches across the metro, and the first split has nothing to do with a ZIP code. Call one half the specialist. That person produces the run. Hours arrive, changes are entered, employment-tax filings go out, wage orders stay current, and the listing is actually read before money moves. When a deposit does not match the stub, that person is who the worker reaches.",
+      "Call the other half the manager. That person keeps the year of pay dates and is the human who deals with whoever administers the application. A missed lock is their problem. A broken earning code is their call. Employers use both titles, and a thin department sometimes asks one human to lean toward one half. The halves are still not synonyms.",
+      "The metro makes the split concrete without making it the same job everywhere. A weekly crew carrying job numbers, a partnership staff paid in bonuses, a hospital differential, and a software company paying several legal entities will not share a calendar. Each of them still needs two answers. Who releases the money, and who owns the dates together with the administrator. A posting that promises both in one breath draws people who have done one.",
+      "Year-end statements, manual payments, and new-hire setups sit on top of the ordinary run. They do not invent another title. They tell you whether the specialist has survived a messy quarter and whether the manager can refuse an off-cycle that will miss a deposit deadline. Ask for those episodes early. A calm description of a refused payment is more useful than a list of every deduction type the candidate can spell."
+    ],
+    "skills": [
+      "Screen a specialist by reconstruction. Pick one worker and walk backward from net pay to hours, then to a deduction, then to a garnishment. The candidate should do it in words a controller can follow. Hiding inside the name of a report means they did not own the run. Ask who performed the final approval on the last three dates. Building a workbook for someone else's approval is a neighboring occupation.",
+      "Screen a manager with a calendar and a conflict. Which dates cannot slide. What they do when the approver disappears. How they brief the administrator before a code is needed, and how they act when the answer is that the change will miss the file. Judgment is the refusal of a sloppy manual check. It is not a longer title on the same keystrokes.",
+      "Hourly groups and salaried groups teach different reflexes. Overtime, shift add-ons, and job numbers punish someone who has only paid exempt staff. Commissions punish someone who has only paid a plant. You do not need every background. You need the background your file contains, plus a straight answer about the rest. In a small department, add one more question: which chores this person will refuse to absorb from accounting or from human resources.",
+      "Talking and writing belong in both screens for different reasons. The specialist has to make a short paycheck clear to the worker who received it. The manager has to make a risk clear to an owner or a controller. Sharpness is not the qualification. A correct sequence, said once, is."
+    ],
+    "software": [
+      "Four vendor names recur on metro resumes, plus a fifth pattern. The names are ADP, Paychex, UKG, and Paylocity, and they are not a ranking. The pattern is payroll living as a module inside a broader ERP, with a journal expected when the run is done. We do not crown any of these the tool of the region. We do not crown one the tool of a particular city. A plant and a partnership twenty miles apart can easily never share a login.",
+      "What we test is narrower. Did this person file employment taxes from the product. Did they tie out a register in it. Did they know the edge of their own access. Ordinary user access can be a complete specialist story. Setup access, or a clean working tie to the person who has it, is the manager story. A demo day, or a single new-hire load, is not a story we will inflate.",
+      "If a conversion is underway, name the system that pays people today and the system that is real rather than hoped for. Screen on the live one. Then ask whether the candidate has lived through a conversion. That season is heavy for the manager even when the specialist is producing both files for a few cycles. Do not hide the conversion in a nice-to-have bullet."
+    ],
+    "pay": [
+      "The public payroll figure is a single median of desired base, and that median is $70K. The guide that carries 2027 is where it is printed. The asks themselves were written in 2026. After the start of that year and before November, 805 people completed questionnaires and named a base they wanted. We published the median of those asks. We did not publish an average, and we did not publish a high or a low.",
+      "Read the row as a pool. Wants from specialists and wants from managers are in it together. This search recruits both chairs, and the citation does not pretend to price the chairs apart. There is no manager wage hiding in a footnote. Typing one would be an invention. We will not type one.",
+      "Treat $70K as the middle of the asks, then set your real base next to it. A heavy calendar can justify a stronger offer. A narrow processing job might clear somewhere else. Those are decisions about the chair. They are not extra columns we forgot to print. Desired base is what people asked for. It is not a census of wages already paid, and it is not a quote for your opening.",
+      "The same midpoint follows you from a city note to the home-desk note. The questionnaires were not sliced by office park. Anyone who offers a city-specific payroll median and attributes it to this guide is adding a number the table does not contain."
+    ],
+    "hiring": [
+      "Open with the chair, the cadence, and the population. How often you pay. How many people. How much of the group is hourly. Whether job numbers, commissions, differentials, or partnership bonuses touch the file. Which product is live. Who administers it, inside the company or at a vendor. How many days the pre-release review happens in a building. Choose Direct Hire if you want an employee who stays, or contract if the file needs cover while that hiring proceeds.",
+      "Habits about the building are local, which is why each city note exists. The rule that travels is shorter. Say the days before anyone arranges a meeting. The week the file locks is when a fuzzy hybrid promise collapses, whether the desk is intown, on a highway, in a plant, or in a partner suite. People can accept a hard rule. They leave when the rule changes after they have rearranged childcare or a commute.",
+      "The home-desk search is separate because the constraint is separate. It is not a cheaper version of the same seat. The people are still metro residents who will consider working away from an office. The clock is Eastern. Where you are allowed to employ them is your fact to state. It is not printed on these pages, and it will not be guessed.",
+      "Introductions are named people. Unnamed sheets are not a search. Send the facts above and we can tell you whether the chair in your note matches the chores in your description. When the two disagree, we stop and rewrite the posting with you before anyone is approached."
+    ],
+    "faqs": [
+      {
+        "q": "Why do specialists and managers share this hub?",
+        "a": "Employers use both titles, and thin teams blur the titles in postings. The chores do not blur. One person produces the run and answers the worker. Another owns the dates and the administrator. Name the failure you cannot accept."
+      },
+      {
+        "q": "Why quote a single pay median?",
+        "a": "The 2027 guide prints one payroll median of desired base, $70K, from 805 questionnaires answered in 2026 before November. The pool mixes both levels. A separate manager wage would be fiction."
+      },
+      {
+        "q": "Which product should a metro search assume?",
+        "a": "None. ADP, Paychex, UKG, Paylocity, and ERP modules all appear, and they do not sort cleanly by city. Name the live system. We look at filings and access, not at a logo."
+      },
+      {
+        "q": "How is a city note different from this page?",
+        "a": "A city note covers the local commute, the local mix of employers, and how on-site days usually work there. This hub is the map and the method. The city detail is not repeated here."
+      },
+      {
+        "q": "What has to be in the opening note?",
+        "a": "The chair, the cadence, headcount, hourly mix, the live product, who administers it, days in the building, and Direct Hire or contract. If the note describes two chairs, we will say so before anyone is contacted."
+      }
+    ]
+  }
+}

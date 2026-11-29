@@ -89,3 +89,29 @@ CFO, VP Finance, Controller, Accounting Manager, Senior Accountant, Staff Accoun
 
 ## 2027 Salary Guide: Accounting and Finance Pay in Atlanta
 - https://www.stafffinancial.com/salary-guide-2027: Latest Atlanta market pay from BLS (May 2025) and what accounting and finance candidates asked to be paid in 2026. No 2027 projections.
+
+## Role and city pages
+Role hubs and city pages. Canonical URLs have no .html suffix and no trailing slash.
+- [Accounting and finance recruiters by role](https://www.stafffinancial.com/finance-recruiters)
+- [Staff Accountant recruiters](https://www.stafffinancial.com/staff-accountant-recruiters)
+- [Staff Accountant recruiters in Atlanta](https://www.stafffinancial.com/staff-accountant-recruiters-atlanta)
+- [Staff Accountant recruiters in Marietta](https://www.stafffinancial.com/staff-accountant-recruiters-marietta)
+- [Senior Accountant recruiters](https://www.stafffinancial.com/senior-accountant-recruiters)
+- [Senior Accountant recruiters in Atlanta](https://www.stafffinancial.com/senior-accountant-recruiters-atlanta)
+- [Senior Accountant recruiters in Alpharetta](https://www.stafffinancial.com/senior-accountant-recruiters-alpharetta)
+- [Accounting Manager recruiters](https://www.stafffinancial.com/accounting-manager-recruiters)
+- [Accounting Manager recruiters in Atlanta](https://www.stafffinancial.com/accounting-manager-recruiters-atlanta)
+- [Accounting Manager recruiters in Alpharetta](https://www.stafffinancial.com/accounting-manager-recruiters-alpharetta)
+- [Accounting Manager recruiters in Marietta](https://www.stafffinancial.com/accounting-manager-recruiters-marietta)
+- [Bookkeeper recruiters](https://www.stafffinancial.com/bookkeeper-recruiters)
+- [Bookkeeper recruiters in Atlanta](https://www.stafffinancial.com/bookkeeper-recruiters-atlanta)
+- [Payroll recruiters](https://www.stafffinancial.com/payroll-recruiters)
+- [Payroll recruiters in Atlanta](https://www.stafffinancial.com/payroll-recruiters-atlanta)
+- [Controller recruiters](https://www.stafffinancial.com/controller-recruiters)
+- [Controller recruiters in Atlanta](https://www.stafffinancial.com/controller-recruiters-atlanta)
+- [CFO recruiters](https://www.stafffinancial.com/cfo-recruiters)
+- [CFO recruiters in Atlanta](https://www.stafffinancial.com/cfo-recruiters-atlanta)
+- [Tax Manager recruiters](https://www.stafffinancial.com/tax-manager-recruiters)
+- [Tax Manager recruiters in Atlanta](https://www.stafffinancial.com/tax-manager-recruiters-atlanta)
+- [Financial Analyst recruiters](https://www.stafffinancial.com/financial-analyst-recruiters)
+- [Financial Analyst recruiters in Atlanta](https://www.stafffinancial.com/financial-analyst-recruiters-atlanta)
