@@ -557,8 +557,40 @@
 .why-stats span { display: block; margin-top: 8px; color: var(--text); font-size: .95rem; line-height: 1.4; }
 .why-proof { text-align: center; margin: 36px auto 0; max-width: 720px; color: var(--text); }
 .help-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; max-width: 1000px; margin: 0 auto; }
-.help-art { background: var(--off-white); border-radius: 28px; padding: 28px; }
-.help-art svg { width: 100%; height: auto; display: block; }
+.help-art { background: var(--off-white); border-radius: 28px; padding: 18px; }
+.help-art img { width: 100%; height: 340px; object-fit: cover; object-position: center 30%; border-radius: 22px; display: block; }
+.team-panel {
+  background: var(--light); border-radius: 28px; padding: 40px 36px;
+  display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center;
+}
+.team-panel h2 {
+  text-align: left; font-weight: 500; font-size: clamp(1.7rem, 3vw, 2.3rem);
+  margin: 0 0 14px; max-width: 18em;
+}
+.team-panel .team-lead { margin: 0 0 22px; max-width: 460px; color: var(--text); font-size: 1rem; line-height: 1.5; }
+.team-panel h3 { margin: 0 0 12px; font-family: var(--font-body); font-size: 1rem; font-weight: 700; color: var(--navy); }
+.team-titles { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+.team-titles a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.team-titles a:hover { text-decoration: underline; }
+.team-all { color: var(--blue); font-weight: 700; }
+.team-all:hover { color: var(--blue-dark); }
+.team-photos { position: relative; min-height: 360px; }
+.team-photos img { position: absolute; object-fit: cover; border-radius: 28px; box-shadow: 0 14px 30px rgba(14,34,64,.14); }
+.team-photos .tp1 { width: 230px; height: 250px; right: 88px; top: 8px; object-position: center 20%; }
+.team-photos .tp2 { width: 148px; height: 148px; right: 0; top: 150px; object-position: center 15%; }
+.team-photos .tp3 { width: 156px; height: 156px; right: 130px; bottom: 0; object-position: center 18%; }
+.t-empty { margin: 0; color: var(--text); font-size: 1.02rem; }
+.t-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.t-track::-webkit-scrollbar { display: none; }
+.t-card {
+  flex: 0 0 calc(50% - 9px); scroll-snap-align: start; background: #fff;
+  border: 1px solid var(--border); border-radius: 18px; padding: 22px 22px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.t-card p { margin: 0; font-style: italic; color: var(--ink); font-size: 1.05rem; line-height: 1.5; }
+.t-card span { display: block; margin-top: 14px; color: var(--text-muted); font-style: normal; font-size: .95rem; }
+.t-bar { height: 4px; background: var(--border); border-radius: 999px; margin-top: 16px; overflow: hidden; }
+.t-bar i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 999px; }
 .help-row { display: grid; grid-template-columns: 36px 1fr; gap: 14px; margin-bottom: 22px; }
 .help-row h3 { margin: 0 0 4px; font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; color: var(--navy); }
 .help-row p { margin: 0; color: var(--text); font-size: .95rem; line-height: 1.45; }
@@ -573,6 +605,11 @@
   .why-grid, .help-grid, .why-stats { grid-template-columns: 1fr; }
   .why-stats { border-left: 0; padding-left: 0; }
   .why-grid h2 { text-align: center; }
+  .team-panel { grid-template-columns: 1fr; padding: 24px 18px; }
+  .team-photos { min-height: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; width: 100%; }
+  .team-photos img { position: static; width: 100%; height: 120px; }
+  .team-titles { grid-template-columns: 1fr; }
+  .t-card { flex-basis: 88%; }
 }
 </style>
 </head>
@@ -679,7 +716,7 @@
         <a class="btn-find-talent" href="/hire-talent/">Find talent</a>
         <a class="btn-find-job" href="https://host.pcrecruiter.net/pcrbin/jobboard.aspx?uid=Staff%20Financial.npsg" target="_blank" rel="noopener">Find a job</a>
       </div>
-      <p class="home-hero-phone">Need someone soon? Call <a href="tel:+14042500790">404-250-0790</a>.</p>
+      <p class="home-hero-phone">Need someone soon? Call <a href="tel:+16787775627">678-777-5627</a> or <a href="tel:+14042500790">404-250-0790</a>.</p>
     </div>
     <div class="home-hero-photo">
       <img src="img/home-hero.jpg" alt="Finance professional reviewing work on a laptop" width="900" height="1100">
@@ -739,21 +776,9 @@
 <section class="home-band" style="padding-top:12px;">
   <div class="container">
     <div class="help-grid">
-      <div class="help-art" aria-hidden="true">
-        <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg">
-          <rect x="24" y="36" width="220" height="250" rx="28" fill="#eef3f8"/>
-          <rect x="48" y="64" width="170" height="200" rx="16" fill="#fff" stroke="#1a76a7" stroke-width="3"/>
-          <rect x="70" y="92" width="126" height="12" rx="6" fill="#2a9cc0"/>
-          <rect x="70" y="118" width="90" height="10" rx="5" fill="#c5e4ef"/>
-          <rect x="70" y="140" width="110" height="10" rx="5" fill="#c5e4ef"/>
-          <circle cx="86" cy="188" r="14" fill="#16a34a"/>
-          <path d="M79 188 l5 5 10-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-          <rect x="108" y="180" width="70" height="10" rx="5" fill="#0b1f3d"/>
-          <path d="M230 150 h70 a28 28 0 0 1 28 28 v40 a28 28 0 0 1-28 28 h-40 a28 28 0 0 1-28-28 v-20" fill="#1a76a7"/>
-          <circle cx="300" cy="120" r="46" fill="#6fc5d4"/>
-          <rect x="278" y="108" width="44" height="8" rx="4" fill="#fff"/>
-          <rect x="278" y="124" width="28" height="8" rx="4" fill="#0b1f3d"/>
-        </svg>
+      <div class="help-art">
+        <!-- Photo: Unsplash License. https://unsplash.com/photos/1551836022-d5d88e9218df -->
+        <img src="img/help-at-work.jpg" alt="Two finance professionals working together at a laptop">
       </div>
       <div>
         <div class="help-row">
@@ -774,10 +799,89 @@
           <div class="help-ico" aria-hidden="true">3</div>
           <div>
             <h3>Talk to a person</h3>
-            <p>Need someone soon? Call <a href="tel:+14042500790">404-250-0790</a>.</p>
+            <p>Need someone soon? Call <a href="tel:+16787775627">678-777-5627</a> or <a href="tel:+14042500790">404-250-0790</a>.</p>
           </div>
         </div>
       </div>
+  </div>
+</section>
+
+<section class="home-band" style="padding-top:12px;">
+  <div class="container">
+    <div class="team-panel">
+      <div>
+        <h2>Add Accounting and Finance Talent Across Your Team</h2>
+        <p class="team-lead">From staff accountants to CFOs, we bring you top candidates and help you through the hiring steps.</p>
+        <h3>Trending job titles</h3>
+        <ul class="team-titles">
+          <li><a href="/hire-talent/?title=Staff%20Accountant">Staff Accountant</a></li>
+          <li><a href="/hire-talent/?title=Senior%20Accountant">Senior Accountant</a></li>
+          <li><a href="/hire-talent/?title=Accounts%20Payable%20Specialist">Accounts Payable Specialist</a></li>
+          <li><a href="/hire-talent/?title=Payroll%20Specialist">Payroll Specialist</a></li>
+          <li><a href="/controller-recruiters-atlanta.html">Controller</a></li>
+          <li><a href="/hire-talent/?title=Financial%20Analyst">Financial Analyst</a></li>
+        </ul>
+        <a class="team-all" href="/hire-talent/">See all accounting and finance talent →</a>
+      </div>
+      <div class="team-photos" aria-hidden="true">
+        <!-- Photos: Unsplash License.
+             https://unsplash.com/photos/1573497019940-1c28c88b4f3e
+             https://unsplash.com/photos/1560250097-0b93528c311a
+             https://unsplash.com/photos/1519085360753-af0119f7cbe7 -->
+        <img class="tp1" src="img/talent-panel-1.jpg" alt="">
+        <img class="tp2" src="img/talent-panel-2.jpg" alt="">
+        <img class="tp3" src="img/talent-panel-3.jpg" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-band" id="testimonials" style="padding-top:8px;">
+  <div class="container">
+    <h2>Explore Testimonials</h2>
+    <!-- Quotes are word for word from linkedin-recommendations.md, entries 1, 3, 6, 7, 13, 15, 16, and 24.
+         Entry 16 drops the opening sentence because it names the firm. -->
+    <div class="t-slider" id="tSlider">
+      <div class="t-track" id="tTrack">
+        <article class="t-card">
+          <p>I highly recommend Gus! he was fantastic to work with, took the time to understand what I was looking for, and connected me with a great opportunity. I'm so thankful for his help and couldn't have asked for a better experience!</p>
+          <span>- Client, Senior Tax Associate</span>
+        </article>
+        <article class="t-card">
+          <p>Gus went above and beyond to secure an interview for me and ensured I was well prepared. He even accompanied me to the interview, and I was offered the position.<br><br>I am truly grateful for his team's support and encouragement throughout this process.</p>
+          <span>- Client, Accounting Professional</span>
+        </article>
+        <article class="t-card">
+          <p>I had a great experience working with Gus. He truly listened to my concerns, guided me through every step of the process, and took the time to understand what I was looking for. Because of that, he connected me with an employer that was a strong fit for both my professional goals and personal needs. I highly recommend him to anyone looking for a thoughtful and supportive recruiting partner!</p>
+          <span>- Client, Tax Manager</span>
+        </article>
+        <article class="t-card">
+          <p>Gus was great to work with and he got me the job that I needed! I am very grateful!</p>
+          <span>- Client, Senior Tax Accountant</span>
+        </article>
+        <article class="t-card">
+          <p>Gus works harder for his clients than any recruiter I have ever known.  I highly recommend him if you are in search of a new position.</p>
+          <span>- Client, President</span>
+        </article>
+        <article class="t-card">
+          <p>Gus was able to quickly assess and see my value.  Then match my skills up with a company that desperately needed them.  His personable way of making you feel comfortable and professional is much appreciated.</p>
+          <span>- Client, Controller</span>
+        </article>
+        <article class="t-card">
+          <p>… They made a video resume of me and sent it to various CPA firms. They also coached me on how to improve my resume in a way that added value to it. I had a job lined up in less than two weeks. I would highly recommend them.</p>
+          <span>- Client, Founder</span>
+        </article>
+        <article class="t-card">
+          <p>I have worked with  Gus as he provided temporary and temp to perm workers for our legal department.  He listens to what I need and then choses great people to fill my needs.  Thanks for your attention to detail and help.</p>
+          <span>- Client, Paralegal</span>
+        </article>
+      </div>
+      <div class="insight-arrows">
+        <button type="button" id="tPrev" aria-label="Previous testimonials">&#8592;</button>
+        <button type="button" id="tNext" aria-label="Next testimonials">&#8594;</button>
+      </div>
+      <div class="t-bar" aria-hidden="true"><i id="tBar"></i></div>
+    </div>
   </div>
 </section>
 
@@ -794,6 +898,30 @@
   }
   prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
   next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+})();
+(function () {
+  var track = document.getElementById("tTrack");
+  var prev = document.getElementById("tPrev");
+  var next = document.getElementById("tNext");
+  var bar = document.getElementById("tBar");
+  if (!track || !prev || !next || !bar) return;
+  function paint() {
+    var max = track.scrollWidth - track.clientWidth;
+    var seen = track.scrollWidth ? track.clientWidth / track.scrollWidth : 1;
+    var ratio = max <= 0 ? 0 : track.scrollLeft / max;
+    bar.style.width = Math.max(seen, 0.12) * 100 + "%";
+    bar.style.marginLeft = ratio * (100 - Math.max(seen, 0.12) * 100) + "%";
+  }
+  function step() {
+    var card = track.querySelector(".t-card");
+    if (!card) return 280;
+    return card.getBoundingClientRect().width + 18;
+  }
+  prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
+  next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+  track.addEventListener("scroll", paint);
+  window.addEventListener("resize", paint);
+  paint();
 })();
 </script>
 
@@ -830,8 +958,7 @@
       <div class="footer-col">
         <h4>Contact</h4>
         <ul>
-          <li><a href="tel:+14042500790">404-250-0790</a></li>
-          <li><a href="tel:+16787775627">678-777-5627</a></li>
+          <li><a href="tel:+16787775627">678-777-5627</a> or <a href="tel:+14042500790">404-250-0790</a></li>
           <li><a href="contact.html">Send a Message</a></li>
           <li><a href="opt-in.html">Get Started</a></li>
           <li><span>Atlanta, GA · Led by a Big 4 CPA who has been placing accounting and finance talent since 1998.</span></li>
