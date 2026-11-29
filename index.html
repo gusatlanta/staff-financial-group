@@ -359,6 +359,32 @@
   .ps-btn, .ps-sample { width: 100%; }
   .ps-sample { padding: 4px 0; }
 }
+/* SFG_PAIN_BULLETS_VIDEO_v1: hiring pain, then the Staff Financial promo. White, same type as the rest of the page. */
+.sfg-pain { background: #fff; }
+.sfg-pain-inner { max-width: 760px; }
+.sfg-pain ul {
+  list-style: disc;
+  margin: 0 0 28px;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sfg-pain li {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.sfg-pain video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #0e2240;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
 </style>
 </head>
 <body>
@@ -470,6 +496,22 @@
       <a class="ps-btn" href="/hiresmart.html">Start for Free</a>
       <a class="ps-sample" href="/hiresmart.html#how-it-works">See a sample search</a>
     </div>
+  </div>
+</section>
+
+<!-- SFG_PAIN_BULLETS_VIDEO_v1: under the HireSmart banner, where the walkthrough video sat. The banner itself is unchanged. -->
+<section class="section sfg-pain">
+  <div class="container sfg-pain-inner">
+    <h2 class="section-title">Hire Without the Résumé Pile</h2>
+    <ul>
+      <li>Stop digging through résumés that don't fit. Every day, see the best accounting and finance candidate within 25 miles of you.</li>
+      <li>Stop waiting on the right person to apply. See new matches for your job on your page every week.</li>
+      <li>Skip the phone tag. Click once and our recruiter sets up the interview.</li>
+      <li>Don't make a hard hire alone. Bring your toughest job to live office hours, Tuesdays and Thursdays at 10:30 AM ET.</li>
+    </ul>
+    <video controls playsinline preload="none" poster="img/staff-financial-promo-poster.jpg" width="1920" height="1080">
+      <source src="img/staff-financial-promo.mp4" type="video/mp4">
+    </video>
   </div>
 </section>
 
