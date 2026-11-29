@@ -1,7 +1,8 @@
 /* Live candidate preview for the Atlanta controller page.
    Skills:  GET https://100xrecruiting.com/api/public/search-filters?title=
    Results: GET https://100xrecruiting.com/api/public/candidate-search?title=&zip=&miles=&min_years=&skills=&edu=
-   Cards use only ref, title, city, state, years, degree, skills, and titles when the API sends it.
+   Titles:  GET https://100xrecruiting.com/api/public/search-titles?q=
+   Cards use only ref, title, city, state, years, and skills.
    total is shown only when that key is a real count. */
 (function (root, factory) {
   var api = factory();
@@ -14,9 +15,10 @@
   var RECRUITER_PHONE = "404-250-0790";
   var FILTERS_URL = "https://100xrecruiting.com/api/public/search-filters";
   var SEARCH_URL = "https://100xrecruiting.com/api/public/candidate-search";
+  var TITLES_URL = "https://100xrecruiting.com/api/public/search-titles";
   var SHARE_URL = "https://100xrecruiting.com/share/";
   var MAX_SELECT = 5;
-  var MAX_CARDS = 12;
+  var MAX_CARDS = 9;
   var REF_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/;
   var ZIP_PATTERN = /^\d{5}(?:-\d{4})?$/;
   var DEFAULT_EDU = ["Associate", "Bachelors", "Masters", "Doctorate"];
@@ -78,7 +80,7 @@
     }
     return list.filter(function (item) {
       return item && typeof item === "object";
-    }).slice(0, MAX_CARDS);
+    }).slice(0, 24);
   }
 
   function resultTotal(data) {
@@ -112,16 +114,21 @@
     return REF_PATTERN.test(ref) ? ref : "";
   }
 
-  function titlesHeld(item) {
-    var titles = item && item.titles;
-    if (Array.isArray(titles)) {
-      var parts = stringList(titles);
-      if (parts.length) return parts.join(", ");
-    } else {
-      var asText = cleanText(titles, 200);
-      if (asText) return asText;
+  function cleanTitle(value) {
+    var text = cleanText(typeof value === "string" ? value : "", 120);
+    if (!text || text.charAt(0) === "{" || text.indexOf("'name'") !== -1) return "";
+    return text;
+  }
+
+  function titleSuggestions(data) {
+    var list = [];
+    if (Array.isArray(data)) list = data;
+    else if (data && typeof data === "object") {
+      if (Array.isArray(data.titles)) list = data.titles;
+      else if (Array.isArray(data.results)) list = data.results;
+      else if (Array.isArray(data.suggestions)) list = data.suggestions;
     }
-    return cleanText(item && item.title, 120);
+    return stringList(list).slice(0, 8);
   }
 
   function whereText(item) {
@@ -134,7 +141,7 @@
   function yearsText(item) {
     var years = item && item.years;
     if (typeof years === "string" && /^\d+$/.test(years.trim())) years = Number(years.trim());
-    if (typeof years !== "number" || !isFinite(years) || years < 0) return "";
+    if (typeof years !== "number" || !isFinite(years) || years <= 0) return "";
     var n = Math.round(years);
     return n === 1 ? "1 year of experience" : n + " years of experience";
   }
@@ -400,7 +407,9 @@
     }
 
     function showResults(data) {
-      var items = resultItems(data);
+      var items = resultItems(data).filter(function (item) {
+        return cleanTitle(item.title);
+      }).slice(0, MAX_CARDS);
       if (!items.length) {
         showEmpty();
         return;
@@ -422,7 +431,11 @@
       if (gridEl) {
         gridEl.hidden = false;
         gridEl.textContent = "";
-        items.forEach(function (item) { gridEl.appendChild(renderCard(item)); });
+        items.forEach(function (item) {
+          if (!cleanTitle(item.title)) return;
+          var card = renderCard(item);
+          if (card && card.classList && card.classList.contains("talent-card")) gridEl.appendChild(card);
+        });
       }
       updateLinks();
     }
@@ -431,12 +444,11 @@
       var card = document.createElement("article");
       card.className = "talent-card";
       var ref = refId(item);
-      var title = cleanText(item.title, 120) || "Controller";
+      var title = cleanTitle(item.title);
+      if (!title) return document.createElement("span");
       var where = whereText(item);
       var years = yearsText(item);
-      var held = titlesHeld(item);
-      var degree = cleanText(item.degree, 80);
-      var skills = stringList(item.skills).slice(0, 8);
+      var skills = stringList(item.skills).slice(0, 6);
 
       var top = document.createElement("div");
       top.className = "talent-card-top";
@@ -490,24 +502,6 @@
       rule.className = "talent-rule";
       card.appendChild(rule);
 
-      if (held) {
-        var titles = document.createElement("p");
-        titles.className = "talent-meta";
-        titles.appendChild(svgIcon(BUILDING_PATHS));
-        var titlesText = document.createElement("span");
-        titlesText.textContent = held;
-        titles.appendChild(titlesText);
-        card.appendChild(titles);
-      }
-      if (degree) {
-        var school = document.createElement("p");
-        school.className = "talent-meta";
-        school.appendChild(svgIcon(CAP_PATHS));
-        var degreeText = document.createElement("span");
-        degreeText.textContent = degree;
-        school.appendChild(degreeText);
-        card.appendChild(school);
-      }
       if (skills.length) {
         var chips = document.createElement("div");
         chips.className = "talent-chips";
@@ -588,8 +582,12 @@
         })
         .catch(function (err) {
           if (err && err.name === "AbortError") return;
+          if (skillsList && skillsList.querySelector("input")) {
+            if (skillsMsg) skillsMsg.hidden = true;
+            return;
+          }
           skillChoices = [];
-          if (skillsMsg) skillsMsg.textContent = "Skills are unavailable right now.";
+          if (skillsMsg) skillsMsg.textContent = "No skills listed for this title.";
           renderSkillChoices();
           fillChoices(eduList, "talent-edu", DEFAULT_EDU, applied.edu);
           fillChoices(yearsList, "talent-years", DEFAULT_YEARS, applied.minYears);
@@ -770,12 +768,123 @@
       });
     });
 
-    fillChoices(eduList, "talent-edu", DEFAULT_EDU, "");
-    fillChoices(yearsList, "talent-years", DEFAULT_YEARS, "");
+    function bindCard(card) {
+      var box = card.querySelector(".talent-check");
+      if (!box || box.getAttribute("data-bound") === "1") return;
+      box.setAttribute("data-bound", "1");
+      var ref = card.getAttribute("data-ref") || "";
+      if (!ref) return;
+      box.addEventListener("change", function () {
+        if (box.checked) {
+          if (selected.length >= MAX_SELECT) {
+            box.checked = false;
+            if (limitEl) {
+              limitEl.hidden = false;
+              limitEl.textContent = "Select up to 5 candidates.";
+            }
+            return;
+          }
+          if (selected.indexOf(ref) === -1) selected.push(ref);
+        } else {
+          selected = selected.filter(function (id) { return id !== ref; });
+          if (limitEl) limitEl.hidden = true;
+        }
+        card.classList.toggle("is-selected", box.checked);
+        updateLinks();
+      });
+    }
+
+    var prerendered = rootEl.getAttribute("data-prerendered") === "1";
+    if (prerendered) {
+      applied.zip = rootEl.getAttribute("data-zip") || "";
+      applied.miles = rootEl.getAttribute("data-miles") || "";
+      if (zipInput && applied.zip) zipInput.value = applied.zip;
+      if (milesInput && applied.miles) milesInput.value = applied.miles;
+      if (gridEl) gridEl.querySelectorAll(".talent-card").forEach(bindCard);
+      syncPills();
+    }
+    if (eduList && !eduList.querySelector("input")) fillChoices(eduList, "talent-edu", DEFAULT_EDU, applied.edu);
+    if (yearsList && !yearsList.querySelector("input")) fillChoices(yearsList, "talent-years", DEFAULT_YEARS, applied.minYears);
+
+    var heroForm = document.querySelector("form.ctrl-search");
+    if (heroForm) {
+      heroForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var zipField = document.getElementById("ctrl-zip");
+        var zip = zipField ? zipField.value.trim() : "";
+        if (zip && !ZIP_PATTERN.test(zip)) {
+          if (zipError) zipError.hidden = false;
+          return;
+        }
+        if (zipError) zipError.hidden = true;
+        applied.zip = zip;
+        applied.miles = zip ? ((milesInput && milesInput.value) || applied.miles || "25") : "";
+        if (zipInput) zipInput.value = zip;
+        syncPills();
+        updateLinks();
+        search();
+        rootEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    function bindSuggest(input) {
+      if (!input) return;
+      var wrap = input.closest(".title-suggest") || input.parentElement;
+      if (!wrap) return;
+      var list = wrap.querySelector(".title-suggest-list");
+      if (!list) return;
+      var timer = 0;
+      input.addEventListener("input", function () {
+        window.clearTimeout(timer);
+        var q = input.value.trim();
+        if (q.length < 2) {
+          list.hidden = true;
+          list.textContent = "";
+          return;
+        }
+        timer = window.setTimeout(function () {
+          fetch(TITLES_URL + "?q=" + encodeURIComponent(q), { headers: { Accept: "application/json" } })
+            .then(function (res) {
+              if (!res.ok) throw new Error("titles");
+              return res.json();
+            })
+            .then(function (data) {
+              var titles = titleSuggestions(data);
+              list.textContent = "";
+              if (!titles.length) {
+                list.hidden = true;
+                return;
+              }
+              titles.forEach(function (title) {
+                var item = document.createElement("li");
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = title;
+                btn.addEventListener("click", function () {
+                  if (titleInput) titleInput.value = title;
+                  if (heroTitle) heroTitle.value = title;
+                  list.hidden = true;
+                  updateRole();
+                  updateLinks();
+                  schedule();
+                });
+                item.appendChild(btn);
+                list.appendChild(item);
+              });
+              list.hidden = false;
+            })
+            .catch(function () { list.hidden = true; });
+        }, 250);
+      });
+    }
+    bindSuggest(titleInput);
+    bindSuggest(heroTitle);
+
     updateRole();
     updateLinks();
-    loadSkills();
-    search();
+    if (!(skillsList && skillsList.querySelector("input"))) loadSkills();
+    else loadSkills();
+    if (!prerendered) search();
   }
 
   return {
@@ -789,7 +898,7 @@
     countLine: countLine,
     placePhrase: placePhrase,
     refId: refId,
-    titlesHeld: titlesHeld,
+    cleanTitle: cleanTitle,
     whereText: whereText,
     yearsText: yearsText,
     shareHref: shareHref
