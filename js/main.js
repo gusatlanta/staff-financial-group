@@ -39,8 +39,8 @@ window.switchMegaTab = function (tab, btn) {
 
   // Highlight the current page in the nav
   var currentPath = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links > li > a, .nav-sub a').forEach(function (link) {
-    var href = (link.getAttribute('href') || '').split('#')[0].split('/').pop();
+  document.querySelectorAll('.nav-links > li > a').forEach(function (link) {
+    var href = (link.getAttribute('href') || '').split('#')[0];
     if (href === currentPath || href === currentPath + '.html') link.classList.add('active');
   });
 
