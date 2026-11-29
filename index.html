@@ -583,7 +583,7 @@
 .t-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .t-track::-webkit-scrollbar { display: none; }
 .t-card {
-  flex: 0 0 min(420px, 86%); scroll-snap-align: start; background: #fff;
+  flex: 0 0 calc(50% - 9px); scroll-snap-align: start; background: #fff;
   border: 1px solid var(--border); border-radius: 18px; padding: 22px 22px 18px;
   box-shadow: var(--shadow-sm);
 }
@@ -609,6 +609,7 @@
   .team-photos { min-height: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; width: 100%; }
   .team-photos img { position: static; width: 100%; height: 120px; }
   .team-titles { grid-template-columns: 1fr; }
+  .t-card { flex-basis: 88%; }
 }
 </style>
 </head>
@@ -838,12 +839,43 @@
 <section class="home-band" id="testimonials" style="padding-top:8px;">
   <div class="container">
     <h2>Explore Testimonials</h2>
-    <!-- Real quotes searched across this repo and the live stafffinancial.com pages.
-         The only testimonial blocks are placeholders in busy-season.html, and that page says they are not real quotes.
-         Zero real client quotes were found, so this slider has no cards. -->
-    <p class="t-empty">No client quotes are published on the site yet.</p>
-    <div class="t-slider" id="tSlider" hidden>
-      <div class="t-track" id="tTrack"></div>
+    <!-- Quotes are word for word from linkedin-recommendations.md, entries 1, 3, 6, 7, 13, 15, 16, and 24.
+         Entry 16 drops the opening sentence because it names the firm. -->
+    <div class="t-slider" id="tSlider">
+      <div class="t-track" id="tTrack">
+        <article class="t-card">
+          <p>I highly recommend Gus! he was fantastic to work with, took the time to understand what I was looking for, and connected me with a great opportunity. I'm so thankful for his help and couldn't have asked for a better experience!</p>
+          <span>- Client, Senior Tax Associate</span>
+        </article>
+        <article class="t-card">
+          <p>Gus went above and beyond to secure an interview for me and ensured I was well prepared. He even accompanied me to the interview, and I was offered the position.<br><br>I am truly grateful for his team's support and encouragement throughout this process.</p>
+          <span>- Client, Accounting Professional</span>
+        </article>
+        <article class="t-card">
+          <p>I had a great experience working with Gus. He truly listened to my concerns, guided me through every step of the process, and took the time to understand what I was looking for. Because of that, he connected me with an employer that was a strong fit for both my professional goals and personal needs. I highly recommend him to anyone looking for a thoughtful and supportive recruiting partner!</p>
+          <span>- Client, Tax Manager</span>
+        </article>
+        <article class="t-card">
+          <p>Gus was great to work with and he got me the job that I needed! I am very grateful!</p>
+          <span>- Client, Senior Tax Accountant</span>
+        </article>
+        <article class="t-card">
+          <p>Gus works harder for his clients than any recruiter I have ever known.  I highly recommend him if you are in search of a new position.</p>
+          <span>- Client, President</span>
+        </article>
+        <article class="t-card">
+          <p>Gus was able to quickly assess and see my value.  Then match my skills up with a company that desperately needed them.  His personable way of making you feel comfortable and professional is much appreciated.</p>
+          <span>- Client, Controller</span>
+        </article>
+        <article class="t-card">
+          <p>… They made a video resume of me and sent it to various CPA firms. They also coached me on how to improve my resume in a way that added value to it. I had a job lined up in less than two weeks. I would highly recommend them.</p>
+          <span>- Client, Founder</span>
+        </article>
+        <article class="t-card">
+          <p>I have worked with  Gus as he provided temporary and temp to perm workers for our legal department.  He listens to what I need and then choses great people to fill my needs.  Thanks for your attention to detail and help.</p>
+          <span>- Client, Paralegal</span>
+        </article>
+      </div>
       <div class="insight-arrows">
         <button type="button" id="tPrev" aria-label="Previous testimonials">&#8592;</button>
         <button type="button" id="tNext" aria-label="Next testimonials">&#8594;</button>
@@ -866,6 +898,30 @@
   }
   prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
   next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+})();
+(function () {
+  var track = document.getElementById("tTrack");
+  var prev = document.getElementById("tPrev");
+  var next = document.getElementById("tNext");
+  var bar = document.getElementById("tBar");
+  if (!track || !prev || !next || !bar) return;
+  function paint() {
+    var max = track.scrollWidth - track.clientWidth;
+    var seen = track.scrollWidth ? track.clientWidth / track.scrollWidth : 1;
+    var ratio = max <= 0 ? 0 : track.scrollLeft / max;
+    bar.style.width = Math.max(seen, 0.12) * 100 + "%";
+    bar.style.marginLeft = ratio * (100 - Math.max(seen, 0.12) * 100) + "%";
+  }
+  function step() {
+    var card = track.querySelector(".t-card");
+    if (!card) return 280;
+    return card.getBoundingClientRect().width + 18;
+  }
+  prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
+  next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+  track.addEventListener("scroll", paint);
+  window.addEventListener("resize", paint);
+  paint();
 })();
 </script>
 
