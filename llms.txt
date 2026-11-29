@@ -76,6 +76,7 @@ CFO, VP Finance, Controller, Accounting Manager, Senior Accountant, Staff Accoun
 ## Pages
 - [Home](https://www.stafffinancial.com/): services, process, specialties and industries
 - [Services](https://www.stafffinancial.com/services.html): Direct Hire, executive search, contract staffing and EOR
+- [Controller Recruiters in Atlanta](https://www.stafffinancial.com/controller-recruiters-atlanta.html): controller recruiting in Atlanta for Direct Hire, contract and interim roles. Preview candidates, then start a search with the Get Started form.
 - [Find Talent](https://www.stafffinancial.com/temps.html): blinded contractor profiles and the candidate database
 - [Tax Talent](https://www.stafffinancial.com/tax-talent.html): tax professionals for busy season and year-round
 - [About](https://www.stafffinancial.com/about.html): history, values and approach
