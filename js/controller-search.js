@@ -230,6 +230,22 @@
     return REF_PATTERN.test(ref) ? ref : "";
   }
 
+  /* PUBLIC_CARD_FACTS_v1 sends rank (A, B, or C) and star_rating (1 to 5). Anything else stays hidden. */
+  function cardRank(item) {
+    if (!item || typeof item !== "object" || !Object.prototype.hasOwnProperty.call(item, "rank")) return "";
+    var text = String(item.rank == null ? "" : item.rank).trim().toUpperCase();
+    return text === "A" || text === "B" || text === "C" ? text : "";
+  }
+
+  function cardStars(item) {
+    if (!item || typeof item !== "object" || !Object.prototype.hasOwnProperty.call(item, "star_rating")) return null;
+    var value = item.star_rating;
+    if (typeof value === "string" && /^\d+$/.test(value.trim())) value = Number(value.trim());
+    if (typeof value !== "number" || !isFinite(value) || Math.floor(value) !== value) return null;
+    if (value < 1 || value > 5) return null;
+    return value;
+  }
+
   function titlesHeld(item) {
     var titles = item && item.titles;
     if (Array.isArray(titles)) {
@@ -551,9 +567,19 @@
 
       var top = document.createElement("div");
       top.className = "talent-card-top";
+      var wrap = document.createElement("div");
+      wrap.className = "talent-title-wrap";
+      var mark = document.createElement("img");
+      mark.className = "talent-mark";
+      mark.src = "/img/sfg-mark.png";
+      mark.alt = "Staff Financial";
+      mark.width = 22;
+      mark.height = 26;
+      wrap.appendChild(mark);
       var heading = document.createElement("h3");
       heading.textContent = title;
-      top.appendChild(heading);
+      wrap.appendChild(heading);
+      top.appendChild(wrap);
 
       if (ref) {
         var box = document.createElement("input");
@@ -589,6 +615,32 @@
         place.className = "talent-where";
         place.textContent = where;
         card.appendChild(place);
+      }
+
+      var rank = cardRank(item);
+      var stars = cardStars(item);
+      if (rank || stars != null) {
+        var grade = document.createElement("p");
+        grade.className = "talent-grade";
+        if (rank) {
+          var badge = document.createElement("span");
+          badge.className = "talent-rank";
+          badge.textContent = rank;
+          badge.setAttribute("aria-label", "Grade " + rank);
+          grade.appendChild(badge);
+        }
+        if (stars != null) {
+          var glyphs = document.createElement("span");
+          glyphs.className = "talent-stars";
+          glyphs.setAttribute("aria-label", stars + " out of 5 stars");
+          glyphs.appendChild(document.createTextNode("★★★★★".slice(0, stars)));
+          var emptyStars = document.createElement("span");
+          emptyStars.className = "is-empty";
+          emptyStars.textContent = "☆☆☆☆☆".slice(0, 5 - stars);
+          glyphs.appendChild(emptyStars);
+          grade.appendChild(glyphs);
+        }
+        card.appendChild(grade);
       }
 
       var rule = document.createElement("hr");
@@ -1091,6 +1143,8 @@
     whereText: whereText,
     yearsText: yearsText,
     suggestTitles: suggestTitles,
-    catalogTitles: catalogTitles
+    catalogTitles: catalogTitles,
+    cardRank: cardRank,
+    cardStars: cardStars
   };
 });
