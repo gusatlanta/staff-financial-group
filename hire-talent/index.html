@@ -282,7 +282,7 @@
           <button type="button" class="ht-x" id="htClear" aria-label="Clear" hidden>&times;</button>
           <ul class="ht-suggest" id="htSuggest" hidden></ul>
         </div>
-        <button type="submit" class="ht-go">See candidates</button>
+        <button type="submit" class="ht-go">Preview candidates</button>
       </form>
       <p class="ht-recruiter">Want to talk it through? Our recruiters can help.</p>
       <a class="ht-book" href="/opt-in.html">Schedule a call</a>
@@ -460,14 +460,14 @@
         <p>Temp, Contract, Temp-to-Hire, and Direct Hire accounting and finance talent for Atlanta teams.</p>
         <p class="ht-kicker">Trending job titles</p>
         <div class="ht-titles">
-          <a href="/hire-talent/?title=Staff%20Accountant">Staff Accountant</a>
-          <a href="/hire-talent/?title=Financial%20Analyst">Financial Analyst</a>
-          <a href="/hire-talent/?title=Senior%20Accountant">Senior Accountant</a>
+          <a href="/hire-talent/results/?title=Staff%20Accountant">Staff Accountant</a>
+          <a href="/hire-talent/results/?title=Financial%20Analyst">Financial Analyst</a>
+          <a href="/hire-talent/results/?title=Senior%20Accountant">Senior Accountant</a>
           <a href="/tax-talent.html">Tax Manager</a>
-          <a href="/hire-talent/?title=Accounting%20Manager">Accounting Manager</a>
-          <a href="/hire-talent/?title=Payroll%20Manager">Payroll Manager</a>
+          <a href="/hire-talent/results/?title=Accounting%20Manager">Accounting Manager</a>
+          <a href="/hire-talent/results/?title=Payroll%20Manager">Payroll Manager</a>
           <a href="/controller-recruiters-atlanta.html">Controller</a>
-          <a href="/hire-talent/?title=CFO">CFO</a>
+          <a href="/hire-talent/results/?title=CFO">CFO</a>
         </div>
         <a class="ht-more" href="/services.html">See our accounting and finance services</a>
       </div>
@@ -666,13 +666,9 @@
   });
 
   function go(q) {
-    var next = new URLSearchParams(location.search);
-    if (q) next.set("title", q);
-    else next.delete("title");
-    var query = next.toString();
-    var url = "/hire-talent/" + (query ? "?" + query : "");
-    if (location.pathname.indexOf("/hire-talent") === 0) history.replaceState(null, "", url);
-    run(q);
+    q = String(q || "").trim();
+    if (!q) { titleInput.focus(); return; }
+    location.href = "/hire-talent/results/?title=" + encodeURIComponent(q);
   }
 
   function yearKey(value) {
@@ -1240,7 +1236,12 @@
   }
   var params = new URLSearchParams(location.search);
   var initial = params.get("title") || "";
-  if (initial) run(initial);
+  if (initial) {
+    location.replace("/hire-talent/results/?title=" + encodeURIComponent(initial));
+  } else {
+    var fill = params.get("fill");
+    if (fill) { titleInput.value = fill; setClear(); }
+  }
 })();
 </script>
 </body>
