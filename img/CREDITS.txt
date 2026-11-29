@@ -1,0 +1,13 @@
+Hire-talent photos added for the Discover Your Next Hire page.
+Both are free to use under the Pexels License: https://www.pexels.com/license/
+
+img/hire-hero-team.jpg
+  Page: /hire-talent/ hero
+  Source: https://www.pexels.com/photo/photo-of-people-looking-on-laptop-3184360/
+  License: Pexels License
+
+img/hire-steps-team.jpg
+  Page: /hire-talent/ How Hiring With Us Works
+  Source: https://www.pexels.com/photo/3-women-sitting-at-the-table-with-macbook-pro-1181361/
+  License: Pexels License
+  Downloaded from images.pexels.com/photos/1181361/. The file's embedded EXIF also reads "Mike Ngo Photography. All Rights Reserved." The page license in force is the Pexels License above.
