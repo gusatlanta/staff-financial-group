@@ -212,11 +212,8 @@
   })();
   </script>
 <style>
-/* SALARY_GUIDE_HERO_v1: the guide on the right of the hero, above the fold */
-.hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; align-items: center; }
-.hero-grid .hero-inner { margin: 0; text-align: left; }
-.hero-grid .hero-search-bar { margin: 0; }
-.hero-grid .hero-search-sub { justify-content: flex-start; }
+/* Hero is one centered column. The salary guide sits under the promo video. */
+.hero-grid { position: relative; z-index: 2; }
 .hero-guide { background: #fff; color: var(--ink); border-radius: 18px; padding: 22px 22px 18px; box-shadow: 0 30px 70px rgba(0,0,0,.38); display: grid; gap: 16px; text-align: left; }
 .hg-top { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; }
 .hg-top img { display: block; width: 112px; height: auto; border-radius: 6px; transform: rotate(-4deg); box-shadow: 0 12px 26px rgba(14,34,64,.35); }
@@ -228,14 +225,8 @@
 .hg-stats span { display: block; margin-top: 4px; font-size: .72rem; color: var(--text-muted); line-height: 1.2; }
 .hg-go { display: block; text-align: center; background: var(--grad-brand); color: #fff; font-weight: 700; font-size: 1rem; padding: 13px 16px; border-radius: 11px; text-decoration: none; transition: filter .18s; }
 .hg-go:hover { filter: brightness(1.08); color: #fff; }
-.hero .hero-guide .hg-fine { margin: 0; max-width: none; font-size: .76rem; line-height: 1.4; color: var(--text-muted); text-align: center; }
-@media (max-width: 960px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .hero-grid .hero-inner { text-align: center; }
-  .hero-grid .hero-search-bar { margin: 0 auto; }
-  .hero-grid .hero-search-sub { justify-content: center; }
-  .hero-guide { width: 100%; max-width: 440px; margin: 0 auto; }
-}
+.hero-guide .hg-fine { margin: 0; max-width: none; font-size: .76rem; line-height: 1.4; color: var(--text-muted); text-align: center; }
+.sfg-pain .hero-guide { width: 100%; margin-top: 28px; }
 /* SFG_PAIN_BULLETS_VIDEO_v1: hiring pain, then the Staff Financial promo. White, same type as the rest of the page. */
 .sfg-pain { background: #fff; }
 .sfg-pain-inner { max-width: 760px; }
@@ -389,6 +380,40 @@
         <a href="temps.html" class="btn-hero-pill">Browse Available Temps →</a>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- SFG_PAIN_BULLETS_VIDEO_v1: where the HireSmart banner sat, right after the hero. -->
+<section class="section sfg-pain">
+  <div class="container sfg-pain-inner">
+    <h2 class="section-title">Hire Without the Résumé Pile</h2>
+    <ul>
+      <li>Stop digging through résumés that don't fit. Every day, see the best accounting and finance candidate within 25 miles of you.</li>
+      <li>Stop waiting on the right person to apply. See new matches for your job on your page every week.</li>
+      <li>Skip the phone tag. Click once and our recruiter sets up the interview.</li>
+      <li>Don't make a hard hire alone. Bring your toughest job to live office hours, Tuesdays and Thursdays at 10:30 AM ET.</li>
+    </ul>
+    <video id="sfg-promo" autoplay muted loop playsinline webkit-playsinline controls preload="metadata" poster="img/staff-financial-promo-poster.jpg" width="1920" height="1080">
+      <!-- SFG_PROMO_VIDEO_v1: swap this src when a new promo file replaces it. -->
+      <source src="img/staff-financial-promo.mp4" type="video/mp4">
+    </video>
+    <script>
+    (function () {
+      var v = document.getElementById('sfg-promo');
+      if (!v) return;
+      v.muted = true;
+      v.defaultMuted = true;
+      v.setAttribute('muted', '');
+      v.playsInline = true;
+      function start() {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+      if (v.readyState >= 2) start();
+      else v.addEventListener('canplay', start, { once: true });
+      start();
+    })();
+    </script>
     <aside class="hero-guide" aria-label="Salary Guide 2026">
       <div class="hg-top">
         <a href="salary-guide.html" tabindex="-1" aria-hidden="true"><img src="img/salary-guide-cover.png" alt="" width="112" height="145"></a>
@@ -405,22 +430,6 @@
       <a class="hg-go" href="salary-guide.html">Get the Salary Guide &rarr;</a>
       <p class="hg-fine">Typical asks for 14 titles, plus tax & audit. From 1,447 candidate questionnaires this year.</p>
     </aside>
-  </div>
-</section>
-
-<!-- SFG_PAIN_BULLETS_VIDEO_v1: where the HireSmart banner sat, right after the hero. -->
-<section class="section sfg-pain">
-  <div class="container sfg-pain-inner">
-    <h2 class="section-title">Hire Without the Résumé Pile</h2>
-    <ul>
-      <li>Stop digging through résumés that don't fit. Every day, see the best accounting and finance candidate within 25 miles of you.</li>
-      <li>Stop waiting on the right person to apply. See new matches for your job on your page every week.</li>
-      <li>Skip the phone tag. Click once and our recruiter sets up the interview.</li>
-      <li>Don't make a hard hire alone. Bring your toughest job to live office hours, Tuesdays and Thursdays at 10:30 AM ET.</li>
-    </ul>
-    <video controls playsinline preload="none" poster="img/staff-financial-promo-poster.jpg" width="1920" height="1080">
-      <source src="img/staff-financial-promo.mp4" type="video/mp4">
-    </video>
   </div>
 </section>
 
