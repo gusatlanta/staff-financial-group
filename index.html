@@ -261,14 +261,13 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-width: 40rem;
+  gap: 12px;
 }
 .sfg-top-pains li {
   position: relative;
   padding-left: 1.2rem;
-  font-size: 1.08rem;
-  line-height: 1.4;
+  font-size: 1.05rem;
+  line-height: 1.45;
   color: var(--ink);
 }
 .sfg-top-pains li::before {
@@ -280,6 +279,25 @@
   height: 8px;
   border-radius: 50%;
   background: var(--blue);
+}
+.sfg-top-pains .fix { color: var(--blue); }
+.sfg-top-pains a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.sfg-top-pains a:hover { color: var(--blue-dark); }
+.sfg-top-close {
+  margin: 16px 0 0;
+  padding-left: 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .sfg-top-pains .fix { display: block; margin-top: 2px; }
 }
 </style>
 </head>
@@ -375,12 +393,13 @@
 <section class="sfg-top-pains">
   <div class="container">
     <ul>
-      <li>An open accounting seat is dragging on.</li>
-      <li>Month-end close is slipping.</li>
-      <li>Your team is burning out.</li>
-      <li>A bad hire can cost you months.</li>
-      <li>Or a key person quits before year-end.</li>
+      <li>An open accounting seat is dragging on. <span class="fix">→ <a href="candidates.html">See blind candidates matched to your seat today.</a></span></li>
+      <li>Month-end close is slipping. <span class="fix">→ <a href="temps.html">Book a temp who can start now.</a></span></li>
+      <li>Your team is burning out. <span class="fix">→ <a href="temps.html">Add contract help, no long-term commitment.</a></span></li>
+      <li>A bad hire can cost you months. <span class="fix">→ <a href="opt-in.html">Our recruiters vet every candidate before you meet them.</a></span></li>
+      <li>A key person quits before year-end. <span class="fix">→ <a href="https://100xrecruiting.com/hiring-club/join?b=stafffinancial">Join the Hiring Club and see who's ready for that seat before anyone quits.</a></span></li>
     </ul>
+    <p class="sfg-top-close">Join the Club. Talent at the Ready.</p>
   </div>
 </section>
 
