@@ -860,7 +860,7 @@
         + (sp.length ? '<p class="res-k">Specialties</p>' + tags(sp) : "")
         + (sw.length ? '<p class="res-k">Software</p><p class="res-v">' + esc(sw.join(" · ")) + "</p>" : "")
         + '<div class="res-foot">'
-        + (safeUrl(c.share_url) ? '<a href="' + esc(safeUrl(c.share_url)) + '" target="_blank" rel="noopener nofollow">View blinded résumé →</a>' : "<span></span>")
+        + (safeUrl(c.share_url) ? '<a href="' + esc(safeUrl(c.share_url)) + '" target="_blank" rel="noopener nofollow">Preview Candidate →</a>' : "<span></span>")
         + '<button type="button" class="res-req' + (on ? " on" : "") + '" data-req="' + Number(c.id) + '">'
         + (on ? "Requested ✓" : "Request résumé") + "</button></div></article>";
     }
