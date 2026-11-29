@@ -1,0 +1,26 @@
+Hire-talent photos for the Find Your Next Hire page.
+All are free to use under the Pexels License: https://www.pexels.com/license/
+
+img/hire-hero-team.jpg
+  Page: /hire-talent/ hero
+  Source: https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-7710141/
+  Photographer: Alena Darmel
+  License: Pexels License
+
+img/hire-steps-team.jpg
+  Page: /hire-talent/ Three Steps to Your Next Hire
+  Source: https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-7710148/
+  Photographer: Alena Darmel
+  License: Pexels License
+
+img/hire-talk.jpg
+  Page: /hire-talent/ bottom panel (circle)
+  Source: https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-7710149/
+  Photographer: Alena Darmel
+  License: Pexels License
+
+img/hire-team.jpg
+  Page: /hire-talent/ bottom panel
+  Source: https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-7710147/
+  Photographer: Alena Darmel
+  License: Pexels License
