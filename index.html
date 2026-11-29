@@ -163,6 +163,7 @@
   }
   </script>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300&display=swap">
   <script>
   /* JOBPOSTING_SCHEMA_v1: inject Google Jobs schema dynamically from live PCR feed.
      Google's crawler executes JS so this is indexed. */
@@ -299,6 +300,239 @@
 @media (max-width: 640px) {
   .sfg-top-pains .fix { display: block; margin-top: 2px; }
 }
+
+/* HERO_SEARCH_v1: dark, left-aligned search. Filters live on the results view. */
+.sfg-hero { text-align: left; }
+.sfg-hero .sfg-hero-inner { position: relative; z-index: 2; max-width: 820px; margin: 0; text-align: left; }
+.sfg-hero h1 {
+  font-family: var(--font-head); font-weight: 300; text-align: left;
+  font-size: clamp(2.1rem, 4.4vw, 3.35rem); line-height: 1.12; letter-spacing: -.02em;
+  margin: 0 0 14px; color: #fff;
+}
+.sfg-hero p { margin: 0; max-width: none; text-align: left; color: rgba(255,255,255,.82); }
+.sfg-hero-sub { font-size: 1.05rem; line-height: 1.5; margin-bottom: 26px !important; max-width: 640px; }
+.sfg-search { display: flex; align-items: center; gap: 14px; }
+.sfg-job {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+  background: #fff; color: var(--ink); border-radius: 999px; min-height: 64px;
+  padding: 8px 18px 8px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+.sfg-mag { width: 20px; height: 20px; color: var(--gray-mark); flex: 0 0 auto; }
+.sfg-float { position: relative; flex: 1; min-width: 0; min-height: 46px; }
+.sfg-float-label {
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  font-size: .95rem; font-weight: 600; color: var(--gray-mark); opacity: 0;
+  pointer-events: none; transition: top .15s, transform .15s, font-size .15s, opacity .15s;
+}
+.sfg-job input {
+  width: 100%; border: 0; outline: none; background: transparent; color: var(--ink);
+  font: 500 1rem var(--font-body); padding: 12px 0; min-width: 0;
+}
+.sfg-job:focus-within .sfg-float-label,
+.sfg-job.is-filled .sfg-float-label {
+  opacity: 1; top: 2px; transform: none; font-size: .72rem; letter-spacing: .02em;
+  font-weight: 600; color: var(--blue);
+}
+.sfg-job:focus-within input,
+.sfg-job.is-filled input { padding-top: 18px; padding-bottom: 2px; }
+.sfg-job:focus-within input::placeholder { color: transparent; }
+.sfg-preview {
+  flex: 0 0 auto; border: 0; cursor: pointer; border-radius: 999px;
+  background: var(--white); color: var(--navy); font: 600 .95rem var(--font-body);
+  padding: 16px 22px; box-shadow: 0 0 0 4px var(--teal-light);
+}
+.sfg-preview:hover { background: var(--off-white); }
+.sfg-preview:focus-visible { box-shadow: 0 0 0 4px var(--teal); }
+.sfg-recruiter-line { margin-top: 28px !important; font-size: 1.02rem; }
+.sfg-talk {
+  display: inline-flex; align-items: center; margin-top: 12px;
+  border: 1.5px solid rgba(255,255,255,.8); color: #fff; background: transparent;
+  border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: .92rem;
+}
+.sfg-talk:hover { background: rgba(255,255,255,.08); color: #fff; }
+.sfg-phone { margin-top: 16px !important; font-size: .86rem; color: rgba(255,255,255,.78) !important; }
+.sfg-phone a { color: var(--teal-light); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .sfg-search { flex-direction: column; align-items: stretch; }
+  .sfg-preview { width: 100%; }
+  .sfg-hero h1 { font-size: 2rem; }
+}
+
+/* Insights menu. White panel, same idea as the other menus. */
+.nav-links > li.nav-drop { position: static; }
+.nav-drop-btn {
+  display: flex; align-items: center; gap: 4px;
+  padding: 8px 10px; border-radius: 8px; border: 0; background: none;
+  font: 500 .88rem var(--font-body); color: #33415c; cursor: pointer; white-space: nowrap;
+}
+.nav-drop-btn:hover, .nav-drop:hover > .nav-drop-btn, .nav-drop.open > .nav-drop-btn {
+  color: var(--blue); background: var(--off-white);
+}
+.insights-menu {
+  display: none; position: absolute; left: 0; right: 0; top: var(--nav-h);
+  background: #fff; color: var(--ink); border-top: 1px solid var(--border);
+  box-shadow: 0 18px 40px rgba(14,34,64,.12); z-index: 30; padding: 28px 24px 32px; text-align: left;
+}
+.nav-drop:hover .insights-menu, .nav-drop:focus-within .insights-menu, .nav-drop.open .insights-menu { display: block; }
+.insights-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; align-items: start; }
+.insights-promo img { width: 88px; height: auto; border-radius: 6px; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
+.insights-promo p { font-size: .95rem; line-height: 1.55; color: var(--text); margin: 0 0 16px; max-width: 260px; }
+.insights-links { list-style: none; margin: 0; padding: 8px 0 0; display: grid; gap: 2px; }
+.nav-links .insights-links a { display: block; padding: 9px 0; border-radius: 0; background: none; font-size: .95rem; font-weight: 500; color: var(--ink); }
+.nav-links .insights-links a:hover { color: var(--blue); background: none; }
+.mob-insights-panel { display: none; }
+@media (max-width: 1200px) {
+  .insights-menu { display: none !important; }
+  .nav-drop-btn { width: 100%; text-align: left; padding: 13px 10px; font-size: 1rem; font-weight: 600; border-bottom: 1px solid var(--light); border-radius: 0; }
+  .mob-insights-panel.is-open { display: block; padding: 4px 10px 14px; border-bottom: 1px solid var(--border); }
+  .mob-insights-panel img { width: 72px; height: auto; border-radius: 6px; margin: 8px 0 12px; }
+  .mob-insights-panel p { font-size: .92rem; line-height: 1.55; color: var(--text); margin: 0 0 14px; }
+  .mob-insights-panel .btn { margin-bottom: 12px; }
+  .mob-insights-panel .insights-links a { padding: 8px 0; }
+}
+@media (min-width: 1201px) and (max-width: 1360px) {
+  .nav-links > li > a, .nav-drop-btn { padding: 8px 7px; font-size: .8rem; }
+}
+
+/* Results view */
+.sfg-results[hidden] { display: none !important; }
+.sfg-results-head { background: var(--grad-dark); color: #fff; padding: 36px 0 32px; }
+.sfg-results-head h2 {
+  margin: 0; color: #fff; font-weight: 500; text-align: left;
+  font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.25; letter-spacing: -.02em;
+}
+.sfg-results-body { background: #fff; padding: 28px 0 48px; }
+.sfg-results-search { margin: 0; }
+.sfg-job--results {
+  border-radius: 14px; border: 1px solid var(--border); box-shadow: none;
+  background: var(--off-white); padding-right: 8px;
+}
+.sfg-round {
+  width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer; flex: 0 0 auto;
+  background: var(--navy); color: #fff; display: inline-flex; align-items: center; justify-content: center;
+}
+.sfg-round:hover { background: var(--navy-mid); }
+.sfg-round svg { width: 18px; height: 18px; }
+.talent-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.talent-pill-wrap { position: relative; }
+.talent-pill, .talent-clear, .talent-apply, .talent-panel-clear { font-family: inherit; }
+.talent-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--light); color: var(--blue-dark); border: 1.5px solid transparent; border-radius: 999px;
+  padding: 10px 16px; font: 600 15px var(--font-body); cursor: pointer;
+}
+.talent-pill .caret { width: 12px; height: 12px; display: block; transition: transform .15s; }
+.talent-pill[aria-expanded="true"] {
+  background: rgba(42, 156, 192, .16); color: var(--blue-dark); border-color: var(--blue-dark);
+}
+.talent-pill[aria-expanded="true"] .caret { transform: rotate(180deg); }
+.talent-pill.is-set { box-shadow: inset 0 0 0 1.5px var(--teal); }
+.talent-clear {
+  background: none; border: 0; color: var(--teal); font: 600 15px var(--font-body);
+  cursor: pointer; padding: 8px 4px; text-decoration: none;
+}
+.talent-clear:hover { color: var(--blue-dark); text-decoration: underline; }
+.talent-panel {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 40;
+  width: 320px; max-width: calc(100vw - 32px); background: var(--white); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); text-align: left;
+}
+.talent-panel[hidden],
+.talent-banner[hidden],
+.talent-empty[hidden] { display: none !important; }
+.talent-panel-head, .talent-panel-foot { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; }
+.talent-panel-head { border-bottom: 1px solid var(--border); }
+.talent-panel-head span { font-size: 12px; letter-spacing: .08em; font-weight: 700; font-family: var(--font-body); color: var(--ink); text-transform: uppercase; }
+.talent-x {
+  width: 28px; height: 28px; border-radius: 50%; border: 0; background: transparent;
+  color: var(--teal); cursor: pointer; font-size: 18px; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
+}
+.talent-x:hover { background: rgba(42, 156, 192, .12); }
+.talent-panel-body { padding: 14px 16px; }
+.talent-panel-foot { border-top: 1px solid var(--border); }
+.talent-checks { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow: auto; }
+.talent-checks[hidden] { display: none !important; }
+.talent-checks label { display: flex; align-items: flex-start; gap: 8px; font-size: .92rem; color: var(--text); cursor: pointer; }
+.sfg-loc {
+  display: flex; align-items: center; gap: 8px; border: 1px solid var(--border);
+  background: var(--white); border-radius: 10px; padding: 8px 10px; min-height: 52px;
+}
+.sfg-loc svg { width: 16px; height: 16px; color: var(--teal); flex: 0 0 auto; }
+.sfg-loc-float { position: relative; flex: 1; min-width: 0; min-height: 36px; }
+.sfg-loc-float label {
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  color: var(--text-muted); font: 500 .92rem var(--font-body); pointer-events: none; transition: .15s;
+}
+.sfg-loc.is-filled .sfg-loc-float label,
+.sfg-loc:focus-within .sfg-loc-float label {
+  top: 0; transform: none; font-size: .68rem; font-weight: 700; color: var(--teal);
+}
+.sfg-loc input {
+  width: 100%; border: 0; outline: none; background: transparent; color: var(--ink);
+  font: 500 .95rem var(--font-body); padding: 14px 0 0;
+}
+.sfg-loc-x {
+  border: 0; background: none; color: var(--text-muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 0 2px;
+}
+.sfg-loc-x[hidden] { display: none !important; }
+.sfg-suggest {
+  list-style: none; margin: 8px 0 0; padding: 0; max-height: 180px; overflow: auto;
+  border-top: 1px solid var(--border);
+}
+.sfg-suggest[hidden] { display: none !important; }
+.sfg-suggest button {
+  display: block; width: 100%; text-align: left; background: none; border: 0; cursor: pointer;
+  padding: 8px 2px; font: 500 .92rem var(--font-body); color: var(--ink);
+}
+.sfg-suggest button.is-best { font-weight: 700; }
+.sfg-suggest button:hover { background: var(--light); }
+.talent-panel-msg { margin: 0; font-size: .9rem; color: var(--text-muted); }
+.talent-panel-clear { background: none; border: 0; color: var(--blue); font-size: .9rem; font-weight: 600; cursor: pointer; padding: 8px 0; }
+.talent-apply {
+  background: var(--grad-brand); color: #fff; border: 0; border-radius: 999px;
+  padding: 10px 16px; font-weight: 600; cursor: pointer;
+}
+.talent-apply:disabled { background: var(--light); color: var(--gray-mark); cursor: not-allowed; }
+.talent-count-band {
+  background: var(--light); border-radius: 10px; padding: 12px 16px; margin-top: 14px;
+}
+.talent-count { margin: 0; text-align: left; font-size: 14px; font-family: var(--font-body); color: var(--text); }
+.talent-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  background: rgba(111, 197, 212, .16); border: 1px solid var(--teal);
+  border-radius: 12px; padding: 16px 18px; margin-top: 12px;
+}
+.talent-banner h3 { margin: 0 0 4px; font-family: var(--font-head); font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+.talent-banner p { margin: 0; font-size: 14px; font-family: var(--font-body); color: var(--text); }
+.talent-banner a.talent-phone { color: var(--blue); font-weight: 600; text-decoration: underline; }
+.talent-connect {
+  flex: 0 0 auto; background: var(--navy); color: var(--white); font: 700 15px var(--font-body);
+  border-radius: 999px; padding: 12px 22px;
+}
+.talent-connect:hover { background: var(--navy-mid); color: var(--white); }
+.talent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
+.talent-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+  box-shadow: var(--shadow-sm); min-width: 0;
+}
+.talent-card.is-selected { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.talent-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.talent-card h3 { margin: 0; font-family: var(--font-head); font-size: 1.12rem; font-weight: 600; color: var(--ink); }
+.talent-check { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--blue); flex: 0 0 auto; }
+.talent-where { margin: 8px 0 0; font: 700 12px var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.talent-now {
+  display: inline-block; margin-top: 8px; background: rgba(42, 156, 192, .12); color: var(--blue-dark);
+  border: 1px solid rgba(42, 156, 192, .45); border-radius: 999px; font: 700 .75rem var(--font-body); padding: 3px 8px;
+}
+.talent-rule { height: 2px; border: 0; background: var(--blue); margin: 14px 0 12px; }
+.talent-meta { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0 0; font: 400 14px var(--font-body); line-height: 1.4; color: var(--text); }
+.talent-meta svg { width: 16px; height: 16px; margin-top: 2px; flex: 0 0 auto; color: var(--text-muted); }
+.talent-empty { margin: 18px 0 0; color: var(--text); font-family: var(--font-body); }
+@media (max-width: 800px) {
+  .talent-grid { grid-template-columns: 1fr; }
+  .talent-banner { flex-direction: column; align-items: stretch; }
+  .talent-connect { text-align: center; }
+}
 </style>
 </head>
 <body>
@@ -384,6 +618,31 @@
           </div>
         </li>
         <li><a href="about.html">About</a></li>
+        <li class="nav-drop" id="insightsItem">
+          <button type="button" class="nav-drop-btn" id="insightsBtn" aria-expanded="false" aria-controls="insightsMenu">Insights</button>
+          <div class="insights-menu" id="insightsMenu">
+            <div class="insights-inner">
+              <div class="insights-promo">
+                <img src="img/salary-guide-cover.png" alt="" width="88" height="114">
+                <p>Make smarter decisions with the latest hiring trends and salary data.</p>
+                <a class="btn btn-primary" href="https://100xworkforce.com/salary-guide" target="_blank" rel="noopener">Get the Salary Guide</a>
+              </div>
+              <ul class="insights-links">
+                <li><a href="https://100xworkforce.com/salary-guide" target="_blank" rel="noopener">2026 Salary Guide</a></li>
+                <li><a href="salary-guide.html">Accounting and Finance</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="mob-insights-panel" id="mobInsightsPanel">
+            <img src="img/salary-guide-cover.png" alt="" width="72" height="93">
+            <p>Make smarter decisions with the latest hiring trends and salary data.</p>
+            <a class="btn btn-primary" href="https://100xworkforce.com/salary-guide" target="_blank" rel="noopener">Get the Salary Guide</a>
+            <div class="insights-links">
+              <a href="https://100xworkforce.com/salary-guide" target="_blank" rel="noopener">2026 Salary Guide</a>
+              <a href="salary-guide.html">Accounting and Finance</a>
+            </div>
+          </div>
+        </li>
         <li class="nav-locations-mobile"><a href="accounting-recruiters/">Locations</a></li>
         <li><a href="https://100xrecruiting.com/hiring-club/join?b=stafffinancial" style="font-weight:700;white-space:nowrap;">Hiring Club<span style="display:inline-block;margin-left:.35rem;padding:.08rem .45rem;border-radius:999px;background:#2563eb;color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.06em;vertical-align:super;">JOIN</span></a></li>
       </ul>
@@ -409,40 +668,129 @@
 </section>
 
 <!-- ── Hero ─────────────────────────────────── -->
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-inner">
-      <span class="hero-kicker">Finance & Accounting Staffing · Atlanta, GA · Since 2005</span>
-      <h1>Specialized <em>Accounting & Finance</em><br>Recruiting</h1>
-      <p class="hero-service-line">Temp &nbsp;·&nbsp; Contract &nbsp;·&nbsp; Temp-to-Hire &nbsp;·&nbsp; Direct Hire &nbsp;·&nbsp; Payrolling</p>
+<section class="hero sfg-hero" id="homeHero">
+  <div class="container sfg-hero-inner">
+    <h1>Who Do You Need on Your Team?</h1>
+    <p class="sfg-hero-sub">Enter a job title to see candidates ready to start across the Staff Financial network.</p>
+    <form class="sfg-search" id="heroSearch" onsubmit="return sfgTalentSearch(this)">
+      <div class="sfg-job" id="heroJob">
+        <svg class="sfg-mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <div class="sfg-float">
+          <label class="sfg-float-label" for="sfgq">Job Title</label>
+          <input type="text" name="q" id="sfgq" placeholder="Job title, e.g. Controller" autocomplete="off" aria-label="Job Title">
+        </div>
+      </div>
+      <button type="submit" class="sfg-preview">Preview Candidates</button>
+    </form>
+    <p class="sfg-recruiter-line">Connect with one of our experienced recruiters.</p>
+    <a class="sfg-talk" href="opt-in.html">Talk to a Recruiter</a>
+    <p class="sfg-phone">Need someone soon? Call <a href="tel:+14042500790">404-250-0790</a></p>
+  </div>
+</section>
 
-      <form class="hero-search-form" action="https://host.pcrecruiter.net/pcrbin/jobboard.aspx" method="get" target="_blank">
-        <input type="hidden" name="uid" value="Staff Financial.npsg">
-        <div class="hero-search-bar">
-          <input type="text" name="keyword" placeholder="Keyword — e.g. Controller, CPA…" aria-label="Keyword">
-          <select name="specialty" aria-label="Specialty">
-            <option value="">Select Specialty</option>
-            <option value="CFO">CFO / VP Finance</option>
-            <option value="Controller">Controller</option>
-            <option value="Accounting Manager">Accounting Manager</option>
-            <option value="Senior Accountant">Senior Accountant</option>
-            <option value="Staff Accountant">Staff Accountant</option>
-            <option value="FP&A">FP&A Analyst</option>
-            <option value="Financial Analyst">Financial Analyst</option>
-            <option value="Tax Manager">Tax Manager</option>
-            <option value="Internal Audit">Internal Audit</option>
-            <option value="Payroll">Payroll Manager</option>
-            <option value="Accounts Payable">Accounts Payable / AR</option>
-            <option value="Bookkeeper">Bookkeeper</option>
-          </select>
-          <button type="submit"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Search Jobs</button>
+<section class="sfg-results" id="talentResults" hidden>
+  <div class="sfg-results-head">
+    <div class="container">
+      <h2 id="resultsHeading">Available talent for hire in Atlanta</h2>
+    </div>
+  </div>
+  <div class="sfg-results-body">
+    <div class="container">
+      <form class="sfg-results-search" id="resultsSearch" onsubmit="return sfgTalentSearch(this)">
+        <div class="sfg-job sfg-job--results" id="resultsJob">
+          <div class="sfg-float">
+            <label class="sfg-float-label" for="sfgq2">Job Title</label>
+            <input type="text" name="q" id="sfgq2" placeholder="Job title, e.g. Controller" autocomplete="off" aria-label="Job Title">
+          </div>
+          <button type="submit" class="sfg-round" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
         </div>
       </form>
-      <div class="hero-search-sub">
-        <a href="candidates.html" class="btn-hero-pill btn-hero-pill--filled">Preview Candidate Profiles →</a>
-        <a href="opt-in.html" class="btn-hero-pill">Hire Talent</a>
-        <a href="temps.html" class="btn-hero-pill">Browse Available Temps →</a>
+      <div class="talent-pills" id="heroFilters">
+        <div class="talent-pill-wrap">
+          <button type="button" class="talent-pill" data-panel-open="location" aria-expanded="false" aria-controls="panel-location">Location <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="talent-panel" id="panel-location" hidden>
+            <div class="talent-panel-head"><span>Location</span><button type="button" class="talent-x" data-panel-close aria-label="Close">×</button></div>
+            <div class="talent-panel-body">
+              <div class="sfg-loc" id="locField">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                <div class="sfg-loc-float">
+                  <label for="locInput">City, State, or Zip Code</label>
+                  <input id="locInput" type="text" autocomplete="off" aria-label="City, State, or Zip Code" aria-autocomplete="list" aria-controls="locSuggest">
+                </div>
+                <button type="button" class="sfg-loc-x" id="locClear" aria-label="Clear" hidden>×</button>
+              </div>
+              <ul class="sfg-suggest" id="locSuggest" hidden></ul>
+            </div>
+          </div>
+        </div>
+        <div class="talent-pill-wrap">
+          <button type="button" class="talent-pill" data-panel-open="skill" aria-expanded="false" aria-controls="panel-skill">Skills <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="talent-panel" id="panel-skill" hidden>
+            <div class="talent-panel-head"><span>Skills</span><button type="button" class="talent-x" data-panel-close aria-label="Close">×</button></div>
+            <div class="talent-panel-body">
+              <div class="talent-checks" id="skillOpts" data-group="skill"></div>
+              <p class="talent-panel-msg" id="skillMsg">Search to see skills.</p>
+            </div>
+            <div class="talent-panel-foot">
+              <button type="button" class="talent-panel-clear" data-clear="skill">Clear</button>
+              <button type="button" class="talent-apply" data-apply="skill" disabled>Apply Filter</button>
+            </div>
+          </div>
+        </div>
+        <div class="talent-pill-wrap">
+          <button type="button" class="talent-pill" data-panel-open="edu" aria-expanded="false" aria-controls="panel-edu">Education <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="talent-panel" id="panel-edu" hidden>
+            <div class="talent-panel-head"><span>Education</span><button type="button" class="talent-x" data-panel-close aria-label="Close">×</button></div>
+            <div class="talent-panel-body">
+              <div class="talent-checks" data-group="edu">
+                <label><input type="checkbox" value="certification"> Certification</label>
+                <label><input type="checkbox" value="associates"> Associates</label>
+                <label><input type="checkbox" value="bachelors"> Bachelors</label>
+                <label><input type="checkbox" value="masters"> Masters</label>
+                <label><input type="checkbox" value="doctorate"> Doctorate</label>
+              </div>
+            </div>
+            <div class="talent-panel-foot">
+              <button type="button" class="talent-panel-clear" data-clear="edu">Clear</button>
+              <button type="button" class="talent-apply" data-apply="edu" disabled>Apply Filter</button>
+            </div>
+          </div>
+        </div>
+        <div class="talent-pill-wrap">
+          <button type="button" class="talent-pill" data-panel-open="years" aria-expanded="false" aria-controls="panel-years">Years of Experience <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="talent-panel" id="panel-years" hidden>
+            <div class="talent-panel-head"><span>Years of Experience</span><button type="button" class="talent-x" data-panel-close aria-label="Close">×</button></div>
+            <div class="talent-panel-body">
+              <div class="talent-checks" data-group="years">
+                <label><input type="checkbox" value="0-2"> Less than 3 years</label>
+                <label><input type="checkbox" value="3-5"> 3 to 5 years</label>
+                <label><input type="checkbox" value="6-10"> 6 to 10 years</label>
+                <label><input type="checkbox" value="11-15"> 11 to 15 years</label>
+                <label><input type="checkbox" value="16+"> 16 or more years</label>
+              </div>
+            </div>
+            <div class="talent-panel-foot">
+              <button type="button" class="talent-panel-clear" data-clear="years">Clear</button>
+              <button type="button" class="talent-apply" data-apply="years" disabled>Apply Filter</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="talent-clear" id="clearFilters">Clear Filters</button>
       </div>
+      <div class="talent-count-band">
+        <p class="talent-count" id="talentCount" aria-live="polite"></p>
+      </div>
+      <div class="talent-banner" id="talentBanner" hidden>
+        <div>
+          <h3>Ready to hire?</h3>
+          <p>Select up to 5 candidates to share with a recruiter or call <a class="talent-phone" href="tel:+14042500790">404-250-0790</a>.</p>
+        </div>
+        <a class="talent-connect" id="talentConnect" href="opt-in.html">Connect with recruiter</a>
+      </div>
+      <div class="talent-grid" id="talentGrid"></div>
+      <p class="talent-empty" id="talentEmpty" hidden></p>
     </div>
   </div>
 </section>
@@ -562,19 +910,8 @@
     <div class="mpc-track" id="mpcTrack"></div>
   </div>
 
-  <div class="container">
-    <form class="db-search" onsubmit="return sfgTalentSearch(this)">
-      <input type="text" name="q" placeholder="Search our candidate database — Controller, CPA, NetSuite…" aria-label="Search our candidate database">
-      <button type="submit" class="btn btn-primary"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Search Database</button>
-    </form>
-  </div>
 </section>
 <script>
-function sfgTalentSearch(f){
-  var q=(f.q.value||'').trim();
-  window.location.href='candidates.html'+(q?('?kw='+encodeURIComponent(q)):'');
-  return false;
-}
 (function(){
   var PIN='<svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>';
   fetch('https://100xrecruiting.com/api/public/mpc-feed?limit=16&metro=atlanta&af=1')  /* ATL_AF_ONLY_v1: metro Atlanta + accounting & finance only */
@@ -1007,6 +1344,543 @@ function sfgTalentSearch(f){
   </div>
 </footer>
 
+<script>
+/* Home talent search. Same public candidate search the candidates page uses. */
+function sfgTalentSearch(form) {
+  var input = form.querySelector('input[name="q"]');
+  var q = input ? input.value.trim() : "";
+  ["sfgq", "sfgq2"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.value = q;
+    var job = el.closest(".sfg-job");
+    if (job) job.classList.toggle("is-filled", !!q);
+  });
+  if (window.sfgRunTalentSearch) window.sfgRunTalentSearch(q);
+  return false;
+}
+(function () {
+  var API = "https://100xrecruiting.com/api/public/candidates/search";
+  var SHOW = 12;
+  var hero = document.getElementById("homeHero");
+  var results = document.getElementById("talentResults");
+  var heading = document.getElementById("resultsHeading");
+  var countEl = document.getElementById("talentCount");
+  var grid = document.getElementById("talentGrid");
+  var emptyEl = document.getElementById("talentEmpty");
+  var banner = document.getElementById("talentBanner");
+  var connect = document.getElementById("talentConnect");
+  var filters = document.getElementById("heroFilters");
+  var locInput = document.getElementById("locInput");
+  var skillOpts = document.getElementById("skillOpts");
+  var skillMsg = document.getElementById("skillMsg");
+  var applied = { loc: "", skills: [], edu: [], years: [] };
+  var CITIES = "Atlanta, GA|Duluth, GA|Duluth, MN|Alpharetta, GA|Norcross, GA|Roswell, GA|Marietta, GA|Decatur, GA|Sandy Springs, GA|Johns Creek, GA|Cumming, GA|Lawrenceville, GA|Smyrna, GA|Kennesaw, GA|Peachtree Corners, GA|Dunwoody, GA|Brookhaven, GA|Athens, GA|Macon, GA|Savannah, GA|Augusta, GA|Columbus, GA|Morrow, GA|New York, NY|Los Angeles, CA|Chicago, IL|Houston, TX|Phoenix, AZ|Philadelphia, PA|San Antonio, TX|San Diego, CA|Dallas, TX|Austin, TX|Jacksonville, FL|San Jose, CA|Fort Worth, TX|Columbus, OH|Charlotte, NC|Indianapolis, IN|San Francisco, CA|Seattle, WA|Denver, CO|Washington, DC|Boston, MA|Nashville, TN|Detroit, MI|Portland, OR|Las Vegas, NV|Memphis, TN|Louisville, KY|Baltimore, MD|Milwaukee, WI|Albuquerque, NM|Tucson, AZ|Fresno, CA|Sacramento, CA|Kansas City, MO|Mesa, AZ|Omaha, NE|Colorado Springs, CO|Raleigh, NC|Miami, FL|Minneapolis, MN|Tulsa, OK|Tampa, FL|New Orleans, LA|Cleveland, OH|Honolulu, HI|Reno, NV|Buffalo, NY|Richmond, VA|Boise, ID|Des Moines, IA|Birmingham, AL|Rochester, NY|Grand Rapids, MI|Salt Lake City, UT|Knoxville, TN|Chattanooga, TN|Providence, RI|Madison, WI|Durham, NC|Orlando, FL|St. Louis, MO|Pittsburgh, PA|Cincinnati, OH|Greensboro, NC|Lincoln, NE|Lexington, KY|Anchorage, AK|Fargo, ND|Sioux Falls, SD|Charleston, SC|Columbia, SC|Little Rock, AR|Jackson, MS|Billings, MT|Cheyenne, WY|Boise City, ID".split("|");
+  var locField = document.getElementById("locField");
+  var locSuggest = document.getElementById("locSuggest");
+  var locClear = document.getElementById("locClear");
+  var allRows = [];
+  var lastTotal = null;
+  var loadedAll = false;
+  var currentQ = "";
+  var selected = [];
+  var runNo = 0;
+  var openName = "";
+
+  function bindFloat(id) {
+    var input = document.getElementById(id);
+    if (!input) return;
+    var job = input.closest(".sfg-job");
+    input.addEventListener("input", function () {
+      job.classList.toggle("is-filled", !!input.value);
+    });
+  }
+  bindFloat("sfgq");
+  bindFloat("sfgq2");
+
+  function areaName() {
+    var loc = (applied.loc || "").trim();
+    if (!loc || /nationwide/i.test(loc)) return "Atlanta";
+    return loc;
+  }
+  function paintHeading() {
+    var title = currentQ.trim();
+    heading.textContent = title
+      ? "Available " + title + " talent for hire in " + areaName()
+      : "Available talent for hire in " + areaName();
+  }
+  function countLine(shown, total) {
+    if (typeof total === "number" && isFinite(total) && total >= shown) {
+      return "Top " + shown + " of " + total + " candidates";
+    }
+    return "Top " + shown + " candidates";
+  }
+  function checkedIn(panel) {
+    var out = [];
+    panel.querySelectorAll('input[type="checkbox"]:checked').forEach(function (box) {
+      out.push(box.value);
+    });
+    return out;
+  }
+  function panelReady(panel) {
+    var text = panel.querySelector('input[type="text"]');
+    if (text) return !!text.value.trim();
+    return !!panel.querySelector('input[type="checkbox"]:checked');
+  }
+  function syncApply(panel) {
+    var btn = panel.querySelector(".talent-apply");
+    if (btn) btn.disabled = !panelReady(panel);
+  }
+  function fillPanel(name) {
+    var panel = document.getElementById("panel-" + name);
+    if (!panel) return;
+    if (name === "location" && locInput) {
+      locInput.value = applied.loc;
+      syncLocField();
+      showSuggestions(applied.loc);
+    }
+    if (name !== "location") {
+      var values = applied[name] || [];
+      panel.querySelectorAll('input[type="checkbox"]').forEach(function (box) {
+        box.checked = values.indexOf(box.value) !== -1;
+      });
+    }
+    syncApply(panel);
+  }
+  function syncLocField() {
+    if (!locField || !locInput) return;
+    locField.classList.toggle("is-filled", !!locInput.value);
+    if (locClear) locClear.hidden = !locInput.value;
+  }
+  function cityHits(q) {
+    var needle = String(q || "").trim().toLowerCase();
+    if (!needle) return [];
+    return CITIES.filter(function (city) {
+      return city.toLowerCase().indexOf(needle) >= 0;
+    }).sort(function (a, b) {
+      var as = a.toLowerCase().indexOf(needle) === 0 ? 0 : 1;
+      var bs = b.toLowerCase().indexOf(needle) === 0 ? 0 : 1;
+      if (as !== bs) return as - bs;
+      return a.localeCompare(b);
+    }).slice(0, 8);
+  }
+  function showSuggestions(q) {
+    if (!locSuggest) return;
+    var hits = cityHits(q);
+    locSuggest.textContent = "";
+    if (!hits.length) { locSuggest.hidden = true; return; }
+    hits.forEach(function (city, i) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = city;
+      if (i === 0) btn.className = "is-best";
+      btn.addEventListener("click", function () { chooseCity(city); });
+      li.appendChild(btn);
+      locSuggest.appendChild(li);
+    });
+    locSuggest.hidden = false;
+  }
+  function chooseCity(city) {
+    applied.loc = city;
+    if (locInput) locInput.value = city;
+    syncLocField();
+    if (locSuggest) locSuggest.hidden = true;
+    closePanels();
+    paint();
+  }
+  function closePanels() {
+    openName = "";
+    filters.querySelectorAll(".talent-panel").forEach(function (panel) { panel.hidden = true; });
+    filters.querySelectorAll("[data-panel-open]").forEach(function (btn) {
+      btn.setAttribute("aria-expanded", "false");
+    });
+  }
+  function openPanel(name) {
+    if (openName === name) { closePanels(); return; }
+    closePanels();
+    var panel = document.getElementById("panel-" + name);
+    var btn = filters.querySelector('[data-panel-open="' + name + '"]');
+    if (!panel || !btn) return;
+    fillPanel(name);
+    panel.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    openName = name;
+    var focusEl = panel.querySelector("input, button");
+    if (focusEl) focusEl.focus();
+  }
+  function markPills() {
+    filters.querySelectorAll(".talent-pill-wrap").forEach(function (wrap) {
+      var btn = wrap.querySelector("[data-panel-open]");
+      if (!btn) return;
+      var name = btn.getAttribute("data-panel-open");
+      var on = name === "location" ? !!applied.loc : (applied[name] || []).length > 0;
+      btn.classList.toggle("is-set", on);
+    });
+  }
+  function realOn() {
+    return !!(applied.loc || applied.skills.length || applied.years.length);
+  }
+  function yearKey(value) {
+    var n = parseInt(value, 10);
+    if (!isFinite(n)) return "";
+    if (n <= 2) return "0-2";
+    if (n <= 5) return "3-5";
+    if (n <= 10) return "6-10";
+    if (n <= 15) return "11-15";
+    return "16+";
+  }
+  function matchRow(c) {
+    if (applied.loc) {
+      var loc = String(c.location || "").toLowerCase().replace(/\s+/g, " ");
+      var q = applied.loc.toLowerCase().trim();
+      var parts = q.split(",");
+      var cityOk = loc.indexOf(q) >= 0;
+      if (!cityOk && parts.length === 2) {
+        cityOk = loc.indexOf(parts[0].trim()) >= 0 && loc.indexOf(parts[1].trim()) >= 0;
+      }
+      if (!cityOk) return false;
+    }
+    if (applied.skills.length) {
+      var have = {};
+      (c.skills || []).forEach(function (s) { have[String(s).toLowerCase()] = 1; });
+      if (!applied.skills.some(function (s) { return have[String(s).toLowerCase()]; })) return false;
+    }
+    if (applied.years.length) {
+      var key = yearKey(c.years);
+      if (!key || applied.years.indexOf(key) < 0) return false;
+    }
+    return true;
+  }
+  function pastTitles(c) {
+    if (Array.isArray(c.titles) && c.titles.length) {
+      return c.titles.map(function (t) { return String(t || "").trim(); }).filter(Boolean).join(", ");
+    }
+    if (typeof c.titles === "string" && c.titles.trim()) return c.titles.trim();
+    return "";
+  }
+  function eduText(c) {
+    var value = c.degree || c.education || "";
+    return String(value || "").trim();
+  }
+  function updateConnect() {
+    var params = new URLSearchParams();
+    if (currentQ.trim()) params.set("title", currentQ.trim());
+    params.set("zip", areaName());
+    if (selected.length) params.set("refs", selected.slice(0, 5).join(","));
+    connect.href = "opt-in.html?" + params.toString();
+  }
+  function renderCard(c) {
+    var card = document.createElement("article");
+    card.className = "talent-card";
+    var top = document.createElement("div");
+    top.className = "talent-card-top";
+    var h = document.createElement("h3");
+    h.textContent = c.title || "Candidate";
+    top.appendChild(h);
+    var id = c.id == null ? "" : String(c.id);
+    if (/^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/.test(id)) {
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.className = "talent-check";
+      box.setAttribute("aria-label", "Select this " + (c.title || "candidate"));
+      box.checked = selected.indexOf(id) !== -1;
+      if (box.checked) card.classList.add("is-selected");
+      box.addEventListener("change", function () {
+        if (box.checked) {
+          if (selected.length >= 5) { box.checked = false; return; }
+          selected.push(id);
+        } else {
+          selected = selected.filter(function (item) { return item !== id; });
+        }
+        card.classList.toggle("is-selected", box.checked);
+        updateConnect();
+      });
+      top.appendChild(box);
+    }
+    card.appendChild(top);
+    if (c.location) {
+      var where = document.createElement("p");
+      where.className = "talent-where";
+      where.textContent = c.location;
+      card.appendChild(where);
+    }
+    var held = pastTitles(c);
+    var school = eduText(c);
+    if (held || school) {
+      var rule = document.createElement("hr");
+      rule.className = "talent-rule";
+      card.appendChild(rule);
+    }
+    function rowIcon(paths) {
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      paths.forEach(function (d) {
+        var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        svg.appendChild(path);
+      });
+      return svg;
+    }
+    if (held) {
+      var titles = document.createElement("p");
+      titles.className = "talent-meta";
+      titles.appendChild(rowIcon([
+        "M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18",
+        "M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2",
+        "M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2",
+        "M10 6h4", "M10 10h4", "M10 14h4", "M10 18h4"
+      ]));
+      var titlesText = document.createElement("span");
+      titlesText.textContent = held;
+      titles.appendChild(titlesText);
+      card.appendChild(titles);
+    }
+    if (school) {
+      var edu = document.createElement("p");
+      edu.className = "talent-meta";
+      edu.appendChild(rowIcon([
+        "M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z",
+        "M22 10v6",
+        "M6 12.5V16a6 3 0 0 0 12 0v-3.5"
+      ]));
+      var eduTextNode = document.createElement("span");
+      eduTextNode.textContent = school;
+      edu.appendChild(eduTextNode);
+      card.appendChild(edu);
+    }
+    return card;
+  }
+  function buildSkills() {
+    var map = {};
+    allRows.forEach(function (c) {
+      (c.skills || []).forEach(function (s) {
+        var text = String(s || "").trim();
+        if (text) map[text] = (map[text] || 0) + 1;
+      });
+    });
+    var names = Object.keys(map).sort(function (a, b) {
+      return map[b] - map[a] || a.localeCompare(b);
+    }).slice(0, 40);
+    applied.skills = applied.skills.filter(function (s) { return names.indexOf(s) !== -1; });
+    skillOpts.textContent = "";
+    if (!names.length) {
+      skillOpts.hidden = true;
+      skillMsg.hidden = false;
+      skillMsg.textContent = "No skills listed for these candidates.";
+      return;
+    }
+    skillMsg.hidden = true;
+    skillOpts.hidden = false;
+    names.forEach(function (name) {
+      var label = document.createElement("label");
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.value = name;
+      box.checked = applied.skills.indexOf(name) !== -1;
+      label.appendChild(box);
+      label.appendChild(document.createTextNode(" " + name));
+      skillOpts.appendChild(label);
+    });
+  }
+  function paint() {
+    paintHeading();
+    var filtering = realOn();
+    var rows = filtering ? allRows.filter(matchRow) : allRows.slice();
+    var keep = {};
+    rows.forEach(function (c) { if (c.id != null) keep[String(c.id)] = 1; });
+    selected = selected.filter(function (id) { return keep[id]; });
+    var shownRows = rows.slice(0, SHOW);
+    grid.textContent = "";
+    if (!shownRows.length) {
+      countEl.textContent = filtering ? "No candidates matched those filters." : "No candidates matched that title.";
+      banner.hidden = true;
+      emptyEl.hidden = false;
+      emptyEl.textContent = filtering
+        ? "Try clearing a filter, or search another title."
+        : "Try another title, or talk with a recruiter.";
+      updateConnect();
+      markPills();
+      return;
+    }
+    emptyEl.hidden = true;
+    banner.hidden = false;
+    var total = null;
+    if (!filtering && typeof lastTotal === "number") total = lastTotal;
+    else if (filtering && loadedAll) total = rows.length;
+    countEl.textContent = countLine(shownRows.length, total);
+    shownRows.forEach(function (c) { grid.appendChild(renderCard(c)); });
+    updateConnect();
+    markPills();
+  }
+  function resetFilters() {
+    applied = { loc: "", skills: [], edu: [], years: [] };
+    if (locInput) locInput.value = "";
+    syncLocField();
+    filters.querySelectorAll('input[type="checkbox"]').forEach(function (box) { box.checked = false; });
+    filters.querySelectorAll(".talent-apply").forEach(function (btn) { btn.disabled = true; });
+    closePanels();
+    markPills();
+  }
+  function loadPage(q, page, tries) {
+    var url = API + "?metro=atlanta&af=1&per=100&page=" + page + (q ? "&title=" + encodeURIComponent(q) : "");
+    return fetch(url, { headers: { Accept: "application/json" } }).then(function (res) {
+      if (!res.ok) throw new Error("search failed");
+      return res.json();
+    }).then(function (data) {
+      if (data && data.warming && tries < 3) {
+        return new Promise(function (resolve) {
+          setTimeout(function () { resolve(loadPage(q, page, tries + 1)); }, 1200);
+        });
+      }
+      return data || {};
+    });
+  }
+  function run(q) {
+    var mine = ++runNo;
+    currentQ = q || "";
+    selected = [];
+    resetFilters();
+    hero.hidden = true;
+    results.hidden = false;
+    window.scrollTo(0, 0);
+    countEl.textContent = "Loading candidates.";
+    banner.hidden = true;
+    emptyEl.hidden = true;
+    grid.textContent = "";
+    paintHeading();
+    var rows = [];
+    var total = null;
+    function next(page) {
+      return loadPage(currentQ, page, 0).then(function (data) {
+        if (mine !== runNo) return;
+        if (typeof data.total === "number") total = data.total;
+        var batch = data.results || [];
+        rows = rows.concat(batch);
+        var pages = data.pages || 1;
+        if (page < pages && page < 8 && batch.length) return next(page + 1);
+        allRows = rows;
+        lastTotal = total;
+        loadedAll = typeof total === "number" ? rows.length >= total : page >= (data.pages || 1);
+        buildSkills();
+        paint();
+      });
+    }
+    next(1).catch(function () {
+      if (mine !== runNo) return;
+      allRows = [];
+      lastTotal = null;
+      loadedAll = false;
+      countEl.textContent = "Search is unavailable right now. Call 404-250-0790.";
+      banner.hidden = true;
+      grid.textContent = "";
+      emptyEl.hidden = false;
+      emptyEl.textContent = "Try again in a minute, or call 404-250-0790.";
+    });
+  }
+  window.sfgRunTalentSearch = run;
+
+  if (locInput) {
+    locInput.addEventListener("input", function () {
+      syncLocField();
+      showSuggestions(locInput.value);
+    });
+    locInput.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      chooseCity(locInput.value.trim());
+    });
+  }
+  if (locClear) {
+    locClear.addEventListener("click", function () {
+      applied.loc = "";
+      if (locInput) locInput.value = "";
+      syncLocField();
+      if (locSuggest) locSuggest.hidden = true;
+      paint();
+    });
+  }
+  filters.addEventListener("click", function (event) {
+    var openBtn = event.target.closest("[data-panel-open]");
+    if (openBtn && filters.contains(openBtn)) {
+      openPanel(openBtn.getAttribute("data-panel-open"));
+      return;
+    }
+    if (event.target.closest("[data-panel-close]")) { closePanels(); return; }
+    var applyBtn = event.target.closest("[data-apply]");
+    if (applyBtn) {
+      if (applyBtn.disabled) return;
+      var which = applyBtn.getAttribute("data-apply");
+      var panel = document.getElementById("panel-" + which);
+      applied[which] = checkedIn(panel);
+      closePanels();
+      paint();
+      return;
+    }
+    var clearBtn = event.target.closest("[data-clear]");
+    if (clearBtn) {
+      var target = clearBtn.getAttribute("data-clear");
+      if (applied[target]) {
+        applied[target] = [];
+        var panel = document.getElementById("panel-" + target);
+        if (panel) panel.querySelectorAll('input[type="checkbox"]').forEach(function (box) { box.checked = false; });
+      }
+      closePanels();
+      paint();
+    }
+  });
+  filters.addEventListener("input", function (event) {
+    var panel = event.target.closest(".talent-panel");
+    if (panel) syncApply(panel);
+  });
+  document.getElementById("clearFilters").addEventListener("click", function () {
+    resetFilters();
+    paint();
+  });
+  document.addEventListener("click", function (event) {
+    if (!openName) return;
+    if (event.target.closest(".talent-panel, [data-panel-open]")) return;
+    closePanels();
+  });
+
+  var insightsItem = document.getElementById("insightsItem");
+  var insightsBtn = document.getElementById("insightsBtn");
+  var mobPanel = document.getElementById("mobInsightsPanel");
+  if (insightsBtn && insightsItem) {
+    insightsBtn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      if (window.matchMedia("(max-width: 1200px)").matches) {
+        var open = mobPanel.classList.toggle("is-open");
+        insightsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        return;
+      }
+      var openDesktop = insightsItem.classList.toggle("open");
+      insightsBtn.setAttribute("aria-expanded", openDesktop ? "true" : "false");
+    });
+    document.addEventListener("click", function (event) {
+      if (!insightsItem.contains(event.target)) {
+        insightsItem.classList.remove("open");
+        if (window.matchMedia("(min-width: 1201px)").matches) {
+          insightsBtn.setAttribute("aria-expanded", "false");
+        }
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      insightsItem.classList.remove("open");
+      if (mobPanel) mobPanel.classList.remove("is-open");
+      insightsBtn.setAttribute("aria-expanded", "false");
+      closePanels();
+    });
+  }
+})();
+</script>
 <script src="js/main.js"></script>
 </body>
 </html>
