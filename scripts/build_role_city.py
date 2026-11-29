@@ -38,6 +38,14 @@ SEARCH_URL = "https://100xrecruiting.com/api/public/candidate-search"
 FILTERS_URL = "https://100xrecruiting.com/api/public/search-filters"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 PHONE = "404-250-0790"
+PHONE_LINKS = (
+    '<a href="tel:+16787775627">678-777-5627</a> or '
+    '<a id="talent-phone" class="talent-phone" href="tel:+14042500790">404-250-0790</a>'
+)
+FOOTER_PHONES = (
+    '<li><a href="tel:+16787775627">678-777-5627</a> or '
+    '<a href="tel:+14042500790">404-250-0790</a></li>'
+)
 PROOF = "Led by a Big 4 CPA who has been placing accounting and finance talent since 1998."
 UPDATED_RE = re.compile(
     r'<p class="role-updated" data-updated="[^"]*">Updated [^<]*</p>'
@@ -937,13 +945,13 @@ def render_widget(page):
     banner = f'''<div id="talent-banner" class="talent-banner">
       <div>
         <h3 class="talent-banner-title">Ready to hire?</h3>
-        <p>Select up to 5 candidates to share with a recruiter or call <a id="talent-phone" class="talent-phone" href="tel:+14042500790">{PHONE}</a>.</p>
+        <p>Select up to 5 candidates to share with a recruiter or call {PHONE_LINKS}.</p>
       </div>
       <a id="talent-connect" class="talent-connect" href="/opt-in.html">Connect with recruiter</a>
     </div>''' if cards else f'''<div id="talent-banner" class="talent-banner" hidden>
       <div>
         <h3 class="talent-banner-title">Ready to hire?</h3>
-        <p>Select up to 5 candidates to share with a recruiter or call <a id="talent-phone" class="talent-phone" href="tel:+14042500790">{PHONE}</a>.</p>
+        <p>Select up to 5 candidates to share with a recruiter or call {PHONE_LINKS}.</p>
       </div>
       <a id="talent-connect" class="talent-connect" href="/opt-in.html">Connect with recruiter</a>
     </div>'''
@@ -1432,6 +1440,12 @@ def load_chrome():
     footer = footer.replace(EMDASH, " - ")
     nav = nav.replace('alt=""', 'alt="Staff Financial Group"')
     footer = footer.replace('alt=""', 'alt="Staff Financial Group"')
+    footer = re.sub(
+        r'\s*<li><a href="tel:\+14042500790">404-250-0790</a></li>\s*<li><a href="tel:\+16787775627">678-777-5627</a></li>',
+        "\n          " + FOOTER_PHONES,
+        footer,
+        count=1,
+    )
     replacements = {
         "Controller &amp; Accounting Manager": "/controller-recruiters",
         "CFO &amp; VP Finance": "/cfo-recruiters",
