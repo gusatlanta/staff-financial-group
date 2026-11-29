@@ -259,8 +259,9 @@
 <script>
 (function () {
   var API = "https://100xrecruiting.com/api/public/candidates/search";
+  var TITLES_URL = "https://100xrecruiting.com/api/public/search-titles";
   var SHOW = 9;
-  var TITLES = ["Staff Accountant","Senior Accountant","Senior Staff Accountant","Accounting Manager","Assistant Controller","Controller","Corporate Controller","VP of Finance","CFO","Bookkeeper","Financial Analyst","Senior Financial Analyst","FP&A Analyst","Tax Manager","Tax Analyst","Payroll Manager","Cost Accountant","Internal Auditor","Accounts Payable Specialist","Accounts Receivable Specialist","Director of Accounting","Director of Finance"];
+  var titleSeq = 0;
   var CITIES = "Atlanta, GA|Duluth, GA|Duluth, MN|Alpharetta, GA|Norcross, GA|Roswell, GA|Marietta, GA|Decatur, GA|Sandy Springs, GA|Johns Creek, GA|Cumming, GA|Morrow, GA|Dallas, TX|Denver, CO|Chicago, IL|New York, NY|Charlotte, NC|Miami, FL|Nashville, TN|Austin, TX|Houston, TX|Seattle, WA|Boston, MA".split("|");
   var titleInput = document.getElementById("htTitle");
   var suggest = document.getElementById("htSuggest");
@@ -280,26 +281,64 @@
   function escReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   function setClear() { clearBtn.hidden = !titleInput.value; }
   function hideSuggest() { suggest.hidden = true; suggest.textContent = ""; }
+  function titlesFrom(data) {
+    var list = [];
+    if (Array.isArray(data)) list = data;
+    else if (data && Array.isArray(data.titles)) list = data.titles;
+    else if (data && Array.isArray(data.results)) list = data.results;
+    else if (data && Array.isArray(data.items)) list = data.items;
+    var out = [];
+    list.forEach(function (item) {
+      var text = "";
+      if (typeof item === "string") text = item;
+      else if (item && typeof item.title === "string") text = item.title;
+      else if (item && typeof item.name === "string") text = item.name;
+      else if (item && typeof item.label === "string") text = item.label;
+      text = String(text || "").replace(/\s+/g, " ").trim();
+      if (text && out.indexOf(text) < 0) out.push(text);
+    });
+    return out;
+  }
+  function fetchTitles(q) {
+    var primary = TITLES_URL + "?q=" + encodeURIComponent(q);
+    return fetch(primary, { headers: { Accept: "application/json" } }).then(function (r) {
+      if (!r.ok) throw new Error("titles");
+      return r.json();
+    }).then(function (data) {
+      var list = titlesFrom(data);
+      if (!list.length) throw new Error("empty");
+      return list;
+    }).catch(function () {
+      var catalog = API + "?metro=atlanta&af=1&per=20&title=" + encodeURIComponent(q);
+      return fetch(catalog, { headers: { Accept: "application/json" } }).then(function (r) {
+        if (!r.ok) throw new Error("catalog");
+        return r.json();
+      }).then(function (data) { return titlesFrom(data && data.results); });
+    });
+  }
   function showTitles(q) {
-    var needle = q.trim().toLowerCase();
+    var needle = q.trim();
+    var mine = ++titleSeq;
     suggest.textContent = "";
     if (needle.length < 2) { suggest.hidden = true; return; }
-    var hits = TITLES.filter(function (t) { return t.toLowerCase().indexOf(needle) >= 0; });
-    hits.sort(function (a, b) {
-      var as = a.toLowerCase().indexOf(needle) === 0 ? 0 : 1;
-      var bs = b.toLowerCase().indexOf(needle) === 0 ? 0 : 1;
-      return as - bs || a.localeCompare(b);
-    });
-    if (!hits.length) { suggest.hidden = true; return; }
-    hits.slice(0, 8).forEach(function (title, i) {
+    fetchTitles(needle).then(function (hits) {
+      if (mine !== titleSeq || titleInput.value.trim() !== needle) return;
+      var low = needle.toLowerCase();
+      hits.sort(function (a, b) {
+        var as = a.toLowerCase().indexOf(low) === 0 ? 0 : 1;
+        var bs = b.toLowerCase().indexOf(low) === 0 ? 0 : 1;
+        return as - bs || a.localeCompare(b);
+      });
+      if (!hits.length) { suggest.hidden = true; return; }
+      hits.slice(0, 8).forEach(function (title, i) {
       var li = document.createElement("li");
       var btn = document.createElement("button");
       btn.type = "button";
       if (i === 0) btn.className = "is-best";
-      var re = new RegExp("(" + escReg(needle) + ")", "ig");
+      var re = new RegExp("(" + escReg(low) + ")", "ig");
       title.split(re).forEach(function (part) {
         if (!part) return;
-        if (part.toLowerCase() === needle) {
+        if (part.toLowerCase() === low) {
           var strong = document.createElement("strong");
           strong.textContent = part;
           btn.appendChild(strong);
@@ -315,6 +354,9 @@
       suggest.appendChild(li);
     });
     suggest.hidden = false;
+    }).catch(function () {
+      if (mine === titleSeq) suggest.hidden = true;
+    });
   }
   titleInput.addEventListener("input", function () { setClear(); showTitles(titleInput.value); });
   clearBtn.addEventListener("click", function () {
@@ -601,9 +643,6 @@
         if (typeof data.total === "number") total = data.total;
         var batch = data.results || [];
         rows = rows.concat(batch);
-        (batch || []).forEach(function (c) {
-          if (c.title && TITLES.indexOf(c.title) < 0) TITLES.push(c.title);
-        });
         var pages = data.pages || 1;
         if (page < pages && page < 8 && batch.length) return next(page + 1);
         allRows = rows;
