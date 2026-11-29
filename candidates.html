@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
   <link rel="apple-touch-icon" href="img/favicon-180.png">
   <title>Browse Finance & Accounting Candidates | Staff Financial Group</title>
-  <meta name="description" content="Browse our pre-vetted finance and accounting candidates in Atlanta and the Southeast. Blinded profiles — request more info when you find the right fit.">
+  <meta name="description" content="Browse our pre-vetted finance and accounting candidates in Atlanta and the Southeast. Candidate previews — request more info when you find the right fit.">
   <link rel="canonical" href="https://www.stafffinancial.com/candidates.html">
   <link rel="stylesheet" href="css/styles.css">
   <style>
@@ -560,7 +560,7 @@
     .modal-success h3 { font-family: var(--font-head); color: #0c1f47; margin-bottom: 6px; }
     .modal-success p { color: #6b7280; font-size: .9rem; }
 
-    /* ── INFO_DIGITAL_RESUME_v1: the blinded digital résumé, right on this page ── */
+    /* ── INFO_DIGITAL_RESUME_v1: the candidate preview, right on this page ── */
     .resume-backdrop {
       display: none;
       position: fixed; inset: 0; z-index: 1001;
@@ -632,7 +632,7 @@
     },
     {
       "@type": "Question",
-      "name": "Why are the profiles blinded?",
+      "name": "Why are names hidden on candidate previews?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "To protect each candidate's privacy, names, employers and schools are hidden. Click Info on any profile and we'll share the full profile and set up an intro."
@@ -737,7 +737,7 @@
           <a href="salary-guide.html">Hiring Insights <span class="chevron">▾</span></a>
           <div class="dropdown-menu">
             <a href="atlanta-hiring-trends.html">Atlanta Hiring Trends</a>
-            <a href="salary-guide.html">Salary Guide 2026</a>
+            <a href="/salary-guide-2027">2027 Salary Guide</a>
           </div>
         </li>
         <li><a href="about.html">About</a></li>
@@ -756,7 +756,7 @@
 <div class="cand-hero">
   <div class="container">
     <h1>Browse <em>Accounting &amp; Finance</em> Talent</h1>
-    <p>Blinded profiles — explore our active candidate pool and request more info when you find the right fit.</p>
+    <p>Candidate previews — explore our active candidate pool and request more info when you find the right fit.</p>
 
     <div class="cand-search-wrap">
       <div>
@@ -845,7 +845,7 @@
 <div class="cand-body">
   <div class="cand-meta" id="candMeta" style="display:none;">
     <span class="cand-meta-count" id="candCount"></span>
-    <span style="font-size:.82rem;color:#9ca3af;">All profiles are blinded — names and employer details shown only after you request more info.</span>
+    <span style="font-size:.82rem;color:#9ca3af;">These are candidate previews — names and employer details are shown only after you request more info.</span>
   </div>
   <div class="cand-grid" id="candGrid">
     <div class="cand-empty">
@@ -876,7 +876,7 @@
       <div>
         <h3>Common questions</h3>
         <details class="cand-faq-item"><summary>Who are these candidates?</summary><p>Accounting and finance professionals who have shared a résumé with Staff Financial Group, mostly across Atlanta and the Southeast.</p></details>
-        <details class="cand-faq-item"><summary>Why are the profiles blinded?</summary><p>To protect each candidate's privacy, names, employers and schools are hidden. Click Info on any profile and we'll share the full profile and set up an intro.</p></details>
+        <details class="cand-faq-item"><summary>Why are names hidden on candidate previews?</summary><p>To protect each candidate's privacy, names, employers and schools are hidden. Click Info on any profile and we'll share the full profile and set up an intro.</p></details>
         <details class="cand-faq-item"><summary>Can I hire on a temp or contract basis?</summary><p>Yes. Tick “Available for temp / contract” above, or browse our <a href="temps.html">Temps page</a> for people ready to start now.</p></details>
         <details class="cand-faq-item"><summary>How do I get started?</summary><p>Click Info on any profile that fits, or tell us what you're hiring for on the <a href="opt-in.html">Hire Now page</a>.</p></details>
       </div>
@@ -920,17 +920,17 @@
   </div>
 </div>
 
-<!-- ── INFO_DIGITAL_RESUME_v1: Info → shows the candidate's blinded digital résumé here ── -->
+<!-- ── INFO_DIGITAL_RESUME_v1: Info → shows the candidate preview here ── -->
 <div class="resume-backdrop" id="resumeBackdrop" onclick="if(event.target===this)closeResume()">
   <div class="resume-box" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
     <div class="resume-bar">
-      <div class="resume-bar-title" id="resumeTitle">Candidate <span>— blinded: no name, employers or schools</span></div>
+      <div class="resume-bar-title" id="resumeTitle">Candidate <span>— no name, employers, or schools</span></div>
       <a id="resumeNewTab" href="#" target="_blank" rel="noopener nofollow">Open in a new tab ↗</a>
       <button class="resume-close" onclick="closeResume()" aria-label="Close">×</button>
     </div>
     <div class="resume-frame-wrap">
       <div class="resume-loading" id="resumeLoading">Loading their résumé…</div>
-      <iframe id="resumeFrame" title="Blinded résumé" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe id="resumeFrame" title="Candidate preview" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
   </div>
 </div>
@@ -959,7 +959,7 @@
           <li><a href="candidates.html">Preview Candidate Profiles →</a></li>
           <li><a href="tax-talent.html">Tax Talent</a></li>
           <li><a href="atlanta-hiring-trends.html">Atlanta Hiring Trends</a></li>
-          <li><a href="salary-guide.html">Salary Guide 2026</a></li>
+          <li><a href="/salary-guide-2027">2027 Salary Guide</a></li>
           <li><a href="accounting-recruiters/">Locations We Serve</a></li>
           <li><a href="/finance-recruiters">Finance Recruiters</a></li>
           <li><a href="https://100xrecruiting.com/hiring-club/join?b=stafffinancial">Hiring Club</a></li>
@@ -1318,7 +1318,7 @@ function closeModal() {
 }
 
 // INFO_DIGITAL_RESUME_v1 (Gus 11-04: "we should show them the digital resume when they get here"):
-// Info → opens the candidate's blinded digital résumé in a big window on this page - their
+// Info → opens the candidate preview in a big window on this page - their
 // timeline, skills and work history, with its own "Request more information" form. A card
 // without one keeps the Request More Info form. Returns false so the card's link doesn't
 // also open a new tab (a middle-click or ctrl-click still does).
@@ -1329,7 +1329,7 @@ function openResume(candId, ev) {
   const frame = document.getElementById("resumeFrame");
   const loading = document.getElementById("resumeLoading");
   document.getElementById("resumeTitle").innerHTML =
-    `${esc(c.title || "Candidate")}${c.location ? " · " + esc(c.location) : ""} <span>— blinded: no name, employers or schools</span>`;
+    `${esc(c.title || "Candidate")}${c.location ? " · " + esc(c.location) : ""} <span>— no name, employers, or schools</span>`;
   document.getElementById("resumeNewTab").href = c.resume_url;
   loading.style.display = "flex";
   frame.onload = () => { loading.style.display = "none"; };

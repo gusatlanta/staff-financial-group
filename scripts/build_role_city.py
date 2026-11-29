@@ -1063,7 +1063,7 @@ def render_widget(page):
       <a href="/temps.html">Contract</a> ·
       <a href="/temps.html">Temp</a> ·
       <a href="/services.html">Executive Search</a> ·
-      <a href="/salary-guide.html">Salary Guide</a> ·
+      <a href="/salary-guide-2027">Atlanta Salary Guide</a> ·
       <a href="#get-started">Get Started</a>
     </p>
     {tries}
@@ -1141,7 +1141,7 @@ def related_html(page):
     text = make_sentence(city["words"], role["words"], tail)
     if text:
         items.append(link_sentence(loc, text))
-    items.append(link_sentence("/salary-guide.html", make_sentence(city["words"], role["words"], (["read", "the", "2026", "guide"])[:need] if len((["read", "the", "2026", "guide"])[:need])==need else (["read", "guide", "now", "too"])[:need]) or "Salary guide"))
+    items.append(link_sentence("/salary-guide-2027", make_sentence(city["words"], role["words"], (["read", "the", "2026", "guide"])[:need] if len((["read", "the", "2026", "guide"])[:need])==need else (["read", "guide", "now", "too"])[:need]) or "Salary guide"))
     clean = []
     for bit in items:
         if bit and "Salary guide" != bit and ">Salary guide<" not in bit:
