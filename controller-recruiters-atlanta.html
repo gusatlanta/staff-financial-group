@@ -213,15 +213,39 @@
       margin: 4px 0 22px;
     }
     .talent-headline b { font-weight: 700; }
+    .talent-title-row { display: flex; align-items: stretch; gap: 10px; }
+    .talent-title-wrap { position: relative; flex: 1; min-width: 0; }
     .talent-title {
       display: flex; flex-direction: column; gap: 2px; width: 100%;
-      background: #f3f6f8; border-radius: 12px; padding: 10px 16px 12px;
+      background: #f3f6f8; border-radius: 12px; padding: 10px 40px 12px 16px;
     }
     .talent-title span { font-size: 12px; line-height: 1.2; color: #8b949e; font-weight: 500; }
     .talent-title input {
       border: 0; outline: none; background: transparent; width: 100%;
       font: inherit; font-size: 16px; color: #1d2939; padding: 0;
     }
+    .talent-clear-title {
+      position: absolute; right: 10px; bottom: 8px; border: 0; background: none;
+      color: #667085; font-size: 22px; line-height: 1; cursor: pointer; padding: 0 4px;
+    }
+    .talent-clear-title:hover { color: #1d2939; }
+    .talent-suggest {
+      position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 6px);
+      margin: 0; padding: 6px 0; list-style: none; background: #fff;
+      border: 1px solid #e2e8f0; border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(16, 24, 40, .16); max-height: min(480px, 70vh); overflow: auto;
+    }
+    .talent-suggest button {
+      display: block; width: 100%; text-align: left; background: #fff; border: 0;
+      padding: 10px 14px; font: inherit; font-size: 15px; color: #122033; cursor: pointer;
+    }
+    .talent-suggest button strong { font-weight: 700; }
+    .talent-suggest button:hover, .talent-suggest button.is-active { background: #f3f6f8; }
+    .talent-preview {
+      flex: 0 0 auto; background: #16a34a; color: #fff; border: 0; border-radius: 12px;
+      padding: 0 22px; font-weight: 700; font-size: 16px; font-family: inherit; cursor: pointer;
+    }
+    .talent-preview:hover { background: #15803d; color: #fff; }
     .talent-pills {
       display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px;
     }
@@ -250,6 +274,8 @@
       box-shadow: 0 12px 40px rgba(16, 24, 40, .16);
     }
     .talent-panel[hidden],
+    .talent-suggest[hidden],
+    .talent-clear-title[hidden],
     .talent-count[hidden],
     .talent-empty[hidden],
     .talent-banner[hidden],
@@ -357,6 +383,8 @@
       .ctrl-give h2 { text-align: center; }
       .ctrl-video { max-width: 280px; }
       .talent-grid { grid-template-columns: 1fr; }
+      .talent-title-row { flex-direction: column; }
+      .talent-preview { width: 100%; min-height: 48px; }
       .talent-banner { flex-direction: column; align-items: stretch; }
       .talent-connect { width: 100%; }
       .talent-request { width: 100%; }
@@ -484,10 +512,17 @@
   <div class="container">
     <h2>Discover Your Next Controller</h2>
     <h3 class="talent-headline">Available <b id="talent-role">Controller</b> talent for hire <span id="talent-place">in Atlanta</span></h3>
-    <label class="talent-title">
-      <span>Job Title</span>
-      <input id="talent-title" type="text" value="Controller" autocomplete="organization-title" aria-label="Job Title">
-    </label>
+    <div class="talent-title-row">
+      <div class="talent-title-wrap">
+        <label class="talent-title">
+          <span>Job Title</span>
+          <input id="talent-title" type="text" value="Controller" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="talent-suggest" aria-label="Job Title">
+        </label>
+        <button type="button" class="talent-clear-title" id="talent-clear-title" aria-label="Clear job title">×</button>
+        <ul id="talent-suggest" class="talent-suggest" role="listbox" hidden></ul>
+      </div>
+      <button type="button" class="talent-preview" id="talent-preview">Preview candidates</button>
+    </div>
     <div class="talent-pills">
       <div class="talent-pill-wrap">
         <button type="button" class="talent-pill" data-panel-open="location" aria-expanded="false" aria-controls="talent-panel-location">
@@ -571,7 +606,7 @@
           <svg class="talent-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Ready to hire?
         </h3>
-        <p>Select up to 5 candidates to share with a recruiter or call <a id="talent-phone" class="talent-phone"></a>.</p>
+        <p>Select up to 5 candidates to share with a recruiter or call <a class="talent-phone" href="tel:+16787775627">678-777-5627</a> or <a class="talent-phone" href="tel:+14042500790">404-250-0790</a>.</p>
       </div>
       <a id="talent-connect" class="talent-connect" href="opt-in.html">Connect with recruiter</a>
     </div>
