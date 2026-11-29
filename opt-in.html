@@ -451,6 +451,23 @@ document.getElementById('navToggle').addEventListener('click',function(){documen
   var loc = document.getElementById('r-location');
   if (title && role) role.value = title;
   if (zip && loc) loc.value = zip;
+  var refs = (params.get('refs') || '').split(',').map(function (part) {
+    return part.trim();
+  }).filter(function (part) {
+    return /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/.test(part);
+  }).slice(0, 5);
+  var form = document.querySelector('form[data-form="talent-request"]');
+  if (refs.length && form) {
+    var hidden = document.createElement('input');
+    hidden.type = 'hidden';
+    hidden.name = 'candidate_refs';
+    hidden.value = refs.join(', ');
+    form.appendChild(hidden);
+    var note = document.createElement('p');
+    note.style.cssText = 'font-size:.9rem;color:#0e2240;background:#f5f8fb;border-radius:8px;padding:10px 12px;margin:0 0 14px;';
+    note.textContent = 'Candidates you selected: ' + refs.join(', ');
+    form.insertBefore(note, form.firstChild);
+  }
 })();
 </script>
 <script src="js/human-check.js"></script>
