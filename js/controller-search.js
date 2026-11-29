@@ -140,18 +140,48 @@
     return "Top " + shown + " candidates";
   }
 
+  /* search-titles sometimes returns a Python dict as text, such as {'name': 'staff accountant'}. */
+  function plainTitle(value) {
+    var text = "";
+    var fromDict = false;
+    if (typeof value === "string") text = value;
+    else if (value && typeof value === "object") {
+      fromDict = true;
+      if (typeof value.name === "string") text = value.name;
+      else if (typeof value.title === "string") text = value.title;
+      else if (typeof value.label === "string") text = value.label;
+    }
+    text = String(text || "").replace(/\s+/g, " ").trim();
+    if (!text) return "";
+    if (/[{[\]]/.test(text) || /['"]\s*(?:name|title)\s*['"]\s*:/i.test(text)) {
+      var match = text.match(/['"]\s*(?:name|title)\s*['"]\s*:\s*['"]([^'"]+)/i);
+      if (!match) return "";
+      text = match[1].replace(/\s+/g, " ").trim();
+      fromDict = true;
+    }
+    if (fromDict && text && text === text.toLowerCase()) {
+      text = text.replace(/\b([a-z])/g, function (letter) { return letter.toUpperCase(); });
+    }
+    if (!text || text.length < 2) return "";
+    if (/[{}[\]<>]/.test(text) || /['"]\s*:/.test(text)) return "";
+    if (!/[A-Za-z]/.test(text)) return "";
+    if (/^(null|none|undefined|nan|n\/a)$/i.test(text)) return "";
+    return text.slice(0, 90);
+  }
+
   function suggestTitles(data) {
     var list = [];
     if (Array.isArray(data)) list = data;
     else if (data && Array.isArray(data.titles)) list = data.titles;
     else if (data && Array.isArray(data.results)) list = data.results;
     var out = [];
+    var seen = {};
     list.forEach(function (item) {
-      var text = "";
-      if (typeof item === "string") text = item;
-      else if (item && typeof item.title === "string") text = item.title;
-      text = cleanText(text, 90);
-      if (text && out.indexOf(text) === -1) out.push(text);
+      var text = plainTitle(item);
+      var key = text.toLowerCase();
+      if (!text || seen[key]) return;
+      seen[key] = true;
+      out.push(text);
     });
     return out.slice(0, MAX_SUGGEST);
   }
@@ -272,7 +302,6 @@
     var emptyEl = document.getElementById("talent-empty");
     var fallbackEl = document.getElementById("talent-fallback");
     var bannerEl = document.getElementById("talent-banner");
-    var phoneEl = document.getElementById("talent-phone");
     var connectEl = document.getElementById("talent-connect");
     var gridEl = document.getElementById("talent-grid");
     var limitEl = document.getElementById("talent-limit");
@@ -286,11 +315,6 @@
     var suggestList = document.getElementById("talent-suggest");
     var clearTitleBtn = document.getElementById("talent-clear-title");
     var previewBtn = document.getElementById("talent-preview");
-
-    if (phoneEl) {
-      phoneEl.textContent = RECRUITER_PHONE;
-      phoneEl.setAttribute("href", recruiterTelHref(RECRUITER_PHONE));
-    }
 
     var applied = { zip: "", miles: "", skills: [], edu: "", minYears: "" };
     var selected = [];
@@ -818,9 +842,19 @@
       if (panel && !panel.hidden) placePanel(panel);
     });
 
+    var SUGGEST_WAIT = 200;
     var suggestTimer = 0;
     var suggestAbort = null;
     var suggestActive = -1;
+
+    function cancelSuggest() {
+      window.clearTimeout(suggestTimer);
+      suggestTimer = 0;
+      if (suggestAbort) {
+        suggestAbort.abort();
+        suggestAbort = null;
+      }
+    }
 
     function syncClearTitle() {
       if (!clearTitleBtn) return;
@@ -905,6 +939,7 @@
     }
 
     function pickTitle(value) {
+      cancelSuggest();
       if (titleInput) titleInput.value = value;
       if (heroTitle) heroTitle.value = value;
       updateRole();
@@ -947,8 +982,13 @@
     }
 
     function scheduleSuggest() {
-      window.clearTimeout(suggestTimer);
-      suggestTimer = window.setTimeout(loadSuggest, 180);
+      cancelSuggest();
+      syncClearTitle();
+      if (titleValue().length < 2) {
+        hideSuggest();
+        return;
+      }
+      suggestTimer = window.setTimeout(loadSuggest, SUGGEST_WAIT);
     }
 
     function onTitleInput(event) {
@@ -974,6 +1014,7 @@
             pickTitle(chosen.getAttribute("data-suggest"));
           } else {
             event.preventDefault();
+            cancelSuggest();
             hideSuggest();
             loadSkills();
             search();
@@ -994,6 +1035,7 @@
     }
     if (clearTitleBtn) {
       clearTitleBtn.addEventListener("click", function () {
+        cancelSuggest();
         if (titleInput) titleInput.value = "";
         if (heroTitle) heroTitle.value = "";
         updateRole();
@@ -1019,6 +1061,7 @@
         updateRole();
         updateLinks();
         syncClearTitle();
+        cancelSuggest();
         hideSuggest();
         schedule();
       });
