@@ -103,6 +103,12 @@
     .cand-card:hover { border-color: var(--gold); box-shadow: var(--shadow); transform: translateY(-2px); }
 
     .cand-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .cand-mark { width: 22px; height: 26px; object-fit: contain; flex: 0 0 auto; background: #fff; }
+    .search-go {
+      background: #16a34a; color: #fff; border: 0; border-radius: 12px;
+      padding: 11px 22px; font-weight: 700; font-size: 16px; font-family: inherit; cursor: pointer;
+    }
+    .search-go:hover { background: #15803d; color: #fff; }
     .cand-avatar {
       width: 44px; height: 44px; min-width: 44px;
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
@@ -427,19 +433,32 @@ document.getElementById('navToggle').addEventListener('click',function(){documen
     <div id="tab-search" class="tab-panel">
       <p style="color:var(--text-muted);margin-bottom:24px;font-size:.93rem;">Search our full database of finance and accounting professionals. Every profile is a candidate preview. Request a résumé and our team will reach out within one business day.</p>
 
-      <!-- Search bar -->
+      <!-- Search bar. Placement type, years, and a mile radius are not here: the search API does not return those fields. -->
       <div class="search-bar-wrap">
         <div class="search-field">
-          <label>Job title or skills</label>
-          <input type="text" id="db-q" placeholder="e.g. Senior Accountant, Tax Manager…" onkeydown="if(event.key==='Enter')runSearch()">
+          <label for="db-q">Job title</label>
+          <input type="text" id="db-q" placeholder="Senior Accountant" onkeydown="if(event.key==='Enter')runSearch()">
+        </div>
+        <div class="search-field" style="flex:0 1 200px;">
+          <label for="db-loc">Location</label>
+          <input type="text" id="db-loc" placeholder="Atlanta, GA" onkeydown="if(event.key==='Enter')runSearch()">
         </div>
         <div class="search-field" style="flex:0 1 180px;">
-          <label>Location</label>
-          <input type="text" id="db-loc" placeholder="e.g. Atlanta, GA…" onkeydown="if(event.key==='Enter')runSearch()">
+          <label for="db-soft">Software</label>
+          <select id="db-soft">
+            <option value="">Any</option>
+            <option>QuickBooks</option>
+            <option>Excel</option>
+            <option>SAP</option>
+            <option>NetSuite</option>
+            <option>ADP</option>
+            <option>Xero</option>
+            <option>Workday</option>
+          </select>
         </div>
         <div class="search-field" style="flex:0 0 auto;">
-          <label style="visibility:hidden;">Go</label>
-          <button class="btn btn-gold" onclick="runSearch()">Search</button>
+          <label style="visibility:hidden;">Search</label>
+          <button type="button" class="search-go" onclick="runSearch()">Search</button>
         </div>
       </div>
 
@@ -614,10 +633,13 @@ function renderCard(c, isTemp) {
   const reqLabel = isTemp ? 'Request This Temp' : 'Request Résumé';
   const reqType  = isTemp ? 'temp_request' : 'resume_request';
   const startDate = isTemp && c.start_date ? `<div style="font-size:.78rem;color:var(--gold-dark);font-weight:600;margin-top:2px;">Available: ${escHtml(c.start_date)}</div>` : '';
+  const mark = isTemp
+    ? `<div class="cand-avatar" style="color:#fff"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></div>`
+    : `<img class="cand-mark" src="img/sfg-mark.png" alt="Staff Financial" width="22" height="26">`;
   return `
     <div class="cand-card">
       <div class="cand-header">
-        <div class="cand-avatar" style="color:#fff"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></div>
+        ${mark}
         <div class="cand-badges">${videoB}${tempB}</div>
       </div>
       <div class="cand-title">${escHtml(c.title || 'Finance Professional')}</div>
@@ -678,12 +700,16 @@ async function runSearch(page) {
   page = page || 1;
   const q   = (document.getElementById('db-q').value || '').trim();
   const loc = (document.getElementById('db-loc').value || '').trim();
+  const soft = (document.getElementById('db-soft').value || '').trim();
   document.getElementById('search-grid').innerHTML =
     `<div class="state-box" style="grid-column:1/-1;"><div class="spinner"></div><p>Searching…</p></div>`;
   document.getElementById('db-count').innerHTML = '';
   document.getElementById('search-pagination').innerHTML = '';
   try {
-    const params = new URLSearchParams({ q, keywords: q, location: loc, page, metro: 'atlanta', af: '1' });  // ATL_AF_ONLY_v1
+    const params = new URLSearchParams({ page, metro: 'atlanta', af: '1' });
+    if (q) params.set('q', q);
+    if (loc) params.set('location', loc);
+    if (soft) params.set('keywords', soft);
     const res  = await fetch(`${API}/api/public/candidates/search?${params}`);
     const json = await res.json();
     const cands = json.results || [];
@@ -699,7 +725,7 @@ async function runSearch(page) {
     } else {
       const start = (searchPage - 1) * 12 + 1;
       const end   = Math.min(searchPage * 12, searchTotal);
-      cnt.innerHTML = `Showing <strong>${start}–${end}</strong> of <strong>${searchTotal}</strong> candidates`;
+      cnt.innerHTML = `Showing <strong>${start} to ${end}</strong> of <strong>${searchTotal}</strong> candidates`;
       grid.innerHTML = cands.map(c => renderCard(c, false)).join('');
       renderPagination();
     }
