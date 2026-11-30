@@ -258,91 +258,38 @@ document.getElementById('navToggle').addEventListener('click',function(){documen
     </div>
 
     <div class="form-card opt-form">
-      <h2>Get Started</h2>
-      <p class="opt-form-note">Tell us the role. There is no commitment.</p>
+      <h2>Tell us who you need</h2>
+      <p class="opt-form-note">A few details are enough to start. We’ll follow up about the role and anyone you’ve shortlisted.</p>
 
-      <form data-human-check data-form="talent-request" action="mailto:gus@stafffinancial.com" method="POST" enctype="text/plain" novalidate>
-
-        <div class="opt-label">About You</div>
+      <form data-human-check data-form="talent-request" action="mailto:gus@stafffinancial.com" method="POST" enctype="text/plain">
         <div class="form-row">
           <div class="form-group">
-            <label for="r-first">First Name *</label>
-            <input type="text" id="r-first" name="first_name" class="form-control" placeholder="First name" required>
+            <label for="r-name">Full name *</label>
+            <input type="text" id="r-name" name="name" class="form-control" autocomplete="name" required>
           </div>
           <div class="form-group">
-            <label for="r-last">Last Name *</label>
-            <input type="text" id="r-last" name="last_name" class="form-control" placeholder="Last name" required>
+            <label for="r-email">Work email *</label>
+            <input type="email" id="r-email" name="email" class="form-control" autocomplete="email" required>
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="r-email">Work Email *</label>
-            <input type="email" id="r-email" name="email" class="form-control" placeholder="name@company.com" required>
+            <label for="r-company">Company *</label>
+            <input type="text" id="r-company" name="company" class="form-control" autocomplete="organization" required>
           </div>
           <div class="form-group">
-            <label for="r-phone">Phone</label>
-            <input type="tel" id="r-phone" name="phone" class="form-control" placeholder="Phone">
+            <label for="r-phone">Phone (optional)</label>
+            <input type="tel" id="r-phone" name="phone" class="form-control" autocomplete="tel">
           </div>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="r-company">Company Name *</label>
-            <input type="text" id="r-company" name="company" class="form-control" placeholder="Company" required>
-          </div>
-          <div class="form-group">
-            <label for="r-title">Your Title</label>
-            <input type="text" id="r-title" name="your_title" class="form-control" placeholder="Your title">
-          </div>
-        </div>
-
-        <div class="opt-label opt-split">About the Role</div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="r-role">Role Title *</label>
-            <input type="text" id="r-role" name="role_title" class="form-control" placeholder="Controller" required>
-          </div>
-          <div class="form-group">
-            <label for="r-type">Hire Type *</label>
-            <select id="r-type" name="hire_type" class="form-control" required>
-              <option value="" disabled selected>Select</option>
-              <option>Direct Hire</option>
-              <option>Contract / Interim</option>
-              <option>Contract-to-Hire</option>
-              <option>Not sure yet</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="r-location">Location *</label>
-            <input type="text" id="r-location" name="location" class="form-control" placeholder="Atlanta, GA" required>
-          </div>
-          <div class="form-group">
-            <label for="r-timeline">Timeline</label>
-            <select id="r-timeline" name="timeline" class="form-control">
-              <option value="" disabled selected>Select</option>
-              <option>As soon as you can</option>
-              <option>1 month</option>
-              <option>1 to 3 months</option>
-              <option>Planning ahead, 3 or more months</option>
-            </select>
-          </div>
-        </div>
-
         <div class="form-group">
-          <label for="r-comp">Compensation Range</label>
-          <input type="text" id="r-comp" name="compensation" class="form-control" placeholder="Your range, if you have one">
+          <label for="r-role">Role you’re hiring for *</label>
+          <input type="text" id="r-role" name="role_title" class="form-control" placeholder="e.g. Controller" required>
         </div>
+        <input type="hidden" id="r-location" name="location">
 
-        <div class="form-group">
-          <label for="r-notes">Anything else we should know?</label>
-          <textarea id="r-notes" name="notes" class="form-control" placeholder="What this person must do, team size, and systems you use."></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-gold btn-lg" style="width:100%;justify-content:center;">Get Started</button>
-        <div class="alert alert-success">Request received. We will be in touch.</div>
+        <button type="submit" class="btn btn-gold btn-lg" style="width:100%;justify-content:center;">Send hiring request</button>
+        <div class="alert alert-success" role="status">Request received. We’ll be in touch.</div>
       </form>
     </div>
   </div>
@@ -405,7 +352,7 @@ document.getElementById('navToggle').addEventListener('click',function(){documen
   var role = document.getElementById('r-role');
   var loc = document.getElementById('r-location');
   if (title && role) role.value = title;
-  if (zip && loc) loc.value = zip;
+  if (loc && /^\d{5}(?:-\d{4})?$/.test(zip || '')) loc.value = loc.defaultValue = zip;
   var refs = (params.get('refs') || '').split(',').map(function (part) {
     return part.trim();
   }).filter(function (part) {
@@ -420,7 +367,7 @@ document.getElementById('navToggle').addEventListener('click',function(){documen
     form.appendChild(hidden);
     var note = document.createElement('p');
     note.style.cssText = 'font-size:.9rem;color:#0e2240;background:#f5f8fb;border-radius:8px;padding:10px 12px;margin:0 0 14px;';
-    note.textContent = 'Candidates you selected: ' + refs.join(', ');
+    note.textContent = refs.length === 1 ? '1 candidate on your shortlist' : refs.length + ' candidates on your shortlist';
     form.insertBefore(note, form.firstChild);
   }
 })();
