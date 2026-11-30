@@ -314,9 +314,13 @@
           <div class="talent-panel-body">
             <label class="sfg-loc">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-              <input id="locInput" type="text" placeholder="City, State, or Zip Code" autocomplete="off" aria-label="City, State, or Zip Code">
+              <input id="locInput" type="text" placeholder="City, state, or country" maxlength="80" autocomplete="off" aria-label="City, state, or country">
             </label>
             <ul class="sfg-suggest" id="locSuggest" hidden></ul>
+          </div>
+          <div class="talent-panel-foot">
+            <button type="button" class="talent-panel-clear" data-clear="location">Clear</button>
+            <button type="button" class="talent-apply" data-apply="location" disabled>Search this location</button>
           </div>
         </div>
       </div>
@@ -449,7 +453,7 @@
   var TITLE_WAIT = 200;
   var titleTimer = 0;
   var titleAbort = null;
-  var CITIES = "Atlanta, GA|Duluth, GA|Duluth, MN|Alpharetta, GA|Norcross, GA|Roswell, GA|Marietta, GA|Decatur, GA|Sandy Springs, GA|Johns Creek, GA|Cumming, GA|Morrow, GA|Dallas, TX|Denver, CO|Chicago, IL|New York, NY|Charlotte, NC|Miami, FL|Nashville, TN|Austin, TX|Houston, TX|Seattle, WA|Boston, MA".split("|");
+  var CITIES = "Atlanta, GA|Duluth, GA|Duluth, MN|Alpharetta, GA|Norcross, GA|Roswell, GA|Marietta, GA|Decatur, GA|Sandy Springs, GA|Johns Creek, GA|Cumming, GA|Morrow, GA|Rome, GA|Dallas, TX|Manila, Philippines|Denver, CO|Chicago, IL|New York, NY|Charlotte, NC|Miami, FL|Nashville, TN|Austin, TX|Houston, TX|Seattle, WA|Boston, MA".split("|");
   var titleInput = document.getElementById("htTitle");
   var suggest = document.getElementById("htSuggest");
   var clearBtn = document.getElementById("htClear");
@@ -542,7 +546,7 @@
         aborted.name = "AbortError";
         throw aborted;
       }
-      var catalog = API + "?metro=atlanta&af=1&per=20&title=" + encodeURIComponent(q);
+      var catalog = API + "?af=1&per=20&title=" + encodeURIComponent(q);
       return fetch(catalog, opts).then(function (r) {
         if (!r.ok) throw new Error("catalog");
         return r.json();
@@ -676,13 +680,6 @@
     return rows.some(function (c) { return !!eduLevel(c) || certList(c).length > 0; });
   }
   function matchRow(c) {
-    if (applied.loc) {
-      var loc = String(c.location || "").toLowerCase();
-      var q = applied.loc.toLowerCase();
-      var parts = q.split(",");
-      var ok = loc.indexOf(q) >= 0 || (parts.length === 2 && loc.indexOf(parts[0].trim()) >= 0 && loc.indexOf(parts[1].trim()) >= 0);
-      if (!ok) return false;
-    }
     if (applied.skills.length) {
       var have = new Set(filterLabels(c.skills).concat(filterLabels(c.systems)).map(skillKey));
       if (!applied.skills.some(function (s) { return have.has(skillKey(s)); })) return false;
@@ -701,7 +698,7 @@
     }
     return true;
   }
-  function realOn() { return !!(applied.loc || applied.skills.length || (applied.edu && applied.edu.length) || applied.years.length); }
+  function realOn() { return !!(applied.skills.length || (applied.edu && applied.edu.length) || applied.years.length); }
   function textOf(value) {
     if (typeof value === "number" && isFinite(value)) return String(value);
     if (typeof value !== "string") return "";
@@ -1049,7 +1046,9 @@
     var shown = rows.slice(0, SHOW);
     grid.textContent = "";
     if (!shown.length) {
-      countEl.textContent = filtering ? "No candidates matched those filters." : "No candidates matched that title.";
+      countEl.textContent = applied.loc
+        ? "No matching previews for " + applied.loc + "."
+        : filtering ? "No candidates matched those filters." : "No candidate previews matched that title.";
       emptyEl.hidden = false;
       emptyEl.textContent = "Try another title, or schedule a call.";
       if (bannerEl) bannerEl.hidden = false;
@@ -1104,6 +1103,7 @@
         var box = document.createElement("input");
         box.type = "checkbox";
         box.value = name;
+        box.checked = applied.skills.some(function (skill) { return skillKey(skill) === skillKey(name); });
         label.appendChild(box);
         label.appendChild(document.createTextNode(" " + name));
         section.appendChild(label);
@@ -1124,6 +1124,7 @@
       var name = btn.getAttribute("data-panel-open");
       var on = name === "location" ? !!applied.loc : (applied[name === "skill" ? "skills" : name] || []).length > 0;
       btn.classList.toggle("is-set", !!on);
+      if (name === "location") btn.firstChild.nodeValue = applied.loc ? "Location: " + applied.loc + " " : "Location ";
     });
   }
   function checkedIn(panel) {
@@ -1131,11 +1132,35 @@
     panel.querySelectorAll('input[type="checkbox"]:checked').forEach(function (b) { out.push(b.value); });
     return out;
   }
-  function cityHits(q) {
-    var needle = String(q || "").trim().toLowerCase();
-    if (!needle) return [];
-    return CITIES.filter(function (c) { return c.toLowerCase().indexOf(needle) >= 0; }).slice(0, 8);
+  function cityKey(q) {
+    return String(q || "").toLowerCase().replace(/[,\s]+/g, " ").trim();
   }
+  function cityHits(q) {
+    var needle = cityKey(q);
+    if (!needle) return [];
+    return CITIES.filter(function (city) { return cityKey(city).indexOf(needle) >= 0; }).slice(0, 8);
+  }
+  function applyLocation(value) {
+    var text = textOf(value).slice(0, 80);
+    var key = cityKey(text);
+    var hits = cityHits(text).filter(function (city) {
+      return cityKey(city) === key || cityKey(city.split(",")[0]) === key;
+    });
+    if (hits.length === 1) text = hits[0];
+    locInput.value = text;
+    locSuggest.hidden = true;
+    closePanels();
+    if (text === applied.loc) return;
+    applied.loc = text;
+    if (currentQ) run(currentQ, true);
+    else markPills();
+  }
+  locInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && locInput.value.trim()) {
+      event.preventDefault();
+      applyLocation(locInput.value);
+    }
+  });
   function showCities(q) {
     var hits = cityHits(q);
     locSuggest.textContent = "";
@@ -1147,11 +1172,7 @@
       btn.textContent = city;
       if (i === 0) btn.className = "is-best";
       btn.addEventListener("click", function () {
-        applied.loc = city;
-        locInput.value = city;
-        locSuggest.hidden = true;
-        closePanels();
-        paint();
+        applyLocation(city);
       });
       li.appendChild(btn);
       locSuggest.appendChild(li);
@@ -1173,7 +1194,7 @@
     var applyBtn = event.target.closest("[data-apply]");
     if (applyBtn && !applyBtn.disabled) {
       var which = applyBtn.getAttribute("data-apply");
-      if (which === "location") applied.loc = locInput.value.trim();
+      if (which === "location") { applyLocation(locInput.value); return; }
       else applied[which === "skill" ? "skills" : which] = checkedIn(document.getElementById("panel-" + which));
       closePanels();
       paint();
@@ -1182,7 +1203,7 @@
     var clearOne = event.target.closest("[data-clear]");
     if (clearOne) {
       var target = clearOne.getAttribute("data-clear");
-      if (target === "location") { applied.loc = ""; locInput.value = ""; }
+      if (target === "location") { applyLocation(""); return; }
       else {
         applied[target === "skill" ? "skills" : target] = [];
         document.getElementById("panel-" + target).querySelectorAll("input").forEach(function (i) { i.checked = false; });
@@ -1202,46 +1223,61 @@
     btn.disabled = !ready;
   });
   document.getElementById("clearFilters").addEventListener("click", function () {
+    var reload = !!applied.loc;
     applied = { loc: "", skills: [], edu: [], years: [] };
     if (locInput) locInput.value = "";
+    locSuggest.hidden = true;
     filters.querySelectorAll('input[type="checkbox"]').forEach(function (b) { b.checked = false; });
     filters.querySelectorAll(".talent-apply").forEach(function (b) { b.disabled = true; });
     closePanels();
-    paint();
+    if (reload && currentQ) run(currentQ, true);
+    else paint();
   });
   document.addEventListener("click", function (event) {
     if (!event.target.closest("#htField")) hideSuggest();
     if (openName && !event.target.closest(".talent-panel, [data-panel-open]")) closePanels();
   });
 
-  function loadPage(q, page, tries) {
-    var url = API + "?metro=atlanta&af=1&per=100&page=" + page + (q ? "&title=" + encodeURIComponent(q) : "");
+  function loadPage(q, place, page, tries) {
+    var params = new URLSearchParams({ af: "1", per: "100", page: String(page), title: q });
+    if (place) params.set("location", place);
+    var url = API + "?" + params.toString();
     return fetch(url, { headers: { Accept: "application/json" } }).then(function (r) {
       if (!r.ok) throw new Error("search");
       return r.json();
     }).then(function (data) {
       if (data && data.warming && tries < 3) {
-        return new Promise(function (resolve) { setTimeout(function () { resolve(loadPage(q, page, tries + 1)); }, 1000); });
+        return new Promise(function (resolve) { setTimeout(function () { resolve(loadPage(q, place, page, tries + 1)); }, 1000); });
       }
       return data || {};
     });
   }
-  function run(q) {
+  function run(q, keepFilters) {
     var mine = ++runNo;
     currentQ = q || "";
+    var place = applied.loc;
     titleInput.value = currentQ;
     setClear();
     countEl.textContent = "Loading candidates.";
     grid.textContent = "";
     emptyEl.hidden = true;
-    applied = { loc: "", skills: [], edu: [], years: [] };
-    selected = [];
+    if (!keepFilters) {
+      applied = { loc: place, skills: [], edu: [], years: [] };
+      selected = [];
+      filters.querySelectorAll('input[type="checkbox"]').forEach(function (box) { box.checked = false; });
+    }
+    allRows = [];
+    lastTotal = null;
+    loadedAll = false;
+    skillOpts.textContent = "";
     eduFilter.hidden = true;
+    if (bannerEl) bannerEl.hidden = true;
+    markPills();
     closePanels();
     if (limitEl) limitEl.hidden = true;
     var rows = [], total = null;
     function next(page) {
-      return loadPage(currentQ, page, 0).then(function (data) {
+      return loadPage(q, place, page, 0).then(function (data) {
         if (mine !== runNo) return;
         if (typeof data.total === "number") total = data.total;
         var batch = data.results || [];
