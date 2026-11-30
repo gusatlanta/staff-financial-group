@@ -94,6 +94,9 @@
     .ht-results[hidden] { display: none !important; }
     .talent-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .talent-pill-wrap { position: relative; }
+    .talent-pill-wrap[hidden] { display: none !important; }
+    .talent-keyword { width: 100%; padding: .6rem .7rem; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+    .talent-keyword-help { margin: .55rem 0 0; color: var(--text-muted); font-size: .85rem; }
     .talent-pill {
       display: inline-flex; align-items: center; gap: 8px;
       background: var(--light); color: var(--blue-dark); border: 1.5px solid transparent;
@@ -331,7 +334,7 @@
           </div>
         </div>
       </div>
-      <div class="talent-pill-wrap">
+      <div class="talent-pill-wrap" id="eduFilter" hidden>
         <button type="button" class="talent-pill" data-panel-open="edu" aria-expanded="false">Education <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="talent-panel" id="panel-edu" hidden>
           <div class="talent-panel-head"><span>Education</span><button type="button" class="talent-x" data-panel-close aria-label="Close">&times;</button></div>
@@ -366,6 +369,20 @@
           <div class="talent-panel-foot">
             <button type="button" class="talent-panel-clear" data-clear="years">Clear</button>
             <button type="button" class="talent-apply" data-apply="years" disabled>Apply Filter</button>
+          </div>
+        </div>
+      </div>
+      <div class="talent-pill-wrap" id="keywordFilter" hidden>
+        <button type="button" class="talent-pill" data-panel-open="keyword" aria-expanded="false">Keywords <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="talent-panel" id="panel-keyword" hidden>
+          <div class="talent-panel-head"><span>Keywords</span><button type="button" class="talent-x" data-panel-close aria-label="Close">&times;</button></div>
+          <div class="talent-panel-body">
+            <input class="talent-keyword" type="search" id="keywordInput" maxlength="100" aria-label="Keywords" placeholder="e.g. QuickBooks">
+            <p class="talent-keyword-help">Matches words in the candidate previews for this title, not full résumés.</p>
+          </div>
+          <div class="talent-panel-foot">
+            <button type="button" class="talent-panel-clear" data-clear="keyword">Clear</button>
+            <button type="button" class="talent-apply" data-apply="keyword" disabled>Apply Filter</button>
           </div>
         </div>
       </div>
@@ -407,11 +424,14 @@
   var grid = document.getElementById("talentGrid");
   var emptyEl = document.getElementById("talentEmpty");
   var filters = document.getElementById("heroFilters");
+  var eduFilter = document.getElementById("eduFilter");
+  var keywordFilter = document.getElementById("keywordFilter");
+  var keywordInput = document.getElementById("keywordInput");
   var locInput = document.getElementById("locInput");
   var locSuggest = document.getElementById("locSuggest");
   var skillOpts = document.getElementById("skillOpts");
   var skillMsg = document.getElementById("skillMsg");
-  var applied = { loc: "", skills: [], edu: [], years: [] };
+  var applied = { loc: "", skills: [], edu: [], years: [], keyword: "" };
   var selected = [];
   var allRows = [], lastTotal = null, loadedAll = false, currentQ = "", runNo = 0, openName = "";
   var bannerEl = document.getElementById("talentBanner");
@@ -614,7 +634,19 @@
     if (n <= 15) return "11-15";
     return "16+";
   }
+  function keywordWords(value) { return String(value || "").toLowerCase().match(/[a-z0-9]+/g) || []; }
+  function matchesKeyword(c, value) {
+    var need = keywordWords(value);
+    var skills = Array.isArray(c.skills) ? c.skills.map(function (s) { return textOf(typeof s === "string" ? s : s && s.name); }) : [];
+    var visible = [textOf(c.title), pastTitles(c), skills.join(" "), certList(c).join(" ")];
+    var available = new Set(keywordWords(visible.join(" ")));
+    return need.every(function (word) { return available.has(word); });
+  }
+  function filterEducation(rows) {
+    return rows.some(function (c) { return !!eduLevel(c) || certList(c).length > 0; });
+  }
   function matchRow(c) {
+    if (applied.keyword && !matchesKeyword(c, applied.keyword)) return false;
     if (applied.loc) {
       var loc = String(c.location || "").toLowerCase();
       var q = applied.loc.toLowerCase();
@@ -634,14 +666,14 @@
     if (applied.edu && applied.edu.length) {
       var level = eduLevel(c).toLowerCase();
       var hit = applied.edu.some(function (v) {
-        if (v === "certification") return level === "certification" || level === "cpa";
+        if (v === "certification") return level === "certification" || level === "cpa" || certList(c).length > 0;
         return level === String(v).toLowerCase();
       });
       if (!hit) return false;
     }
     return true;
   }
-  function realOn() { return !!(applied.loc || applied.skills.length || (applied.edu && applied.edu.length) || applied.years.length); }
+  function realOn() { return !!(applied.keyword || applied.loc || applied.skills.length || (applied.edu && applied.edu.length) || applied.years.length); }
   function textOf(value) {
     if (typeof value === "number" && isFinite(value)) return String(value);
     if (typeof value !== "string") return "";
@@ -1039,7 +1071,7 @@
     filters.querySelectorAll(".talent-pill-wrap").forEach(function (wrap) {
       var btn = wrap.querySelector("[data-panel-open]");
       var name = btn.getAttribute("data-panel-open");
-      var on = name === "location" ? !!applied.loc : (applied[name] || []).length > 0;
+      var on = name === "location" ? !!applied.loc : name === "keyword" ? !!applied.keyword : (applied[name] || []).length > 0;
       btn.classList.toggle("is-set", !!on);
     });
   }
@@ -1091,6 +1123,7 @@
     if (applyBtn && !applyBtn.disabled) {
       var which = applyBtn.getAttribute("data-apply");
       if (which === "location") applied.loc = locInput.value.trim();
+      else if (which === "keyword") applied.keyword = keywordInput.value.trim();
       else applied[which] = checkedIn(document.getElementById("panel-" + which));
       closePanels();
       paint();
@@ -1100,6 +1133,7 @@
     if (clearOne) {
       var target = clearOne.getAttribute("data-clear");
       if (target === "location") { applied.loc = ""; locInput.value = ""; }
+      else if (target === "keyword") { applied.keyword = ""; keywordInput.value = ""; }
       else if (applied[target]) {
         applied[target] = [];
         document.getElementById("panel-" + target).querySelectorAll("input").forEach(function (i) { i.checked = false; });
@@ -1115,11 +1149,20 @@
     var btn = panel.querySelector(".talent-apply");
     if (!btn) return;
     var ready = !!panel.querySelector('input[type="checkbox"]:checked') || !!(locInput && locInput.value.trim() && panel.id === "panel-location");
+    if (panel.id === "panel-keyword") ready = keywordWords(keywordInput.value).length > 0;
     btn.disabled = !ready;
   });
+  keywordInput.addEventListener("keydown", function (event) {
+    if (event.key !== "Enter" || !keywordWords(keywordInput.value).length) return;
+    event.preventDefault();
+    applied.keyword = keywordInput.value.trim();
+    closePanels();
+    paint();
+  });
   document.getElementById("clearFilters").addEventListener("click", function () {
-    applied = { loc: "", skills: [], edu: [], years: [] };
+    applied = { loc: "", skills: [], edu: [], years: [], keyword: "" };
     if (locInput) locInput.value = "";
+    keywordInput.value = "";
     filters.querySelectorAll('input[type="checkbox"]').forEach(function (b) { b.checked = false; });
     filters.querySelectorAll(".talent-apply").forEach(function (b) { b.disabled = true; });
     closePanels();
@@ -1150,8 +1193,12 @@
     countEl.textContent = "Loading candidates.";
     grid.textContent = "";
     emptyEl.hidden = true;
-    applied = { loc: "", skills: [], edu: [], years: [] };
+    applied = { loc: "", skills: [], edu: [], years: [], keyword: "" };
     selected = [];
+    eduFilter.hidden = true;
+    keywordFilter.hidden = true;
+    keywordInput.value = "";
+    closePanels();
     if (limitEl) limitEl.hidden = true;
     var rows = [], total = null;
     function next(page) {
@@ -1166,6 +1213,8 @@
         lastTotal = total;
         loadedAll = typeof total === "number" ? rows.length >= total : true;
         buildSkills();
+        eduFilter.hidden = !filterEducation(rows);
+        keywordFilter.hidden = !rows.length;
         paint();
         window.scrollTo(0, 0);
       });
