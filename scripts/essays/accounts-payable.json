@@ -1,0 +1,40 @@
+{
+  "hub": {
+    "duties": [
+      "Payables staff match invoices to purchase orders and receipts, code and route invoices for approval, run payment batches by check, ACH and card, answer vendor calls and statements, and tie the AP subledger to the general ledger at month-end. Larger teams add vendor setup and W-9 collection, 1099 reporting, travel and expense audit, and use tax review on purchases. An AP manager also owns the approval matrix, payment controls and the automation tools.",
+      "Payables jobs sit wherever invoices pile up: shared service centers in Perimeter Center, Cumberland and Alpharetta, distributors in Norcross and Duluth, hospital and physician group business offices across the metro, and growing companies in Midtown. Many AP teams work hybrid or fully remote, which widens the pool, so for remote candidates we also ask about home setup and payment security."
+    ],
+    "skills": [
+      "We ask AP candidates how many invoices they handled in a typical week, whether they worked with three-way match, which systems they used (an ERP plus tools such as Bill, Coupa, AvidXchange, Tipalti or Concur), and how they confirmed a vendor's bank change before releasing a payment. For leads and managers, we ask how they cut late payments or duplicate invoices and how they ran year-end 1099s."
+    ],
+    "software": [
+      "Payables software comes in layers: the ERP that holds the vendor master, an invoice capture or approval tool on top of it, and the bank portal or payment platform that sends the money. We ask which layer the candidate actually ran, whether they helped set up the approval rules, and how vendor bank changes were verified in that system."
+    ],
+    "hiring": [
+      "How many invoices a month, and across how many entities? Is there a team, or is this one person doing it all? Is invoice automation in place or coming? Does the job also cover receivables, expense reports or vendor setup? Specialist, lead or manager? The answers decide whether a strong processor or a process owner is the right hire.",
+      "We fill AP roles as Direct Hire, temp-to-hire or temporary placements. A temp AP specialist can clear an invoice backlog, cover a leave or carry the team through a system go-live, and we payroll temporary staff as Employer of Record. AP pay follows volume, systems and whether the role leads others. Check the 2027 Salary Guide for metro Atlanta numbers, and we confirm a range with you before outreach."
+    ],
+    "faqs": [
+      {
+        "q": "Do you place AP managers as well as specialists?",
+        "a": "Yes. We recruit AP specialists, leads, supervisors and managers, and we screen managers for controls, team size and automation projects."
+      },
+      {
+        "q": "Can a temporary AP specialist clear our invoice backlog?",
+        "a": "Yes. Tell us the volume and the system, and we place temporary AP staff for backlogs, leaves and conversions."
+      },
+      {
+        "q": "Should one person handle payables and receivables?",
+        "a": "In a small company, often yes. In larger teams the jobs split because the controls differ, and we tell you what candidates on each side expect."
+      },
+      {
+        "q": "Do you screen for payment fraud awareness?",
+        "a": "Yes. We ask how candidates verified bank detail changes and spotted fake invoices, because one bad payment can cost more than the hire."
+      },
+      {
+        "q": "How do we get an AP search started?",
+        "a": "Send the form on this page with your monthly invoice volume, your systems and whether the seat is remote, hybrid or in the office."
+      }
+    ]
+  }
+}

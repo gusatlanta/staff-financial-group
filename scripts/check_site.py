@@ -10,7 +10,7 @@ Every .html page:
   3. exactly one <h1> (noindex forwarding pages are skipped)
   4. sitemap.xml lists only pages that exist, and every page that is indexable and whose
      canonical points at itself is in sitemap.xml
-Pages and blocks written by scripts/build_positions.py and the hiring-rules panels
+Position hubs (build_role_city.py --positions), the blocks build_positions.py writes and the hiring-rules panels
 (POSITIONS_WE_PLACE_v1, HIRING_RULES_v1):
   5. meta description 120 to 158 characters
   6. copy has no em or en dashes and no raw "&" (the term FP&A is allowed)
@@ -127,13 +127,13 @@ def main() -> int:
             problems.append(f"sitemap.xml: missing {canon.group(1)}")
 
     # 5-7. new pages and blocks
-    from sf_positions import ROLES
+    from build_positions import shipping_roles
     from state_hiring_rules import NOTE, RULES
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     hub = (ROOT / "finance-recruiters.html").read_text(encoding="utf-8")
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
     checked = []
-    for role in ROLES:
+    for role in shipping_roles():
         name = f"{role['slug']}-recruiters.html"
         text = (ROOT / name).read_text(encoding="utf-8")
         checked.append((name, visible_copy(text)))

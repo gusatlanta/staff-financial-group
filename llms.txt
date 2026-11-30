@@ -23,7 +23,7 @@ Staff Financial Group is the legal employer for contract and temporary workers: 
 Every accounting and finance position Staff Financial Group places, by specialty. Linked positions have their own page; canonical URLs have no .html suffix.
 ### Finance Leadership
 - [CFO](https://www.stafffinancial.com/cfo-recruiters)
-- [VP of Finance](https://www.stafffinancial.com/cfo-recruiters)
+- [VP of Finance](https://www.stafffinancial.com/vp-of-finance-recruiters)
 - [Controller](https://www.stafffinancial.com/controller-recruiters)
 - [Assistant Controller](https://www.stafffinancial.com/controller-recruiters)
 - [Accounting Manager](https://www.stafffinancial.com/accounting-manager-recruiters)
@@ -34,19 +34,21 @@ Every accounting and finance position Staff Financial Group places, by specialty
 - [Bookkeeper](https://www.stafffinancial.com/bookkeeper-recruiters)
 ### FP&A and Treasury
 - [Financial Analyst](https://www.stafffinancial.com/financial-analyst-recruiters)
-- [FP&A Manager](https://www.stafffinancial.com/financial-analyst-recruiters)
+- [FP&A Manager](https://www.stafffinancial.com/fpa-recruiters)
+- [FP&A Analyst](https://www.stafffinancial.com/fpa-recruiters)
 - [Treasury Analyst](https://www.stafffinancial.com/treasury-analyst-recruiters)
 - [Cash Manager](https://www.stafffinancial.com/treasury-analyst-recruiters)
 ### Tax (https://www.stafffinancial.com/tax-talent.html)
 - [Tax Manager](https://www.stafffinancial.com/tax-manager-recruiters)
-- [Tax Analyst](https://www.stafffinancial.com/tax-manager-recruiters)
-- [Senior Tax Accountant](https://www.stafffinancial.com/tax-talent.html)
+- [Tax Accountant](https://www.stafffinancial.com/tax-accountant-recruiters)
+- [Tax Senior](https://www.stafffinancial.com/tax-accountant-recruiters)
+- [Tax Analyst](https://www.stafffinancial.com/tax-accountant-recruiters)
 ### Payroll, AP and AR
 - [Payroll Manager](https://www.stafffinancial.com/payroll-recruiters)
 - [Payroll Specialist](https://www.stafffinancial.com/payroll-recruiters)
-- [Accounts Payable](https://www.stafffinancial.com/accounts-payable-recruiters)
-- [Accounts Receivable](https://www.stafffinancial.com/accounts-receivable-recruiters)
-- [Billing and Collections](https://www.stafffinancial.com/accounts-receivable-recruiters)
+- Accounts Payable
+- Accounts Receivable
+- Billing and Collections
 ### Audit and Compliance
 - Internal Auditor
 - Audit Manager
