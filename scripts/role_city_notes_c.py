@@ -162,7 +162,7 @@ def register(add):
             "Direct Hire or contract, including employer-of-record when the contract is ours to payroll. The hiring state goes in the form.",
         ],
         [
-            "Count the remote flags. Do not treat the rest of the metro pool as remote just because the page says remote.",
+            "Count the remote flags. Do not treat the rest of the metro network as remote just because the page says remote.",
         ],
     )
     add(
@@ -248,7 +248,7 @@ def register(add):
             "Direct Hire, interim, or a contract project. The state you can employ the person is part of the form.",
         ],
         [
-            "Remote flags are sparse in the metro search. This page reports that count and uses the metro pool when the flag is too rare to stand alone.",
+            "Remote flags are sparse in the metro search. Ask each candidate about remote work rather than relying on the flag.",
         ],
     )
     add(

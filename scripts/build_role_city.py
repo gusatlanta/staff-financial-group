@@ -2,7 +2,10 @@
 """Build Staff Financial role x city pages and refresh live candidate cards.
 
   python3 scripts/build_role_city.py --full --no-ping
-      Write all 89 pages, forwarders, sitemap, links, and llms.txt.
+      Write all 89 pages, forwarders, sitemap, links, and llms.txt, then remove
+      the held roles' 16 pages and their links (scripts/held_roles.py), leaving 73.
+      A city page with no candidate pool of its own ships with no static cards and
+      no stats section; its live search fills the grid.
 
   python3 scripts/build_role_city.py --cards
       Rebuild only the candidate cards from the public search API.
@@ -34,6 +37,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import role_city_prose as prose
+from held_roles import is_held_slug, scrub_held_roles
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.stafffinancial.com"
@@ -956,11 +960,12 @@ def gather_api(pages, cache_path, use_cache):
             continue
         role_slug = page["role"]["slug"]
         if page["city"]["slug"] == "remote" or len(page.get("cards") or []) < 3:
-            fallback = hubs.get(role_slug) or []
-            if fallback:
-                page["cards"] = fallback
-                page["remote_label"] = page["city"]["slug"] == "remote"
-                page["used_hub_cards"] = page["city"]["slug"] != "remote"
+            # FINISH_HELD_ROLE_PAGES_v1 (Gus 11-29): no copied metro cards on a city page.
+            # The page ships with its own copy and the live search fills the grid.
+            page["cards"] = []
+            page["live_only"] = True
+            page["remote_label"] = False
+            page["used_hub_cards"] = False
     save_cache(cache_path, {"cards": cards_out, "filters": filters_out})
     return pages
 
@@ -2077,6 +2082,10 @@ def full_build(pages, label, iso):
     patch_services()
     patch_locations()
     patch_llms(pages)
+    # HELD_ROLES_v1: the audit manager and financial reporting analyst pages stay off the
+    # site. Delete them and every link, sitemap entry and llms.txt line that points at them.
+    scrub_held_roles(ROOT)
+    pages = [p for p in pages if not is_held_slug(p["slug"])]
     ensure_indexnow_key()
     worst, over, words, article_words = overlap_report(pages)
     counts = sorted(words.values())
