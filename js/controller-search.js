@@ -7,7 +7,9 @@
    The count uses the real total key. It never invents a larger number.
    SEARCH_CITY_FIRST_v1: the search needs a ZIP, so on load it uses the page's own
    data-zip and data-miles (Buckhead, Marietta...). If that comes back empty it widens
-   to metro Atlanta and says so. A ZIP the visitor enters is searched as is. */
+   to metro Atlanta and says so. A ZIP the visitor enters is searched as is.
+   SEARCH_MILES_FIX_v1: the search takes 10, 25 or 50 miles (anything else runs as 25),
+   so metro Atlanta is 50 miles and the radius menu offers only those three. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -229,18 +231,23 @@
   /* Where the search goes when this page loads: the page's own ZIP first, then metro
      Atlanta if that is empty. The 100X search needs a ZIP, so pages without one
      (remote roles, the role index) start at metro Atlanta. */
-  var METRO_STEP = { zip: "30303", miles: "40", place: "in metro Atlanta" };
+  /* The 100X search takes 10, 25 or 50 miles and reads anything else as 25
+     (MILES_CHOICES in its public_candidate_search.py), so metro Atlanta is 50. */
+  var API_MILES = ["10", "25", "50"];
+  var METRO_STEP = { zip: "30303", miles: "50", place: "in metro Atlanta" };
+
+  function apiMiles(miles) {
+    miles = cleanText(miles, 3);
+    return API_MILES.indexOf(miles) !== -1 ? miles : "25";
+  }
 
   function locationSteps(zip, miles, place) {
     zip = cleanText(zip, 10);
-    miles = cleanText(miles, 3);
+    place = cleanText(place, 80);
     var steps = [];
-    if (ZIP_PATTERN.test(zip)) {
-      steps.push({
-        zip: zip,
-        miles: /^\d{1,3}$/.test(miles) ? miles : "25",
-        place: cleanText(place, 80) || "near " + zip
-      });
+    /* A page that already says "in metro Atlanta" (the role hubs) searches metro Atlanta. */
+    if (ZIP_PATTERN.test(zip) && place !== METRO_STEP.place) {
+      steps.push({ zip: zip, miles: apiMiles(miles), place: place || "near " + zip });
     }
     var first = steps[0];
     if (!first || first.zip !== METRO_STEP.zip || Number(first.miles) < Number(METRO_STEP.miles)) {
@@ -1230,6 +1237,13 @@
     });
     syncClearTitle();
 
+    /* Built pages offer 40 and 100 miles, which the search runs as 25. Keep only real choices. */
+    if (milesInput) {
+      Array.prototype.slice.call(milesInput.options).forEach(function (option) {
+        if (API_MILES.indexOf(option.value) === -1) option.parentNode.removeChild(option);
+      });
+      milesInput.value = applied.miles;
+    }
     fillChoices(eduList, "talent-edu", DEFAULT_EDU, "");
     fillChoices(yearsList, "talent-years", DEFAULT_YEARS, "");
     updateRole();
