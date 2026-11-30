@@ -595,6 +595,24 @@
 .help-row h3 { margin: 0 0 4px; font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; color: var(--navy); }
 .help-row p { margin: 0; color: var(--text); font-size: .95rem; line-height: 1.45; }
 .help-ico { width: 36px; height: 36px; border-radius: 10px; background: var(--light); color: var(--blue); display: flex; align-items: center; justify-content: center; }
+/* SEO_CITY_ROLE_LINKS_v1: role and city chips near the bottom of the home page. */
+.near-head { text-align: center; }
+.near-head .section-label { margin-bottom: 10px; }
+.near-head h2 .near-accent { color: var(--blue); }
+.near-group { max-width: 1080px; margin: 0 auto 30px; text-align: center; }
+.near-group:last-child { margin-bottom: 0; }
+.near-group h3 { margin: 0 0 14px; font-family: var(--font-body); font-size: 1rem; font-weight: 500; color: var(--text-muted); }
+.near-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.near-chips a {
+  display: inline-block; padding: 10px 18px; border: 1px solid var(--border); border-radius: 999px;
+  background: #fff; color: var(--ink); font-size: .92rem; line-height: 1.2; text-decoration: none;
+  transition: border-color .15s, color .15s;
+}
+.near-chips a:hover, .near-chips a:focus-visible { border-color: var(--teal); color: var(--blue); }
+@media (max-width: 800px) {
+  .near-chips { gap: 8px; }
+  .near-chips a { padding: 8px 14px; font-size: .88rem; }
+}
 @media (max-width: 800px) {
   .home-hero-inner { grid-template-columns: 1fr; min-height: 0; padding-top: 36px; }
   .home-hero h1 { font-size: clamp(1.9rem, 10.5vw, 2.55rem); }
@@ -689,9 +707,9 @@
         </li>
         <li><a href="tax-talent.html">Tax Talent</a></li>
         <li class="has-mega insights-drop">
-          <a href="salary-guide.html">Hiring Insights <span class="chevron">▾</span></a>
+          <a href="/salary-guide-2027">Hiring Insights <span class="chevron">▾</span></a>
           <div class="dropdown-menu">
-            <a href="atlanta-hiring-trends.html">Atlanta Hiring Trends</a>
+            <a href="/atlanta-hiring-trends">Atlanta Hiring Trends</a>
             <a href="/salary-guide-2027">2027 Salary Guide</a>
           </div>
         </li>
@@ -730,7 +748,7 @@
     <h2>Atlanta Hiring Reports</h2>
     <div class="insight-wrap">
       <div class="insight-track" id="insightTrack">
-        <a class="insight-card" href="atlanta-hiring-trends-2026.html">
+        <a class="insight-card" href="/atlanta-hiring-trends">
           <img src="img/insight-trends.jpg" alt="">
           <h3>Demand for Accounting and Finance Talent in Atlanta</h3>
           <p>See the latest Atlanta hiring trends for accounting and finance.</p>
@@ -740,7 +758,7 @@
           <h3>2027 Salary Guide</h3>
           <p>Pay by title for accounting and finance roles.</p>
         </a>
-        <a class="insight-card" href="controller-recruiters-atlanta.html">
+        <a class="insight-card" href="/controller-recruiters-atlanta">
           <img src="img/insight-team.jpg" alt="">
           <h3>Atlanta Controller Talent</h3>
           <p>Find your next controller in metro Atlanta.</p>
@@ -818,7 +836,7 @@
           <li><a href="/hire-talent/?title=Senior%20Accountant">Senior Accountant</a></li>
           <li><a href="/hire-talent/?title=Accounts%20Payable%20Specialist">Accounts Payable Specialist</a></li>
           <li><a href="/hire-talent/?title=Payroll%20Specialist">Payroll Specialist</a></li>
-          <li><a href="/controller-recruiters-atlanta.html">Controller</a></li>
+          <li><a href="/controller-recruiters-atlanta">Controller</a></li>
           <li><a href="/hire-talent/?title=Financial%20Analyst">Financial Analyst</a></li>
         </ul>
         <a class="team-all" href="/hire-talent/">See all accounting and finance talent →</a>
@@ -885,6 +903,70 @@
   </div>
 </section>
 
+<!-- SEO_CITY_ROLE_LINKS_v1: links every live role and city page from the home page, the way
+     lawstaffgroup.net's "Legal Talent by City and Practice" block does. List only pages that are
+     in sitemap.xml. The held role and city pages (PR 38) stay out until they ship. -->
+<section class="home-band" id="by-role-and-city" style="padding-top:8px;">
+  <div class="container">
+    <div class="near-head">
+      <span class="section-label">Near You</span>
+      <h2>Accounting and Finance Talent <span class="near-accent">by Role and City</span></h2>
+    </div>
+    <div class="near-group">
+      <h3>Recruiters by role in metro Atlanta</h3>
+      <ul class="near-chips">
+        <li><a href="/staff-accountant-recruiters">Staff Accountant</a></li>
+        <li><a href="/senior-accountant-recruiters">Senior Accountant</a></li>
+        <li><a href="/accounting-manager-recruiters">Accounting Manager</a></li>
+        <li><a href="/controller-recruiters">Controller</a></li>
+        <li><a href="/cfo-recruiters">CFO</a></li>
+        <li><a href="/tax-manager-recruiters">Tax Manager</a></li>
+        <li><a href="/financial-analyst-recruiters">Financial Analyst</a></li>
+        <li><a href="/payroll-recruiters">Payroll</a></li>
+        <li><a href="/bookkeeper-recruiters">Bookkeeper</a></li>
+        <li><a href="/finance-recruiters">All Finance Roles</a></li>
+      </ul>
+    </div>
+    <div class="near-group">
+      <h3>Roles by city</h3>
+      <ul class="near-chips">
+        <li><a href="/staff-accountant-recruiters-atlanta">Atlanta Staff Accountant</a></li>
+        <li><a href="/staff-accountant-recruiters-marietta">Marietta Staff Accountant</a></li>
+        <li><a href="/senior-accountant-recruiters-atlanta">Atlanta Senior Accountant</a></li>
+        <li><a href="/senior-accountant-recruiters-alpharetta">Alpharetta Senior Accountant</a></li>
+        <li><a href="/accounting-manager-recruiters-atlanta">Atlanta Accounting Manager</a></li>
+        <li><a href="/accounting-manager-recruiters-alpharetta">Alpharetta Accounting Manager</a></li>
+        <li><a href="/accounting-manager-recruiters-marietta">Marietta Accounting Manager</a></li>
+        <li><a href="/controller-recruiters-atlanta">Atlanta Controller</a></li>
+        <li><a href="/cfo-recruiters-atlanta">Atlanta CFO</a></li>
+        <li><a href="/tax-manager-recruiters-atlanta">Atlanta Tax Manager</a></li>
+        <li><a href="/financial-analyst-recruiters-atlanta">Atlanta Financial Analyst</a></li>
+        <li><a href="/payroll-recruiters-atlanta">Atlanta Payroll</a></li>
+        <li><a href="/bookkeeper-recruiters-atlanta">Atlanta Bookkeeper</a></li>
+      </ul>
+    </div>
+    <div class="near-group">
+      <h3>Accounting recruiters in metro Atlanta</h3>
+      <ul class="near-chips">
+        <li><a href="/accounting-recruiters/">All Locations</a></li>
+        <li><a href="/accounting-recruiters/alpharetta-ga">Alpharetta</a></li>
+        <li><a href="/accounting-recruiters/buckhead-ga">Buckhead</a></li>
+        <li><a href="/accounting-recruiters/midtown-ga">Midtown</a></li>
+        <li><a href="/accounting-recruiters/sandy-springs-ga">Sandy Springs</a></li>
+        <li><a href="/accounting-recruiters/marietta-ga">Marietta</a></li>
+        <li><a href="/accounting-recruiters/cumberland-ga">Cumberland</a></li>
+        <li><a href="/accounting-recruiters/roswell-ga">Roswell</a></li>
+        <li><a href="/accounting-recruiters/johns-creek-ga">Johns Creek</a></li>
+        <li><a href="/accounting-recruiters/cumming-ga">Cumming</a></li>
+        <li><a href="/accounting-recruiters/duluth-ga">Duluth</a></li>
+        <li><a href="/accounting-recruiters/norcross-ga">Norcross</a></li>
+        <li><a href="/accounting-recruiters/athens-ga">Athens</a></li>
+        <li><a href="/accounting-recruiters/remote">Remote</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <script>
 (function () {
   var track = document.getElementById("insightTrack");
@@ -947,7 +1029,7 @@
           <li><a href="temps.html">Find Talent</a></li>
           <li><a href="candidates.html">Preview Candidate Profiles →</a></li>
           <li><a href="tax-talent.html">Tax Talent</a></li>
-          <li><a href="atlanta-hiring-trends.html">Atlanta Hiring Trends</a></li>
+          <li><a href="/atlanta-hiring-trends">Atlanta Hiring Trends</a></li>
           <li><a href="/salary-guide-2027">2027 Salary Guide</a></li>
           <li><a href="accounting-recruiters/">Locations We Serve</a></li>
           <li><a href="https://100xrecruiting.com/hiring-club/join?b=stafffinancial">Hiring Club</a></li>
