@@ -609,6 +609,18 @@ details.faq-item summary::-webkit-details-marker { display: none; }
 details.faq-item summary h3 { font-weight: 600; }
 details.faq-item p { padding-bottom: 16px; }
 
+/* HIRING_RULES_v1: the state hiring-rules panel on the U.S. metro pages (scripts/build_national_cities.py). */
+.rules-panel { margin: 6px 0 28px; padding: 22px 24px; background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.rules-panel .section-kicker { display: block; margin-bottom: 6px; }
+.rules-panel h3 { font-family: var(--font-body); font-size: 1.08rem; font-weight: 700; letter-spacing: 0; color: var(--ink); margin: 0 0 8px; }
+main.locations .section .rules-panel ul { gap: 0; margin: 0 0 12px; }
+main.locations .section .rules-panel ul li { position: relative; padding: 9px 0 9px 20px; background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
+main.locations .section .rules-panel ul li:last-child { border-bottom: 0; }
+.rules-panel ul li::before { content: ''; position: absolute; left: 3px; top: 19px; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+main.locations .section .rules-panel p.rules-note { margin: 0; font-size: .86rem; line-height: 1.6; }
+/* POSITIONS_WE_PLACE_v1: the two buttons in a position page's hero. */
+.pos-hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; }
+
 /* ── Forms ────────────────────────────────────── */
 .form-group { margin-bottom: 18px; }
 .form-group label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
@@ -679,7 +691,7 @@ textarea.form-control { resize: vertical; min-height: 110px; }
 
 /* ── Footer ───────────────────────────────────── */
 footer { background: #081a33; padding: 64px 0 30px; color: rgba(255,255,255,.6); }
-.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; margin-bottom: 44px; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 44px; } /* POSITIONS_WE_PLACE_v1: fourth column lists positions */
 .footer-brand p { font-size: .9rem; color: rgba(255,255,255,.58); line-height: 1.7; margin-top: 18px; max-width: 320px; }
 .footer-col h4 { font-family: var(--font-body); font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-light); margin-bottom: 16px; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }

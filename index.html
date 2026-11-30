@@ -629,6 +629,18 @@
   .team-titles { grid-template-columns: 1fr; }
   .t-card { flex-basis: 88%; }
 }
+/* POSITIONS_WE_PLACE_v1: the Positions We Place grid (scripts/build_positions.py). */
+.pos-lead { max-width: 760px; margin: 0 auto 30px; text-align: center; color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
+.pos-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 28px; }
+.pos-col h3 { margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-family: var(--font-body); font-size: 1.02rem; font-weight: 700; color: var(--navy); }
+.pos-col h3 a { color: inherit; text-decoration: none; }
+.pos-col h3 a:hover, .pos-col h3 a:focus-visible { color: var(--blue); }
+.pos-col ul { list-style: none; margin: 0; padding: 0; }
+.pos-col li { padding: 5px 0; font-size: .95rem; line-height: 1.4; color: var(--text-muted); }
+.pos-col li a { color: var(--ink); text-decoration: none; }
+.pos-col li a:hover, .pos-col li a:focus-visible { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .pos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .pos-grid { grid-template-columns: 1fr; gap: 22px; } }
 </style>
 </head>
 <body>
@@ -659,16 +671,16 @@
               <a href="services.html#retained" style="font-weight:600;color:var(--ink);"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg> Executive Search</a>
               <a href="services.html#rpo" style="font-weight:600;color:var(--ink);"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> RPO & Project Staffing</a>
               <a href="services.html#audience" style="font-weight:600;color:var(--ink);"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Perfect Candidate Audience</a>
-              <a href="services.html">Controller & Accounting Manager</a>
-              <a href="services.html">CFO & VP Finance</a>
-              <a href="services.html">Senior & Staff Accountant</a>
-              <a href="services.html">Financial Analyst & FP&A</a>
-              <a href="tax-talent.html">Tax Manager & Tax Analyst</a>
+              <a href="/controller-recruiters">Controller & Accounting Manager</a>
+              <a href="/cfo-recruiters">CFO & VP Finance</a>
+              <a href="/senior-accountant-recruiters">Senior & Staff Accountant</a>
+              <a href="/financial-analyst-recruiters">Financial Analyst & FP&A</a>
+              <a href="/tax-manager-recruiters">Tax Manager & Tax Analyst</a>
               <a href="services.html">Internal Audit & Compliance</a>
-              <a href="services.html">Cost Accountant</a>
-              <a href="services.html">Treasury & Cash Management</a>
-              <a href="services.html">Accounts Payable & Receivable</a>
-              <a href="services.html">Payroll Manager</a>
+              <a href="/cost-accountant-recruiters">Cost Accountant</a>
+              <a href="/treasury-analyst-recruiters">Treasury & Cash Management</a>
+              <a href="/accounts-payable-recruiters">Accounts Payable & Receivable</a>
+              <a href="/payroll-recruiters">Payroll Manager</a>
               <a class="mega-all" href="services.html">All Direct Hire Specialties →</a>
             </div>
             <div class="mega-panel" id="mega-staffing">
@@ -903,6 +915,84 @@
   </div>
 </section>
 
+<!-- POSITIONS_WE_PLACE_v1: every accounting and finance position Staff Financial places, linked to its page
+     where it has one. scripts/build_positions.py writes the grid between the POSITIONS markers. -->
+<section class="home-band" id="positions" style="padding-top:8px;">
+  <div class="container">
+    <div class="near-head">
+      <span class="section-label">Our Specialties</span>
+      <h2>Positions <span class="near-accent">We Place</span></h2>
+    </div>
+    <p class="pos-lead">Every position below is one Staff Financial Group fills for employers, as a Direct Hire, a contractor or a temp-to-hire start, from metro Atlanta offices to remote seats anywhere in the country. Open a position to read how we search for it.</p>
+    <!-- POSITIONS:START (scripts/build_positions.py writes this block) -->
+    <div class="pos-grid">
+      <div class="pos-col">
+        <h3>Finance Leadership</h3>
+        <ul>
+          <li><a href="/cfo-recruiters">CFO</a></li>
+          <li><a href="/cfo-recruiters">VP of Finance</a></li>
+          <li><a href="/controller-recruiters">Controller</a></li>
+          <li><a href="/controller-recruiters">Assistant Controller</a></li>
+          <li><a href="/accounting-manager-recruiters">Accounting Manager</a></li>
+        </ul>
+      </div>
+      <div class="pos-col">
+        <h3>Accounting</h3>
+        <ul>
+          <li><a href="/senior-accountant-recruiters">Senior Accountant</a></li>
+          <li><a href="/staff-accountant-recruiters">Staff Accountant</a></li>
+          <li><a href="/cost-accountant-recruiters">Cost Accountant</a></li>
+          <li><a href="/bookkeeper-recruiters">Bookkeeper</a></li>
+        </ul>
+      </div>
+      <div class="pos-col">
+        <h3>FP&amp;A and Treasury</h3>
+        <ul>
+          <li><a href="/financial-analyst-recruiters">Financial Analyst</a></li>
+          <li><a href="/financial-analyst-recruiters">FP&amp;A Manager</a></li>
+          <li><a href="/treasury-analyst-recruiters">Treasury Analyst</a></li>
+          <li><a href="/treasury-analyst-recruiters">Cash Manager</a></li>
+        </ul>
+      </div>
+      <div class="pos-col">
+        <h3><a href="/tax-talent.html">Tax</a></h3>
+        <ul>
+          <li><a href="/tax-manager-recruiters">Tax Manager</a></li>
+          <li><a href="/tax-manager-recruiters">Tax Analyst</a></li>
+          <li><a href="/tax-talent.html">Senior Tax Accountant</a></li>
+        </ul>
+      </div>
+      <div class="pos-col">
+        <h3>Payroll, AP and AR</h3>
+        <ul>
+          <li><a href="/payroll-recruiters">Payroll Manager</a></li>
+          <li><a href="/payroll-recruiters">Payroll Specialist</a></li>
+          <li><a href="/accounts-payable-recruiters">Accounts Payable</a></li>
+          <li><a href="/accounts-receivable-recruiters">Accounts Receivable</a></li>
+          <li><a href="/accounts-receivable-recruiters">Billing and Collections</a></li>
+        </ul>
+      </div>
+      <div class="pos-col">
+        <h3>Audit and Compliance</h3>
+        <ul>
+          <li>Internal Auditor</li>
+          <li>Audit Manager</li>
+        </ul>
+      </div>
+      <div class="pos-col">
+        <h3><a href="/temps.html">Contract and Interim</a></h3>
+        <ul>
+          <li>Interim CFO</li>
+          <li>Interim Controller</li>
+          <li>Contract Accountant</li>
+          <li>Month-End Close Support</li>
+        </ul>
+      </div>
+    </div>
+    <!-- POSITIONS:END -->
+  </div>
+</section>
+
 <!-- SEO_CITY_ROLE_LINKS_v1: links every live role and city page from the home page, the way
      lawstaffgroup.net's "Legal Talent by City and Practice" block does. List only pages that are
      in sitemap.xml. The held role and city pages (PR 38) stay out until they ship. -->
@@ -911,21 +1001,6 @@
     <div class="near-head">
       <span class="section-label">Near You</span>
       <h2>Accounting and Finance Talent <span class="near-accent">by Role and City</span></h2>
-    </div>
-    <div class="near-group">
-      <h3>Recruiters by role in metro Atlanta</h3>
-      <ul class="near-chips">
-        <li><a href="/staff-accountant-recruiters">Staff Accountant</a></li>
-        <li><a href="/senior-accountant-recruiters">Senior Accountant</a></li>
-        <li><a href="/accounting-manager-recruiters">Accounting Manager</a></li>
-        <li><a href="/controller-recruiters">Controller</a></li>
-        <li><a href="/cfo-recruiters">CFO</a></li>
-        <li><a href="/tax-manager-recruiters">Tax Manager</a></li>
-        <li><a href="/financial-analyst-recruiters">Financial Analyst</a></li>
-        <li><a href="/payroll-recruiters">Payroll</a></li>
-        <li><a href="/bookkeeper-recruiters">Bookkeeper</a></li>
-        <li><a href="/finance-recruiters">All Finance Roles</a></li>
-      </ul>
     </div>
     <div class="near-group">
       <h3>Roles by city</h3>
@@ -1073,6 +1148,21 @@
           <li><a href="https://www.northpointsearchgroup.com/">Part of NorthPoint Search Group</a></li>
         </ul>
       </div>
+      <!-- POSITIONS_FOOTER:START (scripts/build_positions.py writes this column) -->
+      <div class="footer-col">
+        <h4>Positions We Place</h4>
+        <ul>
+          <li><a href="/controller-recruiters">Controller</a></li>
+          <li><a href="/cfo-recruiters">CFO</a></li>
+          <li><a href="/senior-accountant-recruiters">Senior Accountant</a></li>
+          <li><a href="/cost-accountant-recruiters">Cost Accountant</a></li>
+          <li><a href="/treasury-analyst-recruiters">Treasury Analyst</a></li>
+          <li><a href="/accounts-payable-recruiters">Accounts Payable</a></li>
+          <li><a href="/accounts-receivable-recruiters">Accounts Receivable</a></li>
+          <li><a href="/finance-recruiters">All Positions</a></li>
+        </ul>
+      </div>
+      <!-- POSITIONS_FOOTER:END -->
       <div class="footer-col">
         <h4>Contact</h4>
         <ul>

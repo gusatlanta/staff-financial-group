@@ -19,6 +19,43 @@ We build a list of the exact people a client wants to hire. Our AI recruiting ag
 ### Employer of Record (EOR)
 Staff Financial Group is the legal employer for contract and temporary workers: payroll processing, payroll taxes (federal, state, FICA), workers compensation insurance, benefits and W-2 reporting. Clients receive one bill rate invoice. Converting a contractor to a Direct Hire employee is straightforward.
 
+## Positions We Place
+Every accounting and finance position Staff Financial Group places, by specialty. Linked positions have their own page; canonical URLs have no .html suffix.
+### Finance Leadership
+- [CFO](https://www.stafffinancial.com/cfo-recruiters)
+- [VP of Finance](https://www.stafffinancial.com/cfo-recruiters)
+- [Controller](https://www.stafffinancial.com/controller-recruiters)
+- [Assistant Controller](https://www.stafffinancial.com/controller-recruiters)
+- [Accounting Manager](https://www.stafffinancial.com/accounting-manager-recruiters)
+### Accounting
+- [Senior Accountant](https://www.stafffinancial.com/senior-accountant-recruiters)
+- [Staff Accountant](https://www.stafffinancial.com/staff-accountant-recruiters)
+- [Cost Accountant](https://www.stafffinancial.com/cost-accountant-recruiters)
+- [Bookkeeper](https://www.stafffinancial.com/bookkeeper-recruiters)
+### FP&A and Treasury
+- [Financial Analyst](https://www.stafffinancial.com/financial-analyst-recruiters)
+- [FP&A Manager](https://www.stafffinancial.com/financial-analyst-recruiters)
+- [Treasury Analyst](https://www.stafffinancial.com/treasury-analyst-recruiters)
+- [Cash Manager](https://www.stafffinancial.com/treasury-analyst-recruiters)
+### Tax (https://www.stafffinancial.com/tax-talent.html)
+- [Tax Manager](https://www.stafffinancial.com/tax-manager-recruiters)
+- [Tax Analyst](https://www.stafffinancial.com/tax-manager-recruiters)
+- [Senior Tax Accountant](https://www.stafffinancial.com/tax-talent.html)
+### Payroll, AP and AR
+- [Payroll Manager](https://www.stafffinancial.com/payroll-recruiters)
+- [Payroll Specialist](https://www.stafffinancial.com/payroll-recruiters)
+- [Accounts Payable](https://www.stafffinancial.com/accounts-payable-recruiters)
+- [Accounts Receivable](https://www.stafffinancial.com/accounts-receivable-recruiters)
+- [Billing and Collections](https://www.stafffinancial.com/accounts-receivable-recruiters)
+### Audit and Compliance
+- Internal Auditor
+- Audit Manager
+### Contract and Interim (https://www.stafffinancial.com/temps.html)
+- Interim CFO
+- Interim Controller
+- Contract Accountant
+- Month-End Close Support
+
 ## Locations
 Accounting and finance recruiting pages for each market we serve:
 - [All locations](https://www.stafffinancial.com/accounting-recruiters/)

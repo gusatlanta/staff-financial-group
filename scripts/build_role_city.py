@@ -2086,6 +2086,10 @@ def full_build(pages, label, iso):
     # site. Delete them and every link, sitemap entry and llms.txt line that points at them.
     scrub_held_roles(ROOT)
     pages = [p for p in pages if not is_held_slug(p["slug"])]
+    # POSITIONS_WE_PLACE_v1: put back the menu links, footer column and hub list that
+    # scripts/build_positions.py adds, since the pages above were rewritten from origin/main.
+    import build_positions
+    build_positions.patch_site()
     ensure_indexnow_key()
     worst, over, words, article_words = overlap_report(pages)
     counts = sorted(words.values())

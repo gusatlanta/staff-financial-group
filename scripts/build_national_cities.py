@@ -14,13 +14,23 @@ so the site stays consistent. Re-run after editing the copy below:
 
 It rewrites the 15 pages and adds any missing entries to sitemap.xml and llms.txt.
 The hub (accounting-recruiters/index.html) and the home page link list are edited by hand.
+
+HIRING_RULES_v1 (11-30): each page also gets a "Hiring Finance Staff in <state>" panel from
+scripts/state_hiring_rules.py (pay posting, pay history, credit checks, CPA licensing), labeled
+general information, not legal advice. Files are written with their own line endings and only
+when the content changes, so a rerun with no copy edits changes no files.
 """
 
 import html
 import json
 import re
+import sys
 from datetime import date
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_positions import write as write_keep_eol  # noqa: E402
+from state_hiring_rules import NOTE as RULES_NOTE, RULES as HIRING_RULES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.stafffinancial.com"
@@ -490,6 +500,21 @@ def schema(city, faqs):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
 
 
+def rules_panel(city):
+    """The state hiring-rules panel (HIRING_RULES_v1)."""
+    items = HIRING_RULES[city["slug"]]
+    lis = "\n".join(f"        <li>{esc(line)}</li>" for line in items)
+    return f"""
+    <div class="rules-panel">
+      <span class="section-kicker">Hiring Rules</span>
+      <h3>Hiring Finance Staff in {esc(city["state"])}</h3>
+      <ul>
+{lis}
+      </ul>
+      <p class="rules-note">{esc(RULES_NOTE)}</p>
+    </div>"""
+
+
 def chrome():
     text = TEMPLATE.read_text(encoding="utf-8").replace("\r\n", "\n")
     head_top = text[: text.index("  <title>")]
@@ -563,7 +588,7 @@ def render(city, head_top, nav, form, footer):
     <h2 class="section-title">Roles We Recruit for {esc(name)} Teams</h2>
     <p>{esc(city['roles'])}{services}</p>
     <h2 class="section-title">{esc(city['rules_h2'])}</h2>
-    <p>{esc(city['rules'])}</p>
+    <p>{esc(city['rules'])}</p>{rules_panel(city)}
     <h2 class="section-title">{esc(city['work_h2'])}</h2>
     <p>{esc(city['work'])}{pay}</p>
     <h2 class="section-title">How We Recruit for {esc(name)} Companies</h2>
@@ -599,7 +624,7 @@ def patch_sitemap():
         i = text.index("</url>\n", i) + len("</url>\n")
         text = text[:i] + entry + text[i:]
         added.append(city["slug"])
-    path.write_text(text, encoding="utf-8", newline="\n")
+    write_keep_eol(path, text)
     return added
 
 
@@ -615,7 +640,7 @@ def patch_llms():
     if lines:
         i = text.index(anchor) + len(anchor)
         text = text[:i] + "".join(lines) + text[i:]
-        path.write_text(text, encoding="utf-8", newline="\n")
+        write_keep_eol(path, text)
     return len(lines)
 
 
@@ -623,8 +648,8 @@ def main():
     head_top, nav, form, footer = chrome()
     for city in CITIES:
         out = DIR / f"{city['slug']}.html"
-        out.write_text(render(city, head_top, nav, form, footer), encoding="utf-8", newline="\n")
-        print("wrote", out.relative_to(ROOT))
+        if write_keep_eol(out, render(city, head_top, nav, form, footer)):
+            print("wrote", out.relative_to(ROOT))
     print("sitemap added:", patch_sitemap())
     print("llms.txt lines added:", patch_llms())
 
