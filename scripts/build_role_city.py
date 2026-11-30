@@ -1082,9 +1082,12 @@ def render_widget(page):
         f'<label><input type="radio" name="talent-years" value="{esc(val)}"{" checked" if val=="" else ""}> {esc(label)}</label>'
         for val, label in years
     )
+    # The 100X search takes 10, 25 or 50 miles and reads anything else as 25
+    # (js/controller-search.js snaps the same way).
     mile_opts = []
-    for mile in ("10", "25", "40", "50", "100"):
-        sel = " selected" if mile == miles else ""
+    shown_miles = miles if miles in ("10", "25", "50") else "25"
+    for mile in ("10", "25", "50"):
+        sel = " selected" if mile == shown_miles else ""
         mile_opts.append(f'<option value="{mile}"{sel}>{mile} miles</option>')
     loc_on = " is-set" if zip_code else ""
     if not cards:
