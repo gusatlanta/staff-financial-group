@@ -11,45 +11,41 @@ window.switchMegaTab = function (tab, btn) {
 };
 
 // FLOW_LINES_v1 (Gus 11-29, sharing a picture of thin wavy lines on deep navy: "lets add some character to our
-// websites - dont copy this - but ad someting similar", then "stafffinancial.com"): thin lines that sweep across a
-// dark band, dip into a valley where they bunch up, and climb to the top right where they fan out. They sway slowly
-// and a small light runs along two of them. Our own shape, not the picture's. Any band with a data-flow-lines
-// attribute gets them (the home page's top band for now). Calm for visitors who ask for less motion (styles.css).
+// websites - dont copy this - but ad someting similar", then "stafffinancial.com"; then "can we hav the lines going
+// up ant to the right in line with our arrow" / "or play off our arrow in our logo"): thin lines that play off the
+// arrow in our logo (img/sfg-mark.png). They sweep in low from the left and curl upward like the arrow's gray fold,
+// bunch together, then launch up and to the right at the arrow's angle (about 55 degrees). Dark blue at the start
+// into light teal toward the top right, like the arrow; the three lines on the fold's side are the logo's gray.
+// They sway slowly and a small light runs up two of them. Any band with a data-flow-lines attribute gets them
+// (the home page's top band for now). Calm for visitors who ask for less motion (styles.css).
 (function () {
   var hosts = document.querySelectorAll('[data-flow-lines]');
   if (!hosts.length) return;
   function f(v) { return v.toFixed(1); }
+  var DARK = '#1a76a7', LIGHT = '#6fc5d4', GRAY = '#83828a', GLOW = '#eafcff';
   hosts.forEach(function (host, k) {
-    var id = 'fl' + k;
-    var c1 = host.getAttribute('data-fl-c1') || '#6fc5d4';
-    var c2 = host.getAttribute('data-fl-c2') || '#2a9cc0';
-    var glow = host.getAttribute('data-fl-glow') || '#eafcff';
-    // data-flow-lines="gap": the lines pour down the gap between words on the left and a photo on the right,
-    // bunch up there, and fan out along the bottom. Plain data-flow-lines: they dip into a low valley mid-band
-    // and climb to the top right.
-    var gap = host.getAttribute('data-flow-lines') === 'gap';
-    var n = 26, lines = '';
+    var id = 'fl' + k, n = 26, lines = '';
     for (var i = 0; i < n; i++) {
-      var t = i / (n - 1), d;
-      if (gap) {
-        d = 'M' + f(180 + t * 520) + ' -60C' + f(260 + t * 480) + ' 140 ' + f(640 + t * 90) + ' 200 ' + f(690 + t * 80) + ' 330' +
-            'C' + f(740 + t * 70) + ' 460 ' + f(800 + t * 300) + ' 600 ' + f(900 + t * 640) + ' 680';
-      } else {
-        d = 'M-60 ' + f(-40 + t * 380) + 'C260 ' + f(40 + t * 380) + ' 420 ' + f(470 + t * 110) + ' 700 ' + f(480 + t * 100) +
-            'C980 ' + f(490 + t * 90) + ' 1200 ' + f(140 + t * 300) + ' 1500 ' + f(-60 + t * 420);
-      }
+      var t = i / (n - 1);
+      // low from the left, curl up through the middle, then a straight launch toward the top right
+      var d = 'M-60 ' + f(470 + t * 200) + 'C' + f(300 + t * 60) + ' ' + f(520 + t * 120) + ' ' + f(560 + t * 40) + ' ' + f(470 + t * 60) +
+              ' ' + f(650 + t * 50) + ' ' + f(330 + t * 30) + 'C' + f(740 + t * 60) + ' 190 ' + f(900 + t * 140) + ' -40 ' +
+              f(1010 + t * 180) + ' -170';
       var delay = 'animation-delay:-' + (i * 0.42).toFixed(2) + 's;';
-      lines += '<path class="fl-l" style="' + delay + 'stroke:url(#' + id + '-ln)" d="' + d + '"/>';
+      var stroke = i < 3 ? GRAY : 'url(#' + id + '-ln)';
+      lines += '<path class="fl-l' + (i < 3 ? ' fl-fold' : '') + '" style="' + delay + 'stroke:' + stroke + '" d="' + d + '"/>';
       if (i === 9 || i === 19) lines += '<path class="fl-l fl-gl" style="' + delay + 'stroke:url(#' + id + '-gl)" d="' + d + '"/>';
     }
     host.insertAdjacentHTML('afterbegin',
       '<svg class="fl" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs>' +
-      '<linearGradient id="' + id + '-ln" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="600">' +
-      '<stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient>' +
-      '<linearGradient id="' + id + '-gl" gradientUnits="userSpaceOnUse" x1="-400" y1="0" x2="0" y2="0">' +
-      '<stop offset="0" stop-color="' + glow + '" stop-opacity="0"/><stop offset=".8" stop-color="' + glow + '" stop-opacity=".95"/>' +
-      '<stop offset="1" stop-color="' + glow + '" stop-opacity="0"/>' +
-      '<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="2000 0" dur="7s" repeatCount="indefinite"/>' +
+      // colour runs along the arrow's direction: dark blue low left, light teal high right
+      '<linearGradient id="' + id + '-ln" gradientUnits="userSpaceOnUse" x1="200" y1="640" x2="1100" y2="-100">' +
+      '<stop offset="0" stop-color="' + DARK + '"/><stop offset="1" stop-color="' + LIGHT + '"/></linearGradient>' +
+      // the light: a short bright band that slides along the same direction
+      '<linearGradient id="' + id + '-gl" gradientUnits="userSpaceOnUse" x1="-660" y1="1080" x2="-420" y2="760">' +
+      '<stop offset="0" stop-color="' + GLOW + '" stop-opacity="0"/><stop offset=".8" stop-color="' + GLOW + '" stop-opacity=".95"/>' +
+      '<stop offset="1" stop-color="' + GLOW + '" stop-opacity="0"/>' +
+      '<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1056 -1408" dur="6s" repeatCount="indefinite"/>' +
       '</linearGradient></defs>' + lines + '</svg>');
   });
 })();
