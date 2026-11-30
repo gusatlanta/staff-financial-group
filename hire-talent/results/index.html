@@ -133,6 +133,11 @@
     .talent-count-band { background: var(--light); border-radius: 10px; padding: 12px 16px; margin-top: 14px; }
     .talent-count { margin: 0; font: 500 14px var(--font-body); color: var(--text); }
     .talent-count a { color: var(--blue); font-weight: 600; }
+    /* SEARCH_PROGRESS_v1: a bar while the search runs (Gus 11-29: "there should be a progress bar while it searches") */
+    .talent-progress { height: 6px; margin-top: 10px; background: #d6e6ee; border-radius: 99px; overflow: hidden; }
+    .talent-progress[hidden] { display: none; }
+    .talent-progress-bar { display: block; height: 100%; width: 0; background: var(--blue); border-radius: inherit; transition: width .2s linear; }
+    @media (prefers-reduced-motion: reduce) { .talent-progress-bar { transition: none !important; } }
     .talent-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 18px;
       background: #e7f4fa; border: 1px solid #c5e3f0; border-radius: 12px;
@@ -379,7 +384,7 @@
       <button type="button" class="talent-clear" id="clearFilters">Clear Filters</button>
     </div>
     
-    <div class="talent-count-band"><p class="talent-count" id="talentCount" aria-live="polite"></p></div>
+    <div class="talent-count-band"><p class="talent-count" id="talentCount" aria-live="polite"></p><div class="talent-progress" id="talentProgress" role="progressbar" aria-label="Searching candidates" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span class="talent-progress-bar"></span></div></div>
     <div id="talentBanner" class="talent-banner" hidden>
       <div>
         <h3 class="talent-banner-title">Let’s talk about your shortlist</h3>
@@ -469,8 +474,49 @@
   var skillMsg = document.getElementById("skillMsg");
   var applied = { loc: "", skills: [], edu: [], years: [] };
   var selected = [];
-  var allRows = [], lastTotal = null, loadedAll = false, currentQ = "", runNo = 0, openName = "";
+  var allRows = [], lastTotal = null, lastFloor = false, loadedAll = false, currentQ = "", runNo = 0, openName = "";
   var bannerEl = document.getElementById("talentBanner");
+  // SEARCH_PROGRESS_v1: the bar creeps while the first answer is on its way (a cold search can take
+  // several seconds), then steps forward with each page of 100 and fills when the cards show.
+  var progEl = document.getElementById("talentProgress");
+  var progBar = progEl ? progEl.querySelector(".talent-progress-bar") : null;
+  var progHide = 0, progTick = 0, progVal = 0;
+  function drawProgress() {
+    var v = Math.max(0, Math.min(100, Math.round(progVal)));
+    progBar.style.width = v + "%";
+    progEl.setAttribute("aria-valuenow", String(v));
+  }
+  function startProgress() {
+    if (!progEl || !progBar) return;
+    window.clearTimeout(progHide);
+    window.clearInterval(progTick);
+    progEl.hidden = false;
+    progVal = 4;
+    drawProgress();
+    // quick at first, slower as it nears 90%, so a slow first answer never looks stuck
+    progTick = window.setInterval(function () { progVal += (90 - progVal) * 0.05; drawProgress(); }, 200);
+  }
+  function stepProgress(pct) {
+    if (!progEl || !progBar || progEl.hidden) return;
+    progVal = Math.max(progVal, pct);
+    drawProgress();
+  }
+  function endProgress() {
+    if (!progEl || !progBar || progEl.hidden) return;
+    window.clearInterval(progTick);
+    progVal = 100;
+    drawProgress();
+    progHide = window.setTimeout(function () { progEl.hidden = true; progVal = 0; drawProgress(); }, 450);
+  }
+  function stopProgress() {
+    if (!progEl || !progBar) return;
+    window.clearTimeout(progHide);
+    window.clearInterval(progTick);
+    progEl.hidden = true;
+    progVal = 0;
+    drawProgress();
+  }
+  function fmtCount(n) { return Number(n).toLocaleString("en-US"); }
   var connectEl = document.getElementById("talentConnect");
   var limitEl = document.getElementById("talentLimit");
 
@@ -654,6 +700,7 @@
     else {
       allRows = [];
       lastTotal = null;
+      stopProgress();
       countEl.textContent = "Type a job title to see who is ready to interview.";
       grid.textContent = "";
       emptyEl.hidden = true;
@@ -1061,7 +1108,7 @@
     if (bannerEl) bannerEl.hidden = false;
     var total = !filtering && typeof lastTotal === "number" ? lastTotal : (filtering && loadedAll ? rows.length : null);
     countEl.textContent = typeof total === "number"
-      ? "Top " + shown.length + " of " + total + " candidates"
+      ? "Top " + shown.length + " of " + fmtCount(total) + (lastFloor && !filtering ? "+" : "") + " candidates"
       : "Top " + shown.length + " candidates";
     shown.forEach(function (c) { grid.appendChild(renderCard(c)); });
     updateConnect();
@@ -1258,7 +1305,8 @@
     var place = applied.loc;
     titleInput.value = currentQ;
     setClear();
-    countEl.textContent = "Loading candidates.";
+    countEl.textContent = "Searching our candidates…";
+    startProgress();
     grid.textContent = "";
     emptyEl.hidden = true;
     if (!keepFilters) {
@@ -1268,6 +1316,7 @@
     }
     allRows = [];
     lastTotal = null;
+    lastFloor = false;
     loadedAll = false;
     skillOpts.textContent = "";
     eduFilter.hidden = true;
@@ -1275,26 +1324,34 @@
     markPills();
     closePanels();
     if (limitEl) limitEl.hidden = true;
-    var rows = [], total = null;
+    var rows = [], total = null, floor = false;
     function next(page) {
       return loadPage(q, place, page, 0).then(function (data) {
         if (mine !== runNo) return;
         if (typeof data.total === "number") total = data.total;
+        if (page === 1) floor = !!data.total_is_floor;
         var batch = data.results || [];
         rows = rows.concat(batch);
         var pages = data.pages || 1;
-        if (page < pages && page < 8 && batch.length) return next(page + 1);
+        var want = Math.max(1, Math.min(pages, 8));
+        if (page < pages && page < 8 && batch.length) {
+          stepProgress(30 + 65 * page / want);
+          return next(page + 1);
+        }
         allRows = rows;
         lastTotal = total;
+        lastFloor = floor;
         loadedAll = typeof total === "number" ? rows.length >= total : true;
         buildSkills();
         eduFilter.hidden = !filterEducation(rows);
+        endProgress();
         paint();
         window.scrollTo(0, 0);
       });
     }
     next(1).catch(function () {
       if (mine !== runNo) return;
+      stopProgress();
       countEl.textContent = "";
       countEl.appendChild(document.createTextNode("Search is unavailable right now. Call "));
       var phoneA = document.createElement("a");
