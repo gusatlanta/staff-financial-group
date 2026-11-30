@@ -378,7 +378,7 @@
           <div class="talent-panel-head"><span>Keywords</span><button type="button" class="talent-x" data-panel-close aria-label="Close">&times;</button></div>
           <div class="talent-panel-body">
             <input class="talent-keyword" type="search" id="keywordInput" maxlength="100" aria-label="Keywords" placeholder="e.g. QuickBooks">
-            <p class="talent-keyword-help">Matches words in the candidate previews for this title, not full résumés.</p>
+            <p class="talent-keyword-help">Searches titles, skills, software, and certifications in these previews, not full résumés.</p>
           </div>
           <div class="talent-panel-foot">
             <button type="button" class="talent-panel-clear" data-clear="keyword">Clear</button>
@@ -638,7 +638,8 @@
   function matchesKeyword(c, value) {
     var need = keywordWords(value);
     var skills = Array.isArray(c.skills) ? c.skills.map(function (s) { return textOf(typeof s === "string" ? s : s && s.name); }) : [];
-    var visible = [textOf(c.title), pastTitles(c), skills.join(" "), certList(c).join(" ")];
+    var systems = Array.isArray(c.systems) ? c.systems.map(function (s) { return textOf(typeof s === "string" ? s : s && s.name); }) : [];
+    var visible = [textOf(c.title), pastTitles(c), skills.join(" "), systems.join(" "), certList(c).join(" ")];
     var available = new Set(keywordWords(visible.join(" ")));
     return need.every(function (word) { return available.has(word); });
   }
