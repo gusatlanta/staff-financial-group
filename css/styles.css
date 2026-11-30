@@ -283,6 +283,34 @@ img { max-width: 100%; display: block; }
 .hero .hero-service-line { margin: 0; font-size: .85rem; color: rgba(255,255,255,.62); letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
 .hero p { color: rgba(255,255,255,.75); max-width: 580px; margin: 0 auto; font-size: 1.05rem; }
 
+/* FLOW_LINES_v1: the thin flowing lines js/main.js draws into a dark band with data-flow-lines. They sit
+   behind the band's words, fade where the words are, sway slowly, and hold still for less motion. */
+[data-flow-lines] { position: relative; overflow: hidden; }
+[data-flow-lines] > :not(.fl) { position: relative; z-index: 1; }
+.fl {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+  animation: flIn 1.2s ease-out both;
+  -webkit-mask-image: radial-gradient(ellipse 52% 58% at 50% 46%, rgba(0,0,0,.28) 0%, rgba(0,0,0,.55) 55%, #000 100%);
+          mask-image: radial-gradient(ellipse 52% 58% at 50% 46%, rgba(0,0,0,.28) 0%, rgba(0,0,0,.55) 55%, #000 100%);
+}
+.home-hero .fl {  /* the home page's words are on the left, so the lines fade there */
+  -webkit-mask-image: radial-gradient(ellipse 27% 44% at 21% 48%, rgba(0,0,0,.2) 0%, rgba(0,0,0,.45) 60%, #000 100%);
+          mask-image: radial-gradient(ellipse 27% 44% at 21% 48%, rgba(0,0,0,.2) 0%, rgba(0,0,0,.45) 60%, #000 100%);
+}
+.fl path { fill: none; stroke-width: 1.15; vector-effect: non-scaling-stroke; }
+.fl .fl-l { opacity: .6; animation: flSway 8s ease-in-out infinite alternate; }
+.fl .fl-gl { opacity: 1; stroke-width: 2; }
+@keyframes flSway { from { transform: translateY(-9px); } to { transform: translateY(11px); } }
+@keyframes flIn { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 800px) {
+  .fl .fl-l { opacity: .45; } .fl .fl-gl { opacity: .9; }
+  .home-hero .fl {  /* phones stack the words above the photo: the lines fade over the words */
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.12) 0%, rgba(0,0,0,.12) 52%, #000 78%);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,.12) 0%, rgba(0,0,0,.12) 52%, #000 78%);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .fl, .fl .fl-l { animation: none; } .fl .fl-gl { display: none; } }
+
 .hero-search-form { margin-top: 34px; }
 .hero-search-bar {
   display: flex; background: var(--white); border-radius: 14px; padding: 6px;
