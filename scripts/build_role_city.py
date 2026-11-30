@@ -1577,6 +1577,9 @@ def load_chrome():
     ):
         nav = nav.replace(f'href="{name}"', f'href="/{name}"')
         footer = footer.replace(f'href="{name}"', f'href="/{name}"')
+    # salary-guide.html only forwards to the 2027 guide (noindex), so link the guide itself.
+    nav = nav.replace('href="/salary-guide.html"', 'href="/salary-guide-2027"')
+    footer = footer.replace('href="/salary-guide.html"', 'href="/salary-guide-2027"')
     nav = nav.replace('src="img/', 'src="/img/')
     footer = footer.replace('src="img/', 'src="/img/')
     return nav, footer
