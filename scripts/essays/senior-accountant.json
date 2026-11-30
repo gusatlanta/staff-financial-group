@@ -1,0 +1,103 @@
+{
+  "_note": "FINISH_HELD_ROLE_PAGES_v1 (Gus 11-29): FAQs for city pages that ship with only the live search. Other keys fall back to the notes and stat FAQs as before.",
+  "buckhead": {
+    "faqs": [
+      {
+        "q": "What makes a Buckhead senior accountant different?",
+        "a": "The file goes to a partner or an owner who reads it closely: property activity, a professional practice close, or a family ledger. Look for a senior who can explain a number in plain words, not only build the schedule."
+      },
+      {
+        "q": "Should parking and office days go in the offer?",
+        "a": "Yes. Buckhead offices on Peachtree and near Lenox often expect more days on site, and parking costs money. Say both up front."
+      },
+      {
+        "q": "Can a senior accountant start on contract?",
+        "a": "Yes. Contract or temp-to-hire covers a close, an audit, or a leave while you decide. Staff Financial payrolls the contract period, and you can hire the person directly later."
+      },
+      {
+        "q": "How do we see senior accountants near Buckhead?",
+        "a": "Use the search on this page. It loads live candidate previews near Buckhead, and you can widen the miles or change the title before you pick up to five for a recruiter."
+      }
+    ]
+  },
+  "marietta": {
+    "faqs": [
+      {
+        "q": "What does a Marietta senior accountant usually handle?",
+        "a": "In Cobb the work is often job-cost entries, inventory accounts, and the monthly close for a manufacturer, distributor, or contractor, then a plain explanation to the owner of why the margin moved."
+      },
+      {
+        "q": "Where do Marietta senior accountants commute from?",
+        "a": "Kennesaw, East Cobb, Acworth, Smyrna, and Powder Springs. Many would rather not drive intown every day, so a Cobb seat is a selling point."
+      },
+      {
+        "q": "Can we start a senior accountant on contract?",
+        "a": "Yes. Contract or temp-to-hire covers a close or an inventory count while you decide. Staff Financial payrolls the contract period, and you can hire the person directly later."
+      },
+      {
+        "q": "How do we see senior accountants near Marietta?",
+        "a": "Use the search on this page. It loads live candidate previews near Marietta. Change the miles, years, or skills, then pick up to five for a recruiter to follow up on."
+      }
+    ]
+  },
+  "sandy-springs": {
+    "faqs": [
+      {
+        "q": "What does a Perimeter senior accountant build?",
+        "a": "Schedules a headquarters or a hospital will consolidate: reconciliations, accruals, fixed assets, and the support behind them. They review staff work but do not publish the parent's statements."
+      },
+      {
+        "q": "Where do Sandy Springs senior accountants come from?",
+        "a": "Dunwoody, Roswell, Brookhaven, Johns Creek, and intown riders on the MARTA Red Line. Name the building, because the I-285 and GA-400 interchange decides who will make the drive."
+      },
+      {
+        "q": "Can we start a senior accountant on contract?",
+        "a": "Yes. Contract or temp-to-hire covers an audit, a system change, or a leave while you decide. Staff Financial payrolls the contract period, and you can hire the person directly later."
+      },
+      {
+        "q": "How do we see senior accountants near Sandy Springs?",
+        "a": "Use the search on this page. It loads live candidate previews near Sandy Springs, and you can narrow by years or skills before you pick up to five for a recruiter."
+      }
+    ]
+  },
+  "johns-creek": {
+    "faqs": [
+      {
+        "q": "What does a Johns Creek senior accountant handle?",
+        "a": "Reconciliations, accruals, and the monthly close for technology, life sciences, and healthcare companies near Medlock Bridge, often with revenue or inventory schedules a controller relies on."
+      },
+      {
+        "q": "Where do Johns Creek senior accountants commute from?",
+        "a": "Duluth, Suwanee, Alpharetta, Cumming, and Roswell. A local seat lets you hire people who would turn down a daily drive to Perimeter or Midtown."
+      },
+      {
+        "q": "Can we start a senior accountant on contract?",
+        "a": "Yes. Contract or temp-to-hire covers a close, an audit, or a leave while you decide. Staff Financial payrolls the contract period, and you can hire the person directly later."
+      },
+      {
+        "q": "How do we see senior accountants near Johns Creek?",
+        "a": "Use the search on this page. It loads live candidate previews near Johns Creek, and you can narrow by years or skills before you pick up to five for a recruiter."
+      }
+    ]
+  },
+  "remote": {
+    "faqs": [
+      {
+        "q": "Can a senior accountant work fully remote?",
+        "a": "Yes, when reviews, reconciliations, and the close checklist all live in shared systems. Few profiles set the remote flag, so ask about remote work on the first call."
+      },
+      {
+        "q": "Do we have to hire in Georgia for a remote senior accountant?",
+        "a": "No. Direct Hire works in any state. For contract roles we payroll as Employer of Record in the states we support, and we confirm the state at the start of the search."
+      },
+      {
+        "q": "What should a remote senior accountant job note say?",
+        "a": "The close calendar, the review meetings, the hours they must be online, and whether any travel to the office is expected. Say it up front so the right people apply."
+      },
+      {
+        "q": "How do we see remote senior accountant candidates?",
+        "a": "Use the search on this page. Leave the ZIP blank to see candidates in every location, then pick up to five for a recruiter to confirm who will work remote."
+      }
+    ]
+  }
+}

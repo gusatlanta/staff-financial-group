@@ -335,6 +335,14 @@ def attach(page, store):
     page["remote_label"] = mode == "remote"
     page["used_hub_cards"] = mode == "metro" and city_slug not in ("hub",)
     page["sample_note"] = sample_note(page)
+    if kind == "city" and mode == "metro":
+        # FINISH_HELD_ROLE_PAGES_v1 (Gus 11-29): no profile of its own for this city, so no
+        # copied metro cards and no stats section. The live search fills the grid.
+        page["cards"] = []
+        page["live_only"] = True
+        page["used_hub_cards"] = False
+        page["remote_label"] = False
+        page["sample_note"] = None
 
 
 _CACHE = {}
@@ -740,8 +748,9 @@ def article_parts(page):
     if more:
         sections.append("<h2>How a search starts</h2>")
         sections.append(paragraphs_html(more))
-    sections.append("<h2>What the public search shows</h2>")
-    sections.append(paragraphs_html(data_paragraphs(page)))
+    if not page.get("live_only"):
+        sections.append("<h2>What the public search shows</h2>")
+        sections.append(paragraphs_html(data_paragraphs(page)))
     sections.append("<h2>Related pages</h2>")
     # related_html needs the tables from the builder; notes wrapper receives them via page attrs
     sections.append(page.get("_related_html") or "")
@@ -866,6 +875,11 @@ def hero_lead(page):
             "The figures under the search are counts from the public metro candidate list. " + proof
         )
     place = "remote roles" if page["city"]["slug"] == "remote" else page["city"]["name"]
+    if page.get("live_only"):
+        return (
+            f"Staff Financial Group recruits {page['role']['plural']} for {place}. "
+            "The search below shows live candidate previews, and names stay off the page. " + proof
+        )
     return (
         f"Staff Financial Group recruits {page['role']['plural']} for {place}. "
         "Profile counts below are from the public search, and names stay off the page. " + proof

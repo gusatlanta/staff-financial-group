@@ -34,7 +34,7 @@ def register(add):
     ])
     add("cfo", "remote", [
         "A remote CFO search has to say the overlap. Eastern time for a board call is the usual line. A 7 a.m. Pacific standing meeting is a different line, and most metro profiles will not take it. The model has to live in a file the controller can open. We do not recruit a national bench and then call it Atlanta.",
-        "The public remote flag is rare. If this page is showing the metro pool, that is because the flag was too thin, and the note should still say you will accept someone who lives in the metro and works from a house. Direct Hire means your employee. Interim and contract can be employer-of-record. The state you can hire in is mandatory in the form.",
+        "The public remote flag is rare. Your job note should still say you will accept someone who lives in the metro and works from a house. Direct Hire means your employee. Interim and contract can be employer-of-record. The state you can hire in is mandatory in the form.",
         "No rate is published. Salary on the public profile was blank. Send the base, the cadence of the forecast, and who else will be on the call.",
     ])
     add("cfo", "hub", [
@@ -54,7 +54,7 @@ def register(add):
     ])
     add("financial-analyst", "marietta", [
         "Cobb analyst searches need a plain variance. Job cost, a crew, a truck, a material spike. The owner on Barrett or along I-75 will not read a 40-tab model. Say that the audience is the owner. A candidate who has only presented to a software board is a mismatch we can see from the note.",
-        "The city slice in the public data is thin, so the preview is the metro pool and the page says so. Direct Hire if planning should be a job. Contract if you need one budget. No rate on the site. The base you can offer goes in the form, with the plant or the office address.",
+        "Few profiles list Marietta itself, so the search below looks within driving distance of it. Direct Hire if planning should be a job. Contract if you need one budget. No rate on the site. The base you can offer goes in the form, with the plant or the office address.",
         "Kennesaw and East Cobb will drive I-75. They will not assume a downtown meeting. If the monthly review is intown, write that in the first paragraph of the note.",
     ])
     add("financial-analyst", "sandy-springs", [
@@ -69,12 +69,12 @@ def register(add):
     ])
     add("financial-analyst", "johns-creek", [
         "Johns Creek analyst searches are scope searches. On a thin team this person may also build the board deck. Say so. If you want only a model and someone else presents, say that too. Candidates from Cumming and Suwanee are protecting a short drive. A daily Perimeter standup will empty the funnel.",
-        "If the public location line never says Johns Creek, the page shows the metro pool and explains why. That is not a claim that nobody in Johns Creek can do the work. It is a claim about the location string. Direct Hire adds the seat. Contract covers a budget season.",
+        "Few profiles list Johns Creek itself, so the search below looks within driving distance of it. That is not a claim that nobody in Johns Creek can do the work. It is a claim about the location string. Direct Hire adds the seat. Contract covers a budget season.",
         "Put the base in the form, not on the website. Put the headcount of the finance team in the form as well. A one-person department and a six-person department should not share a req.",
     ])
     add("financial-analyst", "remote", [
         "Remote analyst work is the model, the monthly call, and a variance note someone else can open. Say the time zone. Eastern overlap is normal. A standing call at an odd hour is not, and it belongs in the note. The ledger still belongs to someone who closes. This seat reads it.",
-        "A blank remote flag is not a yes. If the page is using the metro pool, it is because too few profiles set the flag. You can still hire a metro person to work from a house. Write that as the plan. Direct Hire or contract. The state you can employ them in is required.",
+        "A blank remote flag is not a yes. Too few profiles set the flag to rely on it. You can still hire a metro person to work from a house. Write that as the plan. Direct Hire or contract. The state you can employ them in is required.",
         "No pay is published. No national roster is implied. Send the cadence, the file, and the base.",
     ])
     add("financial-analyst", "hub", [
@@ -114,7 +114,7 @@ def register(add):
     ])
     add("bookkeeper", "remote", [
         "Remote bookkeeping still has a weekly bank match. The file has to be something a CPA can open without a tour. Say the day the feed must be clean. Eastern time is assumed unless you write another overlap.",
-        "A missing remote flag is not a decision. This page says how many profiles set it and uses the metro pool when that number is too small. You can still hire a metro bookkeeper to work from a house. Write that plan. Direct Hire or contract. The employment state is required.",
+        "A missing remote flag is not a decision. Few profiles set it, so ask about remote work on the first call. You can still hire a metro bookkeeper to work from a house. Write that plan. Direct Hire or contract. The employment state is required.",
         "No pay is published. Send the ledger name, the weekly deadline, and the base.",
     ])
     add("bookkeeper", "hub", [
@@ -154,7 +154,7 @@ def register(add):
     ])
     add("senior-accountant", "remote", [
         "Remote seniors still review and still build schedules other people can open. The close call is on Eastern time unless you write a different overlap. Workpapers in a private inbox are not a system.",
-        "The remote flag is uncommon. The page counts it and uses the metro pool when the flag is too thin to describe a bench. You may still hire someone in the metro to work from a house. Say that. Direct Hire or contract. Employment state required.",
+        "The remote flag is uncommon. Too few profiles set it to describe a bench. You may still hire someone in the metro to work from a house. Say that. Direct Hire or contract. Employment state required.",
         "No pay is published. Send the entities, the close day, and the base.",
     ])
     add("senior-accountant", "hub", [
