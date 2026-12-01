@@ -410,6 +410,7 @@
 </div>
 
 <script src="/js/main.js"></script>
+<script src="/js/hire-results-state.js"></script>
 <script>
 (function () {
   var FULL = "https://100xrecruiting.com/api/public/full-search";
@@ -614,6 +615,7 @@
         if (r.status >= 500 || r.status === 429) throw new Error("busy");
         if (!r.ok) throw new Error("http");
         return r.json().then(function (data) {
+          if (data && data.warming === true) return data;
           if (!data || data.ok !== true || !Array.isArray(data.results)) throw new Error("bad");
           return data;
         });
@@ -656,6 +658,7 @@
     });
   }
   function render(data) {
+    if (data && data.warming === true) return;
     var rows = data.results || [];
     var facets = data.facets || {};
     fillGroup("location", "locOpts", facets.location);
@@ -746,20 +749,32 @@
   }
   function run(q) {
     var mine = ++runNo;
+    var started = Date.now();
     currentQ = q || "";
     titleInput.value = currentQ;
     setClear();
-    countEl.textContent = "Loading candidates.";
-    grid.textContent = "";
-    emptyEl.hidden = true;
     if (limitEl) limitEl.hidden = true;
-    fetchJson(queryUrl(), 3).then(function (data) {
+    function once() {
       if (mine !== runNo) return;
-      render(data);
-    }).catch(function () {
-      if (mine !== runNo) return;
-      showBusy();
-    });
+      countEl.textContent = "Loading candidates…";
+      grid.textContent = "";
+      emptyEl.hidden = true;
+      fetchJson(queryUrl(), 3).then(function (data) {
+        if (mine !== runNo) return;
+        var step = HireResults.outcome(data, Date.now() - started);
+        if (step === "loading") {
+          countEl.textContent = "Loading candidates…";
+          window.setTimeout(once, HireResults.WARM_EVERY_MS);
+          return;
+        }
+        if (step === "busy") { showBusy(); return; }
+        render(data);
+      }).catch(function () {
+        if (mine !== runNo) return;
+        showBusy();
+      });
+    }
+    once();
   }
   function closePanels() {
     openName = "";
