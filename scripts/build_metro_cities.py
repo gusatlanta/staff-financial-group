@@ -434,7 +434,7 @@ def url(a):
 
 
 def title(a):
-    return f"Accounting Recruiters in {a['place']} | Staff Financial"
+    return f"Accounting Recruiters in {a['place']} | Staff Financial Group"
 
 
 def meta(a):
