@@ -600,7 +600,10 @@ def h1_for(kind, role, city):
 
 
 def fit_title(core):
-    brand = " | Staff Financial"
+    # SFG_FULL_NAME_v1 (Gus 12-04: the site says "Staff Financial Group" everywhere). The brand used to be
+    # " | Staff Financial" within 60 characters. The same pages keep it now, as the full name: the limit for a
+    # branded title grows by the 6 characters " Group" adds, so no page gains or loses the brand.
+    brand = " | Staff Financial Group"
     options = [
         core + brand,
         core,
@@ -609,9 +612,9 @@ def fit_title(core):
         core.replace("Financial Reporting Analyst", "Reporting Analyst").replace(", GA", ""),
         core.replace("Financial Reporting Analyst", "Reporting Analyst").replace(" Recruiters in ", ", ").replace(", GA", ""),
     ]
-    for item in options:
+    for i, item in enumerate(options):
         item = " ".join(item.split())
-        if item and len(item) <= 60:
+        if item and len(item) <= (66 if i == 0 else 60):
             return item
     raise SystemExit(f"title too long ({len(core)}): {core}")
 

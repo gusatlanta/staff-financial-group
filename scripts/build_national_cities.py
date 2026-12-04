@@ -418,7 +418,7 @@ def url(city):
 
 
 def title(city):
-    return f"Accounting Recruiters in {city['place']} | Staff Financial"
+    return f"Accounting Recruiters in {city['place']} | Staff Financial Group"
 
 
 def meta(city):
