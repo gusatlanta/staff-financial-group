@@ -313,6 +313,11 @@ ROLES = [
         "blurb": "budget, forecast, and variance work",
     },
 ]
+# POSITIONS_WE_PLACE_v1 (Gus 11-30): one live-card hub per added position, no city pages.
+# The roles, and the reason for each, are in scripts/sf_positions.py; the copy is in scripts/essays.
+from sf_positions import AREA_NAMES, POSITION_ROLES  # noqa: E402
+
+ROLES = ROLES + [dict(role, hub_only=True) for role in POSITION_ROLES]
 ROLE_BY = {r["slug"]: r for r in ROLES}
 CITY_BY = {c["slug"]: c for c in CITIES}
 
@@ -632,6 +637,10 @@ def title_for(kind, role, city):
 def meta_for(kind, role, city):
     if kind == "index":
         text = "Finance recruiters by role for metro Atlanta. Counts come from the public candidate search. Direct Hire, contract, and interim."
+    elif kind == "hub" and role.get("hub_only"):
+        text = role["desc"]
+        if not 120 <= len(text) <= 158:
+            raise SystemExit(f"{role['slug']}: meta is {len(text)} characters, want 120 to 158")
     elif kind == "hub":
         text = f"{role['name']} recruiters for metro Atlanta. Direct Hire, contract, and interim. Counts are from the public search."
     elif city["slug"] == "remote":
@@ -659,6 +668,8 @@ def all_pages():
     pages = [{"kind": "index", "role": None, "city": None}]
     for role in ROLES:
         pages.append({"kind": "hub", "role": role, "city": None})
+        if role.get("hub_only"):
+            continue
         for city in CITIES:
             pages.append({"kind": "city", "role": role, "city": city})
     for p in pages:
@@ -667,9 +678,21 @@ def all_pages():
         p["title"] = title_for(p["kind"], p["role"], p["city"])
         p["meta"] = meta_for(p["kind"], p["role"], p["city"])
         p["canonical"] = f"{SITE}/{p['slug']}"
-    if len(pages) != 89:
-        raise SystemExit(f"expected 89 pages, got {len(pages)}")
+    expected = 1 + sum(1 if r.get("hub_only") else 1 + len(CITIES) for r in ROLES)
+    if len(pages) != expected:
+        raise SystemExit(f"expected {expected} pages, got {len(pages)}")
     return pages
+
+
+def is_position_page(page):
+    """POSITIONS_WE_PLACE_v1: a hub-only position page (live search, no city pages)."""
+    return bool(page.get("role") and page["role"].get("hub_only"))
+
+
+def make_live_only(page):
+    """No baked-in cards, no counts: js/controller-search.js fills the grid on load."""
+    page.update(cards=[], skills=[], facts=None, live_only=True, sample_note=None,
+                remote_label=False, used_hub_cards=False)
 
 
 def fetch_json(url):
@@ -1248,7 +1271,22 @@ def link_sentence(href, text):
 
 
 def related_html(page):
+    if is_position_page(page):
+        return position_related_html(page["role"])
     return prose.related_html(page, CITY_BY, ROLE_BY, NEARBY, LOC_PAGE)
+
+
+def position_related_html(role):
+    """Related roles and area pages for a hub-only position page (it has no city pages)."""
+    items = [link_sentence(f"/{slug}-recruiters", f"{ROLE_BY[slug]['name']} recruiters") for slug in role["related"]]
+    for slug in role["areas"]:
+        href = f"/accounting-recruiters/{slug}"
+        label = "Accounting recruiters for remote roles" if slug == "remote" else f"Accounting recruiters in {AREA_NAMES[slug]}"
+        items.append(link_sentence(href, label))
+    items.append(link_sentence("/accounting-recruiters/", "All locations we serve"))
+    items.append(link_sentence("/salary-guide-2027", "2027 Salary Guide"))
+    items.append(link_sentence("/#positions", "Every position we place"))
+    return '<ul class="role-links">' + "".join(items) + "</ul>"
 
 
 def _related_html_unused(page):
@@ -1520,6 +1558,17 @@ def schema_html(page, faqs):
                     "acceptedAnswer": {"@type": "Answer", "text": " ".join(a)},
                 }
                 for q, a in faqs
+            ],
+        })
+    if is_position_page(page):
+        related = [(ROLE_BY[slug]["name"] + " recruiters", f"{SITE}/{slug}-recruiters") for slug in page["role"]["related"]]
+        graph.append({
+            "@type": "ItemList",
+            "@id": url + "#related",
+            "name": "Related positions",
+            "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": name, "url": link}
+                for i, (name, link) in enumerate(related, 1)
             ],
         })
     if page["kind"] == "city" and page["role"]["slug"] == "controller" and page["city"]["slug"] == "atlanta":
@@ -1973,6 +2022,8 @@ def patch_llms(pages):
     block.append(f"- [Accounting and finance recruiters by role]({SITE}/finance-recruiters)")
     for role in ROLES:
         block.append(f"- [{role['name']} recruiters]({SITE}/{role['slug']}-recruiters)")
+        if role.get("hub_only"):
+            continue
         for city in CITIES:
             place = "remote roles" if city["slug"] == "remote" else city["name"]
             block.append(
@@ -2092,6 +2143,10 @@ def full_build(pages, label, iso):
     # site. Delete them and every link, sitemap entry and llms.txt line that points at them.
     scrub_held_roles(ROOT)
     pages = [p for p in pages if not is_held_slug(p["slug"])]
+    # POSITIONS_WE_PLACE_v1: put back the menu links, footer column and hub list that
+    # scripts/build_positions.py adds, since the pages above were rewritten from origin/main.
+    import build_positions
+    build_positions.patch_site()
     ensure_indexnow_key()
     worst, over, words, article_words = overlap_report(pages)
     counts = sorted(words.values())
@@ -2113,6 +2168,41 @@ def full_build(pages, label, iso):
         raise SystemExit(1)
 
 
+def positions_build(pages, label, iso):
+    """--positions: write only the hub-only position pages, then the links to them.
+
+    POSITIONS_WE_PLACE_v1. No API calls and no other role page is rewritten. Held roles
+    (scripts/held_roles.py) are skipped. A page keeps its "Updated" date while its content
+    is unchanged, and files are written only when they change, so a rerun changes no files.
+    """
+    import build_positions
+    from held_roles import scrub_html
+
+    nav, footer = load_chrome()
+    written = []
+    for page in pages:
+        if not is_position_page(page) or is_held_slug(page["slug"]):
+            continue
+        path = ROOT / f"{page['slug']}.html"
+        old = path.read_text(encoding="utf-8") if path.exists() else None
+        label_i, iso_i = label, iso
+        if old:
+            m = re.search(r'data-updated="(\d{4}-\d\d-\d\d)">Updated ([^<]+)<', old)
+            if m:
+                iso_i, label_i = m.group(1), m.group(2)
+        doc = render_page(page, nav, footer, label_i, iso_i)
+        doc = scrub_html(build_positions.patch_footer(build_positions.patch_menu(doc)))
+        if old is not None and old != doc and (label_i, iso_i) != (label, iso):
+            # The content changed, so the page gets today's date.
+            doc = UPDATED_RE.sub(f'<p class="role-updated" data-updated="{iso}">Updated {label}</p>', doc, count=1)
+        if doc != old:
+            path.write_text(doc, encoding="utf-8")
+            written.append(page["slug"])
+    print("position pages written:", written or "none")
+    scrub_held_roles(ROOT)
+    build_positions.main()
+
+
 def today():
     now = datetime.now(ZoneInfo("America/New_York"))
     label = now.strftime("%B") + f" {now.day}, " + now.strftime("%Y")
@@ -2129,11 +2219,22 @@ def main():
     parser.add_argument("--skip-fetch", action="store_true")
     parser.add_argument("--use-cache", action="store_true")
     parser.add_argument("--cache", default="/tmp/sfg-role-city-cache.json")
+    parser.add_argument("--positions", action="store_true",
+                        help="Write only the hub-only position pages (POSITIONS_WE_PLACE_v1). No API calls.")
     args = parser.parse_args()
-    if not args.full and not args.cards:
-        args.cards = True
     pages = all_pages()
     label, iso = today()
+    # POSITIONS_WE_PLACE_v1: position hubs are always live search only; they never fetch or count.
+    for page in pages:
+        if is_position_page(page):
+            make_live_only(page)
+    if args.positions:
+        positions_build(pages, label, iso)
+        return
+    if not args.full and not args.cards:
+        args.cards = True
+    position_pages = [p for p in pages if is_position_page(p)]
+    pages = [p for p in pages if not is_position_page(p)]
     import role_city_facts as facts
 
     if facts.CACHE.exists():
@@ -2151,7 +2252,7 @@ def main():
     else:
         gather_api(pages, args.cache, args.use_cache)
     if args.full:
-        full_build(pages, label, iso)
+        full_build(pages + position_pages, label, iso)
         return
     refresh_cards(pages, label, iso, ping=args.ping_after_deploy)
 

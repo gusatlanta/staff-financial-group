@@ -864,6 +864,9 @@ def hero_lead(page):
     proof = prose.PROOF
     if page["kind"] == "index":
         return "Counts on this directory come from the public metro Atlanta candidate search. " + proof
+    if page["kind"] == "hub" and page["role"].get("hub_only"):
+        # POSITIONS_WE_PLACE_v1: position hubs have no city pages and no counts.
+        return page["role"]["lead"] + " " + proof
     if page["kind"] == "hub":
         return (
             f"This hub is the metro Atlanta search for {page['role']['plural']}. "

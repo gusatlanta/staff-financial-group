@@ -1,0 +1,40 @@
+{
+  "hub": {
+    "duties": [
+      "A cost accountant keeps product cost right. That means maintaining standard costs, bills of material and routings in the ERP, rolling standards forward each year, booking and explaining purchase price, labor and overhead variances, valuing inventory at month-end, and leading physical counts and cycle count reconciliations. In many plants the same person prepares capital requests, tracks scrap and yield, and answers the question owners eventually ask: which products actually make money.",
+      "Cost accounting seats cluster where goods are made and shipped: plants and distribution centers in Gwinnett and up I-85 toward Gainesville and Jackson County, flooring and textile mills along I-75 toward Dalton, poultry and food processors around Gainesville, and industrial parks near the airport and in Henry and Douglas counties. Many candidates will pick a plant near home over a bigger title across the metro, so we check the commute first."
+    ],
+    "skills": [
+      "We ask which costing method the candidate ran (standard, actual, job or process), which ERP held the bills of material (SAP, Oracle, Epicor, Infor, Microsoft Dynamics, NetSuite or another) and how often they were out on the floor. We ask them to walk through the largest variance they had to explain and what the plant changed afterward. For food, chemical and packaging plants, we also ask about yield, by-products and lot tracking."
+    ],
+    "software": [
+      "The ERP is the center of a cost accountant's day, because standards, bills of material and routings live there. We note which system each candidate kept costs in, whether they ran the annual standard cost roll in it themselves, and whether they have been through a conversion. Excel carries the variance analysis and margin reporting, and some plants add a separate inventory or shop floor system the candidate will need to reconcile."
+    ],
+    "hiring": [
+      "One plant or several? Does the seat sit at the plant and report to a plant controller, or at headquarters? Are the standards sound, or does this hire need to rebuild them? Is a system change coming? Is it an individual seat or a cost accounting manager with a team? The answers tell us whether to recruit only from your industry or from any shop with strong costing.",
+      "Most cost accountant searches are Direct Hire. When a plant needs help through a physical inventory, a standard cost update or an ERP cutover, we place a contract cost accountant and act as Employer of Record. Pay turns on the plant, the system and the scope, and we settle a range with you before anyone is called; the 2027 Salary Guide lists metro Atlanta accounting pay by title."
+    ],
+    "faqs": [
+      {
+        "q": "Do cost accountants need manufacturing experience?",
+        "a": "For most plants, yes. Costing in a services company is mostly allocations, while a plant needs someone who understands routings, scrap and inventory. We open the search to distribution or process industries when the costing work matches yours."
+      },
+      {
+        "q": "Can you find a cost accountant who knows our ERP?",
+        "a": "Often. We ask about the system in the first screen and tell you which candidates used it for costing, not only for entering invoices."
+      },
+      {
+        "q": "How is a cost accountant different from a plant controller?",
+        "a": "A cost accountant builds and explains product cost. A plant controller owns the plant's full profit and loss, the close and usually a team. We help you work out which of the two the opening calls for."
+      },
+      {
+        "q": "Can you place a contract cost accountant for a physical inventory?",
+        "a": "Yes. We place contract cost accountants for counts, standard cost updates and system conversions, and they work on our payroll as Employer of Record."
+      },
+      {
+        "q": "How do I open a cost accountant search?",
+        "a": "Fill in the Get Started form below with the plant location, the ERP and when you need someone. A recruiter follows up to set the search."
+      }
+    ]
+  }
+}

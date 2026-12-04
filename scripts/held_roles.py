@@ -15,7 +15,10 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-HELD_ROLES = ("audit-manager", "financial-reporting-analyst")
+HELD_ROLES = ("audit-manager", "financial-reporting-analyst", "accounts-payable", "accounts-receivable")
+# POSITIONS_WE_PLACE_v1 (Gus 11-30, "Real pools only"): the accounts payable and accounts
+# receivable hubs are written (scripts/sf_positions.py, scripts/essays) but held until their
+# public candidate pools grow; near Atlanta the AP search returned 2 to 5 profiles.
 
 _HELD = "(?:" + "|".join(re.escape(r) for r in HELD_ROLES) + ")"
 _HREF = r'href="/' + _HELD + r'-recruiters(?:-[a-z-]+)?"'

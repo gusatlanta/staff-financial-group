@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_national_cities import chrome, esc  # noqa: E402
+from build_positions import write as write_keep_eol  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.stafffinancial.com"
@@ -697,7 +698,7 @@ def main():
     for a in AREAS:
         assert all(s in BY_SLUG or s in EXISTING for s in a["nearby"]), a["slug"]
         out = DIR / f"{a['slug']}.html"
-        out.write_text(render(a, head_top, nav, form, footer), encoding="utf-8", newline="\n")
+        write_keep_eol(out, render(a, head_top, nav, form, footer))  # POSITIONS_WE_PLACE_v1: keep line endings
         print("wrote", out.relative_to(ROOT))
     print("sitemap entries added:", patch_sitemap())
     print("llms.txt lines added:", patch_llms())
