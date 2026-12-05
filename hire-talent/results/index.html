@@ -850,7 +850,9 @@
     wrap.className = "talent-title-wrap";
     var mark = document.createElement("img");
     mark.className = "talent-mark";
-    mark.src = /^https:\/\/([a-z0-9-]+\.)?(100xrecruiting\.com|stafffinancial\.com)\//i.test(c.logo || "") ? c.logo : "/img/sfg-mark.png";
+    // The search's logo is the full 589x176 wordmark, an unreadable sliver in this 22x26 slot.
+    // Use the site's arrow mark, as main's cards do.
+    mark.src = "/img/sfg-mark.png";
     mark.alt = "Staff Financial Group";
     mark.width = 22;
     mark.height = 26;
