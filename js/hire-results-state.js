@@ -18,9 +18,23 @@
     return "results";
   }
 
+  /* What a failed HTTP answer means.
+     "off": 404. The 100X switch is off ({"ok":false,"error":"off"}) or the route is missing.
+     "busy": 429. The search allows 30 calls per visitor per 10 minutes, so asking again now
+     only uses more of them.
+     "retry": no answer, or a 5xx. Worth asking again.
+     "error": any other refusal, such as 400. Asking again gets the same answer. */
+  function failure(status) {
+    if (status === 404) return "off";
+    if (status === 429) return "busy";
+    if (!status || status >= 500) return "retry";
+    return "error";
+  }
+
   return {
     WARM_EVERY_MS: WARM_EVERY_MS,
     WARM_LIMIT_MS: WARM_LIMIT_MS,
-    outcome: outcome
+    outcome: outcome,
+    failure: failure
   };
 });

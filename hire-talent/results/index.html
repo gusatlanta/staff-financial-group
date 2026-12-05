@@ -724,6 +724,8 @@
   }
   function go(q) {
     q = String(q || "").trim();
+    // The search answers 400 to a title under 2 characters, so treat one like an empty box.
+    if (q.length < 2) q = "";
     var next = new URLSearchParams(location.search);
     if (q) next.set("title", q);
     else next.delete("title");
@@ -755,6 +757,26 @@
     emptyEl.hidden = true;
     if (bannerEl) bannerEl.hidden = true;
   }
+  // The 100X switch is off (404) or the search refused the call. Trying again will not help,
+  // so give the phone numbers instead of a Try again button.
+  function showUnavailable() {
+    stopProgress();
+    countEl.textContent = "";
+    countEl.appendChild(document.createTextNode("Search is unavailable right now. Call "));
+    var phoneA = document.createElement("a");
+    phoneA.href = "tel:+16787775627";
+    phoneA.textContent = "678-777-5627";
+    countEl.appendChild(phoneA);
+    countEl.appendChild(document.createTextNode(" or "));
+    var phoneB = document.createElement("a");
+    phoneB.href = "tel:+14042500790";
+    phoneB.textContent = "404-250-0790";
+    countEl.appendChild(phoneB);
+    countEl.appendChild(document.createTextNode("."));
+    grid.textContent = "";
+    emptyEl.hidden = true;
+    if (bannerEl) bannerEl.hidden = true;
+  }
   function wait(ms) {
     return new Promise(function (resolve) { setTimeout(resolve, ms); });
   }
@@ -764,8 +786,11 @@
     return fetch(url, { headers: { Accept: "application/json" }, signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) {
         window.clearTimeout(timer);
-        if (r.status >= 500 || r.status === 429) throw new Error("busy");
-        if (!r.ok) throw new Error("http");
+        if (!r.ok) {
+          var refused = new Error("http " + r.status);
+          refused.kind = HireResults.failure(r.status);
+          throw refused;
+        }
         return r.json().then(function (data) {
           if (data && data.warming === true) return data;
           if (!data || data.ok !== true || !Array.isArray(data.results)) throw new Error("bad");
@@ -774,8 +799,12 @@
       })
       .catch(function (err) {
         window.clearTimeout(timer);
-        if (left > 0) return wait(left === 3 ? 400 : left === 2 ? 1200 : 2400).then(function () { return fetchJson(url, left - 1); });
-        throw err;
+        // No kind: the call dropped, timed out, or came back unreadable. Worth asking again.
+        var kind = (err && err.kind) || "retry";
+        if (kind === "retry" && left > 0) return wait(left === 3 ? 400 : left === 2 ? 1200 : 2400).then(function () { return fetchJson(url, left - 1); });
+        var out = err instanceof Error ? err : new Error("search");
+        out.kind = kind;
+        throw out;
       });
   }
   function queryUrl() {
@@ -924,9 +953,11 @@
         }
         if (step === "busy") { showBusy(); return; }
         render(data);
-      }).catch(function () {
+      }).catch(function (err) {
         if (mine !== runNo) return;
-        showBusy();
+        var kind = err && err.kind;
+        if (kind === "off" || kind === "error") showUnavailable();
+        else showBusy();
       });
     }
     once();
@@ -1000,9 +1031,10 @@
 
   var params = new URLSearchParams(location.search);
   var initial = params.get("title") || "";
-  setBanner(initial);
   titleInput.value = initial;
   setClear();
+  initial = initial.trim().length >= 2 ? initial.trim() : "";
+  setBanner(initial);
   if (initial) run(initial);
   else countEl.textContent = "Type a job title to see who is ready to interview.";
 })();

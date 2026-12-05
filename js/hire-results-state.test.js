@@ -17,4 +17,14 @@ assert.strictEqual(state.outcome(null, 0), "error");
 assert.strictEqual(state.WARM_EVERY_MS, 3000);
 assert.strictEqual(state.WARM_LIMIT_MS, 60000);
 
+// The production switch is off today: 404 {"ok":false,"error":"off"}. Not busy, not worth retrying.
+assert.strictEqual(state.failure(404), "off");
+assert.strictEqual(state.failure(429), "busy");
+assert.strictEqual(state.failure(502), "retry");
+assert.strictEqual(state.failure(503), "retry");
+assert.strictEqual(state.failure(504), "retry");
+assert.strictEqual(state.failure(0), "retry");
+assert.strictEqual(state.failure(undefined), "retry");
+assert.strictEqual(state.failure(400), "error");
+
 console.log("ALL PASSED");
