@@ -106,6 +106,7 @@
     .talent-pill.is-set { box-shadow: inset 0 0 0 1.5px var(--teal); }
     .talent-clear { background: none; border: 0; color: var(--teal); font: 600 15px var(--font-body); cursor: pointer; padding: 8px 4px; }
     .talent-clear:hover { text-decoration: underline; color: var(--blue-dark); }
+    .talent-clear[hidden] { display: none !important; }
     .talent-panel {
       position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; width: 320px;
       max-width: calc(100vw - 32px); background: var(--white); color: var(--ink);
@@ -313,7 +314,7 @@
 <section class="rs-body" id="htResults">
   <div class="container">
     <div class="talent-pills" id="heroFilters">
-      <div class="talent-pill-wrap">
+      <div class="talent-pill-wrap" hidden>
         <button type="button" class="talent-pill" data-panel-open="location" aria-expanded="false">Location <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="talent-panel" id="panel-location" hidden>
           <div class="talent-panel-head"><span>Location</span><button type="button" class="talent-x" data-panel-close aria-label="Close">&times;</button></div>
@@ -326,7 +327,7 @@
           </div>
         </div>
       </div>
-      <div class="talent-pill-wrap">
+      <div class="talent-pill-wrap" hidden>
         <button type="button" class="talent-pill" data-panel-open="skill" aria-expanded="false">Skills <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="talent-panel" id="panel-skill" hidden>
           <div class="talent-panel-head"><span>Skills</span><button type="button" class="talent-x" data-panel-close aria-label="Close">&times;</button></div>
@@ -352,7 +353,7 @@
           </div>
         </div>
       </div>
-      <div class="talent-pill-wrap">
+      <div class="talent-pill-wrap" hidden>
         <button type="button" class="talent-pill" data-panel-open="years" aria-expanded="false">Years of Experience <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="talent-panel" id="panel-years" hidden>
           <div class="talent-panel-head"><span>Years of Experience</span><button type="button" class="talent-x" data-panel-close aria-label="Close">&times;</button></div>
@@ -365,7 +366,7 @@
           </div>
         </div>
       </div>
-      <button type="button" class="talent-clear" id="clearFilters">Clear Filters</button>
+      <button type="button" class="talent-clear" id="clearFilters" hidden>Clear Filters</button>
     </div>
     
     <div class="talent-count-band"><p class="talent-count" id="talentCount" aria-live="polite"></p><div class="talent-progress" id="talentProgress" role="progressbar" aria-label="Searching candidates" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span class="talent-progress-bar"></span></div></div>
@@ -462,6 +463,7 @@
   var grid = document.getElementById("talentGrid");
   var emptyEl = document.getElementById("talentEmpty");
   var filters = document.getElementById("heroFilters");
+  var clearAllBtn = document.getElementById("clearFilters");
   var bannerEl = document.getElementById("talentBanner");
   var connectEl = document.getElementById("talentConnect");
   var applied = { location: [], skill: [], edu: [], years: [] };
@@ -785,12 +787,13 @@
     var wrap = filters.querySelector('[data-panel-open="' + name + '"]').closest(".talent-pill-wrap");
     var box = document.getElementById(boxId);
     box.textContent = "";
-    var list = rows || [];
-    wrap.hidden = !list.length;
+    var list = Array.isArray(rows) ? rows : [];
     var chosen = {};
     (applied[name] || []).forEach(function (v) { chosen[v] = true; });
     list.forEach(function (row) {
-      if (!row || !row.count) return;
+      if (!row || !row.count || typeof row.value !== "string" || !row.value) return;
+      // The search splits skills=... on commas, so a skill with a comma in it could never match.
+      if (name === "skill" && row.value.indexOf(",") >= 0) return;
       var label = document.createElement("label");
       var input = document.createElement("input");
       input.type = "checkbox";
@@ -800,6 +803,10 @@
       label.appendChild(document.createTextNode(" " + (row.label || row.value) + " (" + fmtCount(row.count) + ")"));
       box.appendChild(label);
     });
+    // A group with no choices stays hidden, so no pill opens an empty panel.
+    wrap.hidden = !box.children.length;
+    var apply = wrap.querySelector(".talent-apply");
+    if (apply) apply.disabled = !box.querySelector("input:checked");
   }
   function render(data) {
     if (data && data.warming === true) return;
@@ -809,6 +816,7 @@
     fillGroup("skill", "skillOpts", facets.skills);
     fillGroup("edu", "eduOpts", facets.education);
     fillGroup("years", "yearOpts", facets.years);
+    clearAllBtn.hidden = !filters.querySelector(".talent-pill-wrap:not([hidden])");
     grid.textContent = "";
     markPills();
     if (connectEl) {
@@ -993,7 +1001,7 @@
     if (!btn) return;
     btn.disabled = !panel.querySelector('input[type="checkbox"]:checked');
   });
-  document.getElementById("clearFilters").addEventListener("click", function () {
+  clearAllBtn.addEventListener("click", function () {
     applied = { location: [], skill: [], edu: [], years: [] };
     filters.querySelectorAll('input[type="checkbox"]').forEach(function (b) { b.checked = false; });
     filters.querySelectorAll(".talent-apply").forEach(function (b) { b.disabled = true; });
