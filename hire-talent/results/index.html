@@ -134,6 +134,11 @@
     .talent-count-band { background: var(--light); border-radius: 10px; padding: 12px 16px; margin-top: 14px; }
     .talent-count { margin: 0; font: 500 14px var(--font-body); color: var(--text); }
     .talent-count a { color: var(--blue); font-weight: 600; }
+    /* SEARCH_PROGRESS_v1: a bar while the search runs (Gus 11-29: "there should be a progress bar while it searches") */
+    .talent-progress { height: 6px; margin-top: 10px; background: #d6e6ee; border-radius: 99px; overflow: hidden; }
+    .talent-progress[hidden] { display: none; }
+    .talent-progress-bar { display: block; height: 100%; width: 0; background: var(--blue); border-radius: inherit; transition: width .2s linear; }
+    @media (prefers-reduced-motion: reduce) { .talent-progress-bar { transition: none !important; } }
     .talent-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 18px;
       background: #e7f4fa; border: 1px solid #c5e3f0; border-radius: 12px;
@@ -146,6 +151,8 @@
     }
     .talent-banner-title svg { width: 22px; height: 22px; color: var(--blue); flex: 0 0 auto; }
     .talent-banner p { margin: 0; font-size: 14px; color: var(--ink); line-height: 1.45; }
+    .talent-skill-group { display: grid; gap: 8px; border: 0; min-inline-size: 0; margin: 0; padding: 0 0 8px; }
+    .talent-skill-group legend { font-weight: 700; padding: 0 0 6px; }
     .talent-banner a:not(.talent-connect) { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
     .talent-connect {
       flex: 0 0 auto; background: #14532d; color: #fff; font-weight: 700;
@@ -296,7 +303,7 @@
         <li><a href="/services.html">Hire Talent</a></li>
         <li><a href="/tax-talent.html">Tax Talent</a></li>
         <li class="has-mega insights-drop">
-          <a href="/salary-guide.html">Hiring Insights <span class="chevron">▾</span></a>
+          <a href="/salary-guide-2027">Hiring Insights <span class="chevron">▾</span></a>
           <div class="dropdown-menu">
             <a href="/atlanta-hiring-trends-2026.html">Atlanta Hiring Trends 2026</a>
             <a href="/salary-guide-2027">2027 Salary Guide</a>
@@ -357,7 +364,7 @@
           </div>
         </div>
       </div>
-      <div class="talent-pill-wrap">
+      <div class="talent-pill-wrap" id="eduFilter" hidden>
         <button type="button" class="talent-pill" data-panel-open="edu" aria-expanded="false">Education <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="talent-panel" id="panel-edu" hidden>
           <div class="talent-panel-head"><span>Education</span><button type="button" class="talent-x" data-panel-close aria-label="Close">&times;</button></div>
@@ -386,13 +393,13 @@
       <button type="button" class="talent-clear" id="clearFilters">Clear Filters</button>
     </div>
     
-    <div class="talent-count-band"><p class="talent-count" id="talentCount" aria-live="polite"></p></div>
+    <div class="talent-count-band"><p class="talent-count" id="talentCount" aria-live="polite"></p><div class="talent-progress" id="talentProgress" role="progressbar" aria-label="Searching candidates" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span class="talent-progress-bar"></span></div></div>
     <div id="talentBanner" class="talent-banner" hidden>
       <div>
-        <h3 class="talent-banner-title">Ready to hire?</h3>
-        <p>Pick up to 5 people to share with a recruiter, or call <a href="tel:+16787775627">678-777-5627</a>.</p>
+        <h3 class="talent-banner-title">Let’s talk about your shortlist</h3>
+        <p>Choose up to five profiles and tell us what you’re looking for. Prefer to talk now? Call <a href="tel:+16787775627">678-777-5627</a>.</p>
       </div>
-      <a id="talentConnect" class="talent-connect" href="/opt-in.html">Talk with a recruiter</a>
+      <a id="talentConnect" class="talent-connect" href="/opt-in.html">Get Started Now</a>
     </div>
     <p id="talentLimit" class="talent-limit" hidden>You can pick up to 5 people.</p>
     <div class="talent-grid" id="talentGrid"></div>
@@ -408,12 +415,75 @@
   </div>
   <div class="resume-card" id="resumeBody"></div>
 </div>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand brand--light" aria-label="Staff Financial Group — home">
+          <img src="/img/sfg-mark.png" alt="" class="brand-mark" width="38" height="45">
+          <span class="brand-text">
+            <span class="brand-name">StaffFinancial</span>
+            <span class="brand-group">Group</span>
+            <span class="brand-tag">Powered by NorthPoint</span>
+          </span>
+        </a>
+        <p>Specialized finance and accounting recruitment across the U.S. Led by a Big 4 CPA who has been placing accounting and finance talent since 1998.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/services.html">Our Services</a></li>
+          <li><a href="/temps.html">Find Talent</a></li>
+          <li><a href="/candidates.html">Preview Candidate Profiles →</a></li>
+          <li><a href="/tax-talent.html">Tax Talent</a></li>
+          <li><a href="/atlanta-hiring-trends.html">Atlanta Hiring Trends</a></li>
+          <li><a href="/salary-guide-2027">2027 Salary Guide</a></li>
+          <li><a href="/accounting-recruiters/">Locations We Serve</a></li>
+          <li><a href="https://100xrecruiting.com/hiring-club/join?b=stafffinancial">Hiring Club</a></li>
+          <li><a href="https://host.pcrecruiter.net/pcrbin/jobboard.aspx?uid=Staff%20Financial.npsg" target="_blank" rel="noopener">Job Board ↗</a></li>
+          <li><a href="https://www.northpointsearchgroup.com/">Part of NorthPoint Search Group</a></li>
+        </ul>
+      </div>
+      <!-- POSITIONS_FOOTER:START (scripts/build_positions.py writes this column) -->
+      <div class="footer-col">
+        <h4>Positions We Place</h4>
+        <ul>
+          <li><a href="/controller-recruiters">Controller</a></li>
+          <li><a href="/cfo-recruiters">CFO</a></li>
+          <li><a href="/vp-of-finance-recruiters">VP of Finance</a></li>
+          <li><a href="/fpa-recruiters">FP&amp;A</a></li>
+          <li><a href="/cost-accountant-recruiters">Cost Accountant</a></li>
+          <li><a href="/tax-accountant-recruiters">Tax Accountant</a></li>
+          <li><a href="/treasury-analyst-recruiters">Treasury Analyst</a></li>
+          <li><a href="/finance-recruiters">All Positions</a></li>
+        </ul>
+      </div>
+      <!-- POSITIONS_FOOTER:END -->
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+16787775627">678-777-5627</a> or <a href="tel:+14042500790">404-250-0790</a></li>
+          <li><a href="/contact.html">Send a Message</a></li>
+          <li><a href="/opt-in.html">Get Started</a></li>
+          <li><span>Atlanta, GA · Led by a Big 4 CPA who has been placing accounting and finance talent since 1998.</span></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <span>&copy; 2026 Staff Financial Group. Powered by NorthPoint. All rights reserved.</span>
+      <a href="/contact.html">Privacy &amp; Terms</a>
+    </div>
+  </div>
+</footer>
 
 <script src="/js/main.js"></script>
 <script src="/js/hire-results-state.js"></script>
 <script>
 (function () {
   var FULL = "https://100xrecruiting.com/api/public/full-search";
+  var API = "https://100xrecruiting.com/api/public/candidates/search";
   var TITLES_URL = "https://100xrecruiting.com/api/public/search-titles";
   var BRAND = "stafffinancial";
   var TITLE_WAIT = 200;
@@ -441,6 +511,42 @@
     ["edu", "eduOpts"],
     ["years", "yearOpts"]
   ];
+  // SEARCH_PROGRESS_v1: the bar creeps while the first answer is on its way (a cold search can take
+  // several seconds), then fills when the cards show.
+  var progEl = document.getElementById("talentProgress");
+  var progBar = progEl ? progEl.querySelector(".talent-progress-bar") : null;
+  var progHide = 0, progTick = 0, progVal = 0;
+  function drawProgress() {
+    var v = Math.max(0, Math.min(100, Math.round(progVal)));
+    progBar.style.width = v + "%";
+    progEl.setAttribute("aria-valuenow", String(v));
+  }
+  function startProgress() {
+    if (!progEl || !progBar) return;
+    window.clearTimeout(progHide);
+    window.clearInterval(progTick);
+    progEl.hidden = false;
+    progVal = 4;
+    drawProgress();
+    // quick at first, slower as it nears 90%, so a slow first answer never looks stuck
+    progTick = window.setInterval(function () { progVal += (90 - progVal) * 0.05; drawProgress(); }, 200);
+  }
+  function endProgress() {
+    if (!progEl || !progBar || progEl.hidden) return;
+    window.clearInterval(progTick);
+    progVal = 100;
+    drawProgress();
+    progHide = window.setTimeout(function () { progEl.hidden = true; progVal = 0; drawProgress(); }, 450);
+  }
+  function stopProgress() {
+    if (!progEl || !progBar) return;
+    window.clearTimeout(progHide);
+    window.clearInterval(progTick);
+    progEl.hidden = true;
+    progVal = 0;
+    drawProgress();
+  }
+  function fmtCount(n) { return Number(n).toLocaleString("en-US"); }
 
   function searchBase() {
     if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
@@ -457,20 +563,33 @@
     if (typeof value === "string") text = value;
     else if (value && typeof value === "object") {
       fromDict = true;
-      text = value.name || value.title || value.label || "";
+      if (typeof value.name === "string") text = value.name;
+      else if (typeof value.title === "string") text = value.title;
+      else if (typeof value.label === "string") text = value.label;
     }
     text = String(text || "").replace(/\s+/g, " ").trim();
-    if (!text || text.length < 2) return "";
-    if (/[{}[\]<>]/.test(text)) return "";
-    if (fromDict && text === text.toLowerCase()) {
+    if (!text) return "";
+    if (/[{[\]]/.test(text) || /['"]\s*(?:name|title)\s*['"]\s*:/i.test(text)) {
+      var match = text.match(/['"]\s*(?:name|title)\s*['"]\s*:\s*['"]([^'"]+)/i);
+      if (!match) return "";
+      text = match[1].replace(/\s+/g, " ").trim();
+      fromDict = true;
+    }
+    if (fromDict && text && text === text.toLowerCase()) {
       text = text.replace(/\b([a-z])/g, function (letter) { return letter.toUpperCase(); });
     }
+    if (!text || text.length < 2) return "";
+    if (/[{}[\]<>]/.test(text) || /['"]\s*:/.test(text)) return "";
+    if (!/[A-Za-z]/.test(text)) return "";
+    if (/^(null|none|undefined|nan|n\/a)$/i.test(text)) return "";
     return text.slice(0, 90);
   }
   function titlesFrom(data) {
     var list = [];
     if (Array.isArray(data)) list = data;
     else if (data && Array.isArray(data.titles)) list = data.titles;
+    else if (data && Array.isArray(data.results)) list = data.results;
+    else if (data && Array.isArray(data.items)) list = data.items;
     var out = [];
     var seen = {};
     list.forEach(function (item) {
@@ -484,7 +603,35 @@
   }
   function cancelTitles() {
     window.clearTimeout(titleTimer);
-    if (titleAbort) { titleAbort.abort(); titleAbort = null; }
+    titleTimer = 0;
+    if (titleAbort) {
+      titleAbort.abort();
+      titleAbort = null;
+    }
+  }
+  function fetchTitles(q, signal) {
+    var opts = { headers: { Accept: "application/json" }, signal: signal };
+    var primary = TITLES_URL + "?q=" + encodeURIComponent(q);
+    return fetch(primary, opts).then(function (r) {
+      if (!r.ok) throw new Error("titles");
+      return r.json();
+    }).then(function (data) {
+      var list = titlesFrom(data);
+      if (!list.length) throw new Error("empty");
+      return list;
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") throw err;
+      if (signal && signal.aborted) {
+        var aborted = new Error("aborted");
+        aborted.name = "AbortError";
+        throw aborted;
+      }
+      var catalog = API + "?af=1&per=20&title=" + encodeURIComponent(q);
+      return fetch(catalog, opts).then(function (r) {
+        if (!r.ok) throw new Error("catalog");
+        return r.json();
+      }).then(function (data) { return titlesFrom(data && data.results); });
+    });
   }
   function showTitles(q) {
     var needle = String(q || "").trim();
@@ -495,54 +642,56 @@
     }
     titleAbort = typeof AbortController !== "undefined" ? new AbortController() : null;
     var signal = titleAbort ? titleAbort.signal : undefined;
-    fetch(TITLES_URL + "?q=" + encodeURIComponent(needle), { headers: { Accept: "application/json" }, signal: signal })
-      .then(function (r) { if (!r.ok) throw new Error("titles"); return r.json(); })
-      .then(function (data) {
-        if (titleInput.value.trim() !== needle) return;
-        var hits = titlesFrom(data);
-        var low = needle.toLowerCase();
-        hits.sort(function (a, b) {
-          return (a.toLowerCase().indexOf(low) === 0 ? 0 : 1) - (b.toLowerCase().indexOf(low) === 0 ? 0 : 1) || a.localeCompare(b);
-        });
-        if (!hits.length) { suggest.hidden = true; return; }
-        hits.slice(0, 8).forEach(function (title, i) {
-          var li = document.createElement("li");
-          var btn = document.createElement("button");
-          btn.type = "button";
-          if (i === 0) btn.className = "is-best";
-          var re = new RegExp("(" + escReg(low) + ")", "ig");
-          title.split(re).forEach(function (part) {
-            if (!part) return;
-            if (part.toLowerCase() === low) {
-              var strong = document.createElement("strong");
-              strong.textContent = part;
-              btn.appendChild(strong);
-            } else btn.appendChild(document.createTextNode(part));
-          });
-          btn.addEventListener("click", function () {
-            cancelTitles();
-            titleInput.value = title;
-            setClear();
-            hideSuggest();
-            go(title);
-          });
-          li.appendChild(btn);
-          suggest.appendChild(li);
-        });
-        suggest.hidden = false;
-      })
-      .catch(function (err) {
-        if (err && err.name === "AbortError") return;
-        if (titleInput.value.trim() === needle) suggest.hidden = true;
+    fetchTitles(needle, signal).then(function (hits) {
+      if (titleInput.value.trim() !== needle) return;
+      var low = needle.toLowerCase();
+      hits.sort(function (a, b) {
+        var as = a.toLowerCase().indexOf(low) === 0 ? 0 : 1;
+        var bs = b.toLowerCase().indexOf(low) === 0 ? 0 : 1;
+        return as - bs || a.localeCompare(b);
       });
+      if (!hits.length) { suggest.hidden = true; return; }
+      hits.slice(0, 8).forEach(function (title, i) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        if (i === 0) btn.className = "is-best";
+        var re = new RegExp("(" + escReg(low) + ")", "ig");
+        title.split(re).forEach(function (part) {
+          if (!part) return;
+          if (part.toLowerCase() === low) {
+            var strong = document.createElement("strong");
+            strong.textContent = part;
+            btn.appendChild(strong);
+          } else btn.appendChild(document.createTextNode(part));
+        });
+        btn.addEventListener("click", function () {
+          cancelTitles();
+          titleInput.value = title;
+          setClear();
+          hideSuggest();
+          go(title);
+        });
+        li.appendChild(btn);
+        suggest.appendChild(li);
+      });
+      suggest.hidden = false;
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") return;
+      if (titleInput.value.trim() === needle) suggest.hidden = true;
+    });
   }
-  titleInput.addEventListener("input", function () {
+  function scheduleTitles() {
     cancelTitles();
     setClear();
     var needle = titleInput.value.trim();
-    if (needle.length < 2) { hideSuggest(); return; }
+    if (needle.length < 2) {
+      hideSuggest();
+      return;
+    }
     titleTimer = window.setTimeout(function () { showTitles(needle); }, TITLE_WAIT);
-  });
+  }
+  titleInput.addEventListener("input", scheduleTitles);
   clearBtn.addEventListener("click", function () {
     cancelTitles();
     titleInput.value = "";
@@ -583,6 +732,8 @@
     applied = { location: [], skill: [], edu: [], years: [] };
     if (q) run(q);
     else {
+      runNo++;
+      stopProgress();
       countEl.textContent = "Type a job title to see who is ready to interview.";
       grid.textContent = "";
       emptyEl.hidden = true;
@@ -591,6 +742,7 @@
   }
 
   function showBusy() {
+    stopProgress();
     countEl.textContent = "";
     countEl.appendChild(document.createTextNode("Search is busy, try again in a moment. "));
     var btn = document.createElement("button");
@@ -653,7 +805,7 @@
       input.value = row.value;
       input.checked = !!chosen[row.value];
       label.appendChild(input);
-      label.appendChild(document.createTextNode(" " + (row.label || row.value) + " (" + row.count + ")"));
+      label.appendChild(document.createTextNode(" " + (row.label || row.value) + " (" + fmtCount(row.count) + ")"));
       box.appendChild(label);
     });
   }
@@ -667,6 +819,7 @@
     fillGroup("years", "yearOpts", facets.years);
     grid.textContent = "";
     if (!rows.length) {
+      stopProgress();
       var filtering = applied.location.length || applied.skill.length || applied.edu.length || applied.years.length;
       countEl.textContent = filtering ? "No candidates matched those filters." : "No candidates matched that title.";
       emptyEl.hidden = false;
@@ -674,11 +827,12 @@
       if (bannerEl) bannerEl.hidden = true;
       return;
     }
+    endProgress();
     emptyEl.hidden = true;
     if (bannerEl) bannerEl.hidden = false;
     var shown = rows.length;
     var total = typeof data.total === "number" ? data.total : shown;
-    countEl.textContent = total > shown ? ("Top " + shown + " of " + total + " candidates") : (shown + (shown === 1 ? " candidate" : " candidates"));
+    countEl.textContent = total > shown ? ("Top " + shown + " of " + fmtCount(total) + " candidates") : (shown + (shown === 1 ? " candidate" : " candidates"));
     rows.forEach(function (c) { grid.appendChild(card(c)); });
     if (connectEl) {
       var q = new URLSearchParams();
@@ -754,9 +908,10 @@
     titleInput.value = currentQ;
     setClear();
     if (limitEl) limitEl.hidden = true;
+    countEl.textContent = "Searching our candidates…";
+    startProgress();
     function once() {
       if (mine !== runNo) return;
-      countEl.textContent = "Loading candidates…";
       grid.textContent = "";
       emptyEl.hidden = true;
       fetchJson(queryUrl(), 3).then(function (data) {

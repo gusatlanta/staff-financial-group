@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
   <link rel="apple-touch-icon" href="img/favicon-180.png">
   <title>Browse Finance & Accounting Candidates | Staff Financial Group</title>
-  <meta name="description" content="Browse our pre-vetted finance and accounting candidates in Atlanta and the Southeast. Candidate previews — request more info when you find the right fit.">
+  <meta name="description" content="Browse our pre-vetted finance and accounting candidates in metro Atlanta. Candidate previews — request more info when you find the right fit.">
   <link rel="canonical" href="https://www.stafffinancial.com/candidates.html">
   <link rel="stylesheet" href="css/styles.css">
   <style>
@@ -627,7 +627,7 @@
       "name": "Who are these candidates?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Accounting and finance professionals who have shared a résumé with Staff Financial Group, mostly across Atlanta and the Southeast."
+        "text": "Accounting and finance professionals who have shared a résumé with Staff Financial Group, mostly in metro Atlanta."
       }
     },
     {
@@ -692,9 +692,9 @@
               <a href="/financial-analyst-recruiters">Financial Analyst &amp; FP&amp;A</a>
               <a href="/tax-manager-recruiters">Tax Manager &amp; Tax Analyst</a>
                
-              <a href="services.html">Cost Accountant</a>
-              <a href="services.html">Treasury &amp; Cash Management</a>
-              <a href="services.html">Accounts Payable &amp; Receivable</a>
+              <a href="/cost-accountant-recruiters">Cost Accountant</a>
+              <a href="/treasury-analyst-recruiters">Treasury &amp; Cash Management</a>
+              <a href="/services.html">Accounts Payable &amp; Receivable</a>
               <a href="/payroll-recruiters">Payroll Manager</a>
               <a class="mega-all" href="services.html">All Direct Hire Specialties →</a>
             </div>
@@ -734,7 +734,7 @@
         </li>
         <li><a href="tax-talent.html">Tax Talent</a></li>
         <li class="has-mega insights-drop">
-          <a href="salary-guide.html">Hiring Insights <span class="chevron">▾</span></a>
+          <a href="/salary-guide-2027">Hiring Insights <span class="chevron">▾</span></a>
           <div class="dropdown-menu">
             <a href="atlanta-hiring-trends.html">Atlanta Hiring Trends</a>
             <a href="/salary-guide-2027">2027 Salary Guide</a>
@@ -875,7 +875,7 @@
       </div>
       <div>
         <h3>Common questions</h3>
-        <details class="cand-faq-item"><summary>Who are these candidates?</summary><p>Accounting and finance professionals who have shared a résumé with Staff Financial Group, mostly across Atlanta and the Southeast.</p></details>
+        <details class="cand-faq-item"><summary>Who are these candidates?</summary><p>Accounting and finance professionals who have shared a résumé with Staff Financial Group, mostly in metro Atlanta.</p></details>
         <details class="cand-faq-item"><summary>Why are names hidden on candidate previews?</summary><p>To protect each candidate's privacy, names, employers and schools are hidden. Click Info on any profile and we'll share the full profile and set up an intro.</p></details>
         <details class="cand-faq-item"><summary>Can I hire on a temp or contract basis?</summary><p>Yes. Tick “Available for temp / contract” above, or browse our <a href="temps.html">Temps page</a> for people ready to start now.</p></details>
         <details class="cand-faq-item"><summary>How do I get started?</summary><p>Click Info on any profile that fits, or tell us what you're hiring for on the <a href="opt-in.html">Hire Now page</a>.</p></details>
@@ -948,7 +948,7 @@
             <span class="brand-tag">Powered by NorthPoint</span>
           </span>
         </a>
-        <p>Specialized finance and accounting recruitment across Atlanta and the Southeast. Led by a Big 4 CPA who has been placing accounting and finance talent since 1998.</p>
+        <p>Specialized finance and accounting recruitment across the U.S. Led by a Big 4 CPA who has been placing accounting and finance talent since 1998.</p>
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
@@ -967,6 +967,21 @@
           <li><a href="https://www.northpointsearchgroup.com/">Part of NorthPoint Search Group</a></li>
         </ul>
       </div>
+      <!-- POSITIONS_FOOTER:START (scripts/build_positions.py writes this column) -->
+      <div class="footer-col">
+        <h4>Positions We Place</h4>
+        <ul>
+          <li><a href="/controller-recruiters">Controller</a></li>
+          <li><a href="/cfo-recruiters">CFO</a></li>
+          <li><a href="/vp-of-finance-recruiters">VP of Finance</a></li>
+          <li><a href="/fpa-recruiters">FP&amp;A</a></li>
+          <li><a href="/cost-accountant-recruiters">Cost Accountant</a></li>
+          <li><a href="/tax-accountant-recruiters">Tax Accountant</a></li>
+          <li><a href="/treasury-analyst-recruiters">Treasury Analyst</a></li>
+          <li><a href="/finance-recruiters">All Positions</a></li>
+        </ul>
+      </div>
+      <!-- POSITIONS_FOOTER:END -->
       <div class="footer-col">
         <h4>Contact</h4>
         <ul>
@@ -1246,7 +1261,7 @@ function renderCards(cards) {
           <div class="cc-avatar" style="background:${fg};">${initials}</div>
           <div class="cc-title-wrap">
             <div class="cc-title">${esc(c.title)}</div>
-            <div class="cc-loc"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> ${esc(c.location || "Southeast US")}</div>
+            <div class="cc-loc"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> ${esc(c.location || "Metro Atlanta")}</div>
           </div>
           ${availBadge}
         </div>

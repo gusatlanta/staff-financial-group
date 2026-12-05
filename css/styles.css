@@ -283,6 +283,34 @@ img { max-width: 100%; display: block; }
 .hero .hero-service-line { margin: 0; font-size: .85rem; color: rgba(255,255,255,.62); letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
 .hero p { color: rgba(255,255,255,.75); max-width: 580px; margin: 0 auto; font-size: 1.05rem; }
 
+/* FLOW_LINES_v1: the thin flowing lines js/main.js draws into a dark band with data-flow-lines. They sit
+   behind the band's words, fade where the words are, sway slowly, and hold still for less motion. */
+[data-flow-lines] { position: relative; overflow: hidden; }
+[data-flow-lines] > :not(.fl) { position: relative; z-index: 1; }
+.fl {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+  animation: flIn 1.2s ease-out both;
+  -webkit-mask-image: radial-gradient(ellipse 52% 58% at 50% 46%, rgba(0,0,0,.28) 0%, rgba(0,0,0,.55) 55%, #000 100%);
+          mask-image: radial-gradient(ellipse 52% 58% at 50% 46%, rgba(0,0,0,.28) 0%, rgba(0,0,0,.55) 55%, #000 100%);
+}
+.home-hero .fl {  /* the home page's words are on the left, so the lines fade there */
+  -webkit-mask-image: radial-gradient(ellipse 27% 44% at 21% 48%, rgba(0,0,0,.2) 0%, rgba(0,0,0,.45) 60%, #000 100%);
+          mask-image: radial-gradient(ellipse 27% 44% at 21% 48%, rgba(0,0,0,.2) 0%, rgba(0,0,0,.45) 60%, #000 100%);
+}
+.fl path { fill: none; stroke-width: 1.15; vector-effect: non-scaling-stroke; }
+.fl .fl-l { opacity: .6; animation: flSway 8s ease-in-out infinite alternate; }
+.fl .fl-gl { opacity: 1; stroke-width: 2; }
+@keyframes flSway { from { transform: translateY(-9px); } to { transform: translateY(11px); } }
+@keyframes flIn { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 800px) {
+  .fl .fl-l { opacity: .45; } .fl .fl-gl { opacity: .9; }
+  .home-hero .fl {  /* phones stack the words above the photo: the lines fade over the words */
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.12) 0%, rgba(0,0,0,.12) 52%, #000 78%);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,.12) 0%, rgba(0,0,0,.12) 52%, #000 78%);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .fl, .fl .fl-l { animation: none; } .fl .fl-gl { display: none; } }
+
 .hero-search-form { margin-top: 34px; }
 .hero-search-bar {
   display: flex; background: var(--white); border-radius: 14px; padding: 6px;
@@ -581,6 +609,18 @@ details.faq-item summary::-webkit-details-marker { display: none; }
 details.faq-item summary h3 { font-weight: 600; }
 details.faq-item p { padding-bottom: 16px; }
 
+/* HIRING_RULES_v1: the state hiring-rules panel on the U.S. metro pages (scripts/build_national_cities.py). */
+.rules-panel { margin: 6px 0 28px; padding: 22px 24px; background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.rules-panel .section-kicker { display: block; margin-bottom: 6px; }
+.rules-panel h3 { font-family: var(--font-body); font-size: 1.08rem; font-weight: 700; letter-spacing: 0; color: var(--ink); margin: 0 0 8px; }
+main.locations .section .rules-panel ul { gap: 0; margin: 0 0 12px; }
+main.locations .section .rules-panel ul li { position: relative; padding: 9px 0 9px 20px; background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
+main.locations .section .rules-panel ul li:last-child { border-bottom: 0; }
+.rules-panel ul li::before { content: ''; position: absolute; left: 3px; top: 19px; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+main.locations .section .rules-panel p.rules-note { margin: 0; font-size: .86rem; line-height: 1.6; }
+/* POSITIONS_WE_PLACE_v1: the two buttons in a position page's hero. */
+.pos-hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; }
+
 /* ── Forms ────────────────────────────────────── */
 .form-group { margin-bottom: 18px; }
 .form-group label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
@@ -651,7 +691,7 @@ textarea.form-control { resize: vertical; min-height: 110px; }
 
 /* ── Footer ───────────────────────────────────── */
 footer { background: #081a33; padding: 64px 0 30px; color: rgba(255,255,255,.6); }
-.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; margin-bottom: 44px; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 44px; } /* POSITIONS_WE_PLACE_v1: fourth column lists positions */
 .footer-brand p { font-size: .9rem; color: rgba(255,255,255,.58); line-height: 1.7; margin-top: 18px; max-width: 320px; }
 .footer-col h4 { font-family: var(--font-body); font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-light); margin-bottom: 16px; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }

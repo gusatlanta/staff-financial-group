@@ -146,7 +146,7 @@
             "name": "Where does Staff Financial Group place candidates?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Staff Financial Group is headquartered in Atlanta, GA, and primarily serves companies throughout Atlanta and the Southeast United States, including markets such as Charlotte, Nashville, Tampa, and beyond."
+              "text": "Staff Financial Group is headquartered in Atlanta, GA, and serves companies in metro Atlanta and across the U.S., including New York, Chicago, Dallas–Fort Worth, Charlotte and Nashville."
             }
           },
           {
@@ -154,7 +154,7 @@
             "name": "How long has Staff Financial Group been in business?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Led by a Big 4 CPA who has been placing accounting and finance talent since 1998. We maintain deep relationships with hiring managers and finance professionals throughout the Southeast."
+              "text": "Led by a Big 4 CPA who has been placing accounting and finance talent since 1998. We maintain deep relationships with hiring managers and finance professionals in Atlanta and across the U.S."
             }
           }
         ]
@@ -595,6 +595,24 @@
 .help-row h3 { margin: 0 0 4px; font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; color: var(--navy); }
 .help-row p { margin: 0; color: var(--text); font-size: .95rem; line-height: 1.45; }
 .help-ico { width: 36px; height: 36px; border-radius: 10px; background: var(--light); color: var(--blue); display: flex; align-items: center; justify-content: center; }
+/* SEO_CITY_ROLE_LINKS_v1: role and city chips near the bottom of the home page. */
+.near-head { text-align: center; }
+.near-head .section-label { margin-bottom: 10px; }
+.near-head h2 .near-accent { color: var(--blue); }
+.near-group { max-width: 1080px; margin: 0 auto 30px; text-align: center; }
+.near-group:last-child { margin-bottom: 0; }
+.near-group h3 { margin: 0 0 14px; font-family: var(--font-body); font-size: 1rem; font-weight: 500; color: var(--text-muted); }
+.near-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.near-chips a {
+  display: inline-block; padding: 10px 18px; border: 1px solid var(--border); border-radius: 999px;
+  background: #fff; color: var(--ink); font-size: .92rem; line-height: 1.2; text-decoration: none;
+  transition: border-color .15s, color .15s;
+}
+.near-chips a:hover, .near-chips a:focus-visible { border-color: var(--teal); color: var(--blue); }
+@media (max-width: 800px) {
+  .near-chips { gap: 8px; }
+  .near-chips a { padding: 8px 14px; font-size: .88rem; }
+}
 @media (max-width: 800px) {
   .home-hero-inner { grid-template-columns: 1fr; min-height: 0; padding-top: 36px; }
   .home-hero h1 { font-size: clamp(1.9rem, 10.5vw, 2.55rem); }
@@ -611,6 +629,18 @@
   .team-titles { grid-template-columns: 1fr; }
   .t-card { flex-basis: 88%; }
 }
+/* POSITIONS_WE_PLACE_v1: the Positions We Place grid (scripts/build_positions.py). */
+.pos-lead { max-width: 760px; margin: 0 auto 30px; text-align: center; color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
+.pos-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 28px; }
+.pos-col h3 { margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-family: var(--font-body); font-size: 1.02rem; font-weight: 700; color: var(--navy); }
+.pos-col h3 a { color: inherit; text-decoration: none; }
+.pos-col h3 a:hover, .pos-col h3 a:focus-visible { color: var(--blue); }
+.pos-col ul { list-style: none; margin: 0; padding: 0; }
+.pos-col li { padding: 5px 0; font-size: .95rem; line-height: 1.4; color: var(--text-muted); }
+.pos-col li a { color: var(--ink); text-decoration: none; }
+.pos-col li a:hover, .pos-col li a:focus-visible { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .pos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .pos-grid { grid-template-columns: 1fr; gap: 22px; } }
 </style>
 </head>
 <body>
@@ -641,16 +671,16 @@
               <a href="services.html#retained" style="font-weight:600;color:var(--ink);"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg> Executive Search</a>
               <a href="services.html#rpo" style="font-weight:600;color:var(--ink);"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> RPO & Project Staffing</a>
               <a href="services.html#audience" style="font-weight:600;color:var(--ink);"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Perfect Candidate Audience</a>
-              <a href="services.html">Controller & Accounting Manager</a>
-              <a href="services.html">CFO & VP Finance</a>
-              <a href="services.html">Senior & Staff Accountant</a>
-              <a href="services.html">Financial Analyst & FP&A</a>
-              <a href="tax-talent.html">Tax Manager & Tax Analyst</a>
+              <a href="/controller-recruiters">Controller & Accounting Manager</a>
+              <a href="/cfo-recruiters">CFO & VP Finance</a>
+              <a href="/senior-accountant-recruiters">Senior & Staff Accountant</a>
+              <a href="/financial-analyst-recruiters">Financial Analyst & FP&A</a>
+              <a href="/tax-manager-recruiters">Tax Manager & Tax Analyst</a>
               <a href="services.html">Internal Audit & Compliance</a>
-              <a href="services.html">Cost Accountant</a>
-              <a href="services.html">Treasury & Cash Management</a>
-              <a href="services.html">Accounts Payable & Receivable</a>
-              <a href="services.html">Payroll Manager</a>
+              <a href="/cost-accountant-recruiters">Cost Accountant</a>
+              <a href="/treasury-analyst-recruiters">Treasury & Cash Management</a>
+              <a href="/services.html">Accounts Payable & Receivable</a>
+              <a href="/payroll-recruiters">Payroll Manager</a>
               <a class="mega-all" href="services.html">All Direct Hire Specialties →</a>
             </div>
             <div class="mega-panel" id="mega-staffing">
@@ -689,9 +719,9 @@
         </li>
         <li><a href="tax-talent.html">Tax Talent</a></li>
         <li class="has-mega insights-drop">
-          <a href="salary-guide.html">Hiring Insights <span class="chevron">▾</span></a>
+          <a href="/salary-guide-2027">Hiring Insights <span class="chevron">▾</span></a>
           <div class="dropdown-menu">
-            <a href="atlanta-hiring-trends.html">Atlanta Hiring Trends</a>
+            <a href="/atlanta-hiring-trends">Atlanta Hiring Trends</a>
             <a href="/salary-guide-2027">2027 Salary Guide</a>
           </div>
         </li>
@@ -707,7 +737,7 @@
   </div>
 </nav>
 
-<section class="home-hero">
+<section class="home-hero" data-flow-lines>
   <div class="home-hero-inner">
     <div>
       <h1><span class="w-bold">Close Every Month</span><br><span class="w-light">With the Right</span><br><span class="w-bold">Talent</span></h1>
@@ -730,7 +760,7 @@
     <h2>Atlanta Hiring Reports</h2>
     <div class="insight-wrap">
       <div class="insight-track" id="insightTrack">
-        <a class="insight-card" href="atlanta-hiring-trends-2026.html">
+        <a class="insight-card" href="/atlanta-hiring-trends">
           <img src="img/insight-trends.jpg" alt="">
           <h3>Demand for Accounting and Finance Talent in Atlanta</h3>
           <p>See the latest Atlanta hiring trends for accounting and finance.</p>
@@ -740,7 +770,7 @@
           <h3>2027 Salary Guide</h3>
           <p>Pay by title for accounting and finance roles.</p>
         </a>
-        <a class="insight-card" href="controller-recruiters-atlanta.html">
+        <a class="insight-card" href="/controller-recruiters-atlanta">
           <img src="img/insight-team.jpg" alt="">
           <h3>Atlanta Controller Talent</h3>
           <p>Find your next controller in metro Atlanta.</p>
@@ -757,7 +787,7 @@
 <section class="home-band" style="padding-top:24px;">
   <div class="container">
     <div class="why-grid">
-      <h2>Why Staff Financial</h2>
+      <h2>Why Staff Financial Group</h2>
       <div class="why-stats">
         <div>
           <b>1998</b>
@@ -818,7 +848,7 @@
           <li><a href="/hire-talent/?title=Senior%20Accountant">Senior Accountant</a></li>
           <li><a href="/hire-talent/?title=Accounts%20Payable%20Specialist">Accounts Payable Specialist</a></li>
           <li><a href="/hire-talent/?title=Payroll%20Specialist">Payroll Specialist</a></li>
-          <li><a href="/controller-recruiters-atlanta.html">Controller</a></li>
+          <li><a href="/controller-recruiters-atlanta">Controller</a></li>
           <li><a href="/hire-talent/?title=Financial%20Analyst">Financial Analyst</a></li>
         </ul>
         <a class="team-all" href="/hire-talent/">See all accounting and finance talent →</a>
@@ -885,6 +915,171 @@
   </div>
 </section>
 
+<!-- POSITIONS_WE_PLACE_v1: every accounting and finance position Staff Financial places, linked to its page
+     where it has one. scripts/build_positions.py writes the grid between the POSITIONS markers. -->
+<section class="home-band" id="positions" style="padding-top:8px;">
+  <div class="container">
+    <div class="near-head">
+      <span class="section-label">Our Specialties</span>
+      <h2>Positions <span class="near-accent">We Place</span></h2>
+    </div>
+    <p class="pos-lead">Every position below is one Staff Financial Group fills for employers, as a Direct Hire, a contractor or a temp-to-hire start, from metro Atlanta offices to remote seats anywhere in the country. Open a position to read how we search for it.</p>
+    <!-- POSITIONS:START (scripts/build_positions.py writes this block) -->
+    <div class="pos-grid">
+      <div class="pos-col">
+        <h3>Finance Leadership</h3>
+        <ul>
+          <li><a href="/cfo-recruiters">CFO</a></li>
+          <li><a href="/vp-of-finance-recruiters">VP of Finance</a></li>
+          <li><a href="/controller-recruiters">Controller</a></li>
+          <li><a href="/controller-recruiters">Assistant Controller</a></li>
+          <li><a href="/accounting-manager-recruiters">Accounting Manager</a></li>
+        </ul>
+      </div>
+      <div class="pos-col">
+        <h3>Accounting</h3>
+        <ul>
+          <li><a href="/senior-accountant-recruiters">Senior Accountant</a></li>
+          <li><a href="/staff-accountant-recruiters">Staff Accountant</a></li>
+          <li><a href="/cost-accountant-recruiters">Cost Accountant</a></li>
+          <li><a href="/bookkeeper-recruiters">Bookkeeper</a></li>
+        </ul>
+      </div>
+      <div class="pos-col">
+        <h3>FP&amp;A and Treasury</h3>
+        <ul>
+          <li><a href="/financial-analyst-recruiters">Financial Analyst</a></li>
+          <li><a href="/fpa-recruiters">FP&amp;A Manager</a></li>
+          <li><a href="/fpa-recruiters">FP&amp;A Analyst</a></li>
+          <li><a href="/treasury-analyst-recruiters">Treasury Analyst</a></li>
+          <li><a href="/treasury-analyst-recruiters">Cash Manager</a></li>
+        </ul>
+      </div>
+      <div class="pos-col">
+        <h3><a href="/tax-talent.html">Tax</a></h3>
+        <ul>
+          <li><a href="/tax-manager-recruiters">Tax Manager</a></li>
+          <li><a href="/tax-accountant-recruiters">Tax Accountant</a></li>
+          <li><a href="/tax-accountant-recruiters">Tax Senior</a></li>
+          <li><a href="/tax-accountant-recruiters">Tax Analyst</a></li>
+        </ul>
+      </div>
+      <div class="pos-col">
+        <h3>Payroll, AP and AR</h3>
+        <ul>
+          <li><a href="/payroll-recruiters">Payroll Manager</a></li>
+          <li><a href="/payroll-recruiters">Payroll Specialist</a></li>
+          <li>Accounts Payable</li>
+          <li>Accounts Receivable</li>
+          <li>Billing and Collections</li>
+        </ul>
+      </div>
+      <div class="pos-col">
+        <h3>Audit and Compliance</h3>
+        <ul>
+          <li>Internal Auditor</li>
+          <li>Audit Manager</li>
+        </ul>
+      </div>
+      <div class="pos-col">
+        <h3><a href="/temps.html">Contract and Interim</a></h3>
+        <ul>
+          <li>Interim CFO</li>
+          <li>Interim Controller</li>
+          <li>Contract Accountant</li>
+          <li>Month-End Close Support</li>
+        </ul>
+      </div>
+    </div>
+    <!-- POSITIONS:END -->
+  </div>
+</section>
+
+<!-- SEO_CITY_ROLE_LINKS_v1: links every live role and city page from the home page, the way
+     lawstaffgroup.net's "Legal Talent by City and Practice" block does. List only pages that are
+     in sitemap.xml. The held role and city pages (PR 38) stay out until they ship. -->
+<section class="home-band" id="by-role-and-city" style="padding-top:8px;">
+  <div class="container">
+    <div class="near-head">
+      <span class="section-label">Near You</span>
+      <h2>Accounting and Finance Talent <span class="near-accent">by Role and City</span></h2>
+    </div>
+    <div class="near-group">
+      <h3>Roles by city</h3>
+      <ul class="near-chips">
+        <li><a href="/staff-accountant-recruiters-atlanta">Atlanta Staff Accountant</a></li>
+        <li><a href="/staff-accountant-recruiters-marietta">Marietta Staff Accountant</a></li>
+        <li><a href="/senior-accountant-recruiters-atlanta">Atlanta Senior Accountant</a></li>
+        <li><a href="/senior-accountant-recruiters-alpharetta">Alpharetta Senior Accountant</a></li>
+        <li><a href="/accounting-manager-recruiters-atlanta">Atlanta Accounting Manager</a></li>
+        <li><a href="/accounting-manager-recruiters-alpharetta">Alpharetta Accounting Manager</a></li>
+        <li><a href="/accounting-manager-recruiters-marietta">Marietta Accounting Manager</a></li>
+        <li><a href="/controller-recruiters-atlanta">Atlanta Controller</a></li>
+        <li><a href="/cfo-recruiters-atlanta">Atlanta CFO</a></li>
+        <li><a href="/tax-manager-recruiters-atlanta">Atlanta Tax Manager</a></li>
+        <li><a href="/financial-analyst-recruiters-atlanta">Atlanta Financial Analyst</a></li>
+        <li><a href="/payroll-recruiters-atlanta">Atlanta Payroll</a></li>
+        <li><a href="/bookkeeper-recruiters-atlanta">Atlanta Bookkeeper</a></li>
+      </ul>
+    </div>
+    <div class="near-group">
+      <h3>Accounting recruiters in metro Atlanta</h3>
+      <ul class="near-chips">
+        <li><a href="/accounting-recruiters/">All Locations</a></li>
+        <li><a href="/accounting-recruiters/alpharetta-ga">Alpharetta</a></li>
+        <li><a href="/accounting-recruiters/buckhead-ga">Buckhead</a></li>
+        <li><a href="/accounting-recruiters/midtown-ga">Midtown</a></li>
+        <li><a href="/accounting-recruiters/sandy-springs-ga">Sandy Springs</a></li>
+        <li><a href="/accounting-recruiters/marietta-ga">Marietta</a></li>
+        <li><a href="/accounting-recruiters/cumberland-ga">Cumberland</a></li>
+        <li><a href="/accounting-recruiters/roswell-ga">Roswell</a></li>
+        <li><a href="/accounting-recruiters/johns-creek-ga">Johns Creek</a></li>
+        <li><a href="/accounting-recruiters/cumming-ga">Cumming</a></li>
+        <li><a href="/accounting-recruiters/duluth-ga">Duluth</a></li>
+        <li><a href="/accounting-recruiters/norcross-ga">Norcross</a></li>
+        <li><a href="/accounting-recruiters/athens-ga">Athens</a></li>
+        <li><a href="/accounting-recruiters/downtown-atlanta-ga">Downtown</a></li>
+        <li><a href="/accounting-recruiters/dunwoody-ga">Dunwoody</a></li>
+        <li><a href="/accounting-recruiters/kennesaw-ga">Kennesaw</a></li>
+        <li><a href="/accounting-recruiters/smyrna-ga">Smyrna</a></li>
+        <li><a href="/accounting-recruiters/woodstock-ga">Woodstock</a></li>
+        <li><a href="/accounting-recruiters/lawrenceville-ga">Lawrenceville</a></li>
+        <li><a href="/accounting-recruiters/suwanee-ga">Suwanee &amp; Buford</a></li>
+        <li><a href="/accounting-recruiters/decatur-ga">Decatur</a></li>
+        <li><a href="/accounting-recruiters/tucker-ga">Tucker</a></li>
+        <li><a href="/accounting-recruiters/chamblee-ga">Chamblee</a></li>
+        <li><a href="/accounting-recruiters/gainesville-ga">Gainesville</a></li>
+        <li><a href="/accounting-recruiters/college-park-ga">College Park &amp; Airport</a></li>
+        <li><a href="/accounting-recruiters/peachtree-city-ga">Peachtree City</a></li>
+        <li><a href="/accounting-recruiters/mcdonough-ga">McDonough</a></li>
+        <li><a href="/accounting-recruiters/douglasville-ga">Douglasville</a></li>
+        <li><a href="/accounting-recruiters/remote">Remote</a></li>
+      </ul>
+    </div>
+    <!-- NATIONAL_CITY_PAGES_v1: the metros lawstaffgroup.net lists, built by scripts/build_national_cities.py. -->
+    <div class="near-group">
+      <h3>Accounting recruiters across the U.S.</h3>
+      <ul class="near-chips">
+        <li><a href="/accounting-recruiters/new-york-ny">New York</a></li>
+        <li><a href="/accounting-recruiters/los-angeles-ca">Los Angeles</a></li>
+        <li><a href="/accounting-recruiters/san-francisco-ca">San Francisco Bay Area</a></li>
+        <li><a href="/accounting-recruiters/chicago-il">Chicago</a></li>
+        <li><a href="/accounting-recruiters/dallas-tx">Dallas–Fort Worth</a></li>
+        <li><a href="/accounting-recruiters/houston-tx">Houston</a></li>
+        <li><a href="/accounting-recruiters/austin-tx">Austin</a></li>
+        <li><a href="/accounting-recruiters/miami-fl">Miami</a></li>
+        <li><a href="/accounting-recruiters/boston-ma">Boston</a></li>
+        <li><a href="/accounting-recruiters/washington-dc">Washington, D.C.</a></li>
+        <li><a href="/accounting-recruiters/seattle-wa">Seattle</a></li>
+        <li><a href="/accounting-recruiters/denver-co">Denver</a></li>
+        <li><a href="/accounting-recruiters/charlotte-nc">Charlotte</a></li>
+        <li><a href="/accounting-recruiters/nashville-tn">Nashville</a></li>
+        <li><a href="/accounting-recruiters/phoenix-az">Phoenix</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <script>
 (function () {
   var track = document.getElementById("insightTrack");
@@ -937,7 +1132,7 @@
             <span class="brand-tag">Powered by NorthPoint</span>
           </span>
         </a>
-        <p>Specialized finance and accounting recruitment across Atlanta and the Southeast. Led by a Big 4 CPA who has been placing accounting and finance talent since 1998.</p>
+        <p>Specialized finance and accounting recruitment across the U.S. Led by a Big 4 CPA who has been placing accounting and finance talent since 1998.</p>
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
@@ -947,7 +1142,7 @@
           <li><a href="temps.html">Find Talent</a></li>
           <li><a href="candidates.html">Preview Candidate Profiles →</a></li>
           <li><a href="tax-talent.html">Tax Talent</a></li>
-          <li><a href="atlanta-hiring-trends.html">Atlanta Hiring Trends</a></li>
+          <li><a href="/atlanta-hiring-trends">Atlanta Hiring Trends</a></li>
           <li><a href="/salary-guide-2027">2027 Salary Guide</a></li>
           <li><a href="accounting-recruiters/">Locations We Serve</a></li>
           <li><a href="https://100xrecruiting.com/hiring-club/join?b=stafffinancial">Hiring Club</a></li>
@@ -955,6 +1150,21 @@
           <li><a href="https://www.northpointsearchgroup.com/">Part of NorthPoint Search Group</a></li>
         </ul>
       </div>
+      <!-- POSITIONS_FOOTER:START (scripts/build_positions.py writes this column) -->
+      <div class="footer-col">
+        <h4>Positions We Place</h4>
+        <ul>
+          <li><a href="/controller-recruiters">Controller</a></li>
+          <li><a href="/cfo-recruiters">CFO</a></li>
+          <li><a href="/vp-of-finance-recruiters">VP of Finance</a></li>
+          <li><a href="/fpa-recruiters">FP&amp;A</a></li>
+          <li><a href="/cost-accountant-recruiters">Cost Accountant</a></li>
+          <li><a href="/tax-accountant-recruiters">Tax Accountant</a></li>
+          <li><a href="/treasury-analyst-recruiters">Treasury Analyst</a></li>
+          <li><a href="/finance-recruiters">All Positions</a></li>
+        </ul>
+      </div>
+      <!-- POSITIONS_FOOTER:END -->
       <div class="footer-col">
         <h4>Contact</h4>
         <ul>

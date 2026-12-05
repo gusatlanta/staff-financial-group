@@ -76,7 +76,7 @@ def register(add):
             "Direct Hire or contract. The employment state belongs on the form.",
         ],
         [
-            "A remote flag is uncommon. This page reports it and falls back to the metro pool when the flag is too thin.",
+            "A remote flag is uncommon. Ask about remote work on the first call rather than relying on the flag.",
         ],
     )
     add(

@@ -314,9 +314,9 @@
               <a href="/financial-analyst-recruiters">Financial Analyst &amp; FP&amp;A</a>
               <a href="/tax-manager-recruiters">Tax Manager &amp; Tax Analyst</a>
                
-              <a href="services.html">Cost Accountant</a>
-              <a href="services.html">Treasury &amp; Cash Management</a>
-              <a href="services.html">Accounts Payable &amp; Receivable</a>
+              <a href="/cost-accountant-recruiters">Cost Accountant</a>
+              <a href="/treasury-analyst-recruiters">Treasury &amp; Cash Management</a>
+              <a href="/services.html">Accounts Payable &amp; Receivable</a>
               <a href="/payroll-recruiters">Payroll Manager</a>
               <a class="mega-all" href="services.html">All Direct Hire Specialties →</a>
             </div>
@@ -356,7 +356,7 @@
         </li>
         <li><a href="tax-talent.html">Tax Talent</a></li>
         <li class="has-mega insights-drop">
-          <a href="salary-guide.html">Hiring Insights <span class="chevron">▾</span></a>
+          <a href="/salary-guide-2027">Hiring Insights <span class="chevron">▾</span></a>
           <div class="dropdown-menu">
             <a href="atlanta-hiring-trends.html">Atlanta Hiring Trends</a>
             <a href="/salary-guide-2027">2027 Salary Guide</a>
@@ -566,7 +566,7 @@ document.getElementById('navToggle').addEventListener('click',function(){documen
             <span class="brand-tag">Powered by NorthPoint</span>
           </span>
         </a>
-        <p>Specialized finance and accounting recruitment across Atlanta and the Southeast. Led by a Big 4 CPA who has been placing accounting and finance talent since 1998.</p>
+        <p>Specialized finance and accounting recruitment across the U.S. Led by a Big 4 CPA who has been placing accounting and finance talent since 1998.</p>
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
@@ -585,6 +585,21 @@ document.getElementById('navToggle').addEventListener('click',function(){documen
           <li><a href="https://www.northpointsearchgroup.com/">Part of NorthPoint Search Group</a></li>
         </ul>
       </div>
+      <!-- POSITIONS_FOOTER:START (scripts/build_positions.py writes this column) -->
+      <div class="footer-col">
+        <h4>Positions We Place</h4>
+        <ul>
+          <li><a href="/controller-recruiters">Controller</a></li>
+          <li><a href="/cfo-recruiters">CFO</a></li>
+          <li><a href="/vp-of-finance-recruiters">VP of Finance</a></li>
+          <li><a href="/fpa-recruiters">FP&amp;A</a></li>
+          <li><a href="/cost-accountant-recruiters">Cost Accountant</a></li>
+          <li><a href="/tax-accountant-recruiters">Tax Accountant</a></li>
+          <li><a href="/treasury-analyst-recruiters">Treasury Analyst</a></li>
+          <li><a href="/finance-recruiters">All Positions</a></li>
+        </ul>
+      </div>
+      <!-- POSITIONS_FOOTER:END -->
       <div class="footer-col">
         <h4>Contact</h4>
         <ul>
@@ -636,7 +651,7 @@ function renderCard(c, isTemp) {
   const startDate = isTemp && c.start_date ? `<div style="font-size:.78rem;color:var(--gold-dark);font-weight:600;margin-top:2px;">Available: ${escHtml(c.start_date)}</div>` : '';
   const mark = isTemp
     ? `<div class="cand-avatar" style="color:#fff"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></div>`
-    : `<img class="cand-mark" src="img/sfg-mark.png" alt="Staff Financial" width="22" height="26">`;
+    : `<img class="cand-mark" src="img/sfg-mark.png" alt="Staff Financial Group" width="22" height="26">`;
   return `
     <div class="cand-card">
       <div class="cand-header">

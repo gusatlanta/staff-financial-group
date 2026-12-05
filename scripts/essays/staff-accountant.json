@@ -1,0 +1,103 @@
+{
+  "_note": "FINISH_HELD_ROLE_PAGES_v1 (Gus 11-29): FAQs for city pages that ship with only the live search. Other keys fall back to the notes and stat FAQs as before.",
+  "buckhead": {
+    "faqs": [
+      {
+        "q": "What does a Buckhead staff accountant usually work on?",
+        "a": "Entries and reconciliations for a controller who sits near an owner or a partner: property statements, investment accounts, practice billing, or a family company's books. Say which of those your seat touches before you post it."
+      },
+      {
+        "q": "Will a Buckhead office need more days on site?",
+        "a": "Often. Partners and owners on Peachtree tend to want people in the room, and parking is part of the cost of the job. Put the office days and the parking plan in the offer."
+      },
+      {
+        "q": "Can we start a staff accountant on contract?",
+        "a": "Yes. Contract or temp-to-hire lets you see the work through a close first. Staff Financial Group payrolls the contract period, and you can hire the person directly later."
+      },
+      {
+        "q": "How do we see staff accountants near Buckhead?",
+        "a": "Use the search on this page. It loads live candidate previews near Buckhead, and you can change the ZIP, the miles, or the title. Pick up to five and a recruiter will follow up."
+      }
+    ]
+  },
+  "sandy-springs": {
+    "faqs": [
+      {
+        "q": "What does a Perimeter staff accountant prepare?",
+        "a": "Schedules for a headquarters reporting package or a hospital department: accruals, reconciliations, and the support a senior or a parent company reviews. Say which kind of employer you are, because the work differs."
+      },
+      {
+        "q": "Where do Sandy Springs staff accountants commute from?",
+        "a": "Dunwoody, Roswell, Brookhaven, and the north side of Atlanta, plus riders on the MARTA Red Line to the Sandy Springs and Medical Center stations. A seat near the train widens the pool."
+      },
+      {
+        "q": "Can a contract staff accountant cover a close before we hire?",
+        "a": "Yes. Contract or temp-to-hire covers the close while you decide. Staff Financial Group payrolls the contract period, and you can hire the person directly later."
+      },
+      {
+        "q": "How do we see staff accountants near Sandy Springs?",
+        "a": "Use the search on this page. It loads live candidate previews near Sandy Springs. Change the ZIP or the miles to widen it, then pick up to five for a recruiter to follow up on."
+      }
+    ]
+  },
+  "alpharetta": {
+    "faqs": [
+      {
+        "q": "What does an Alpharetta staff accountant work on?",
+        "a": "On the GA-400 corridor the work is often revenue coding, deferred revenue schedules, and bank and card reconciliations for a software, payments, or services company. Ask whether the role touches billing before you hire."
+      },
+      {
+        "q": "Do Alpharetta staff accountants expect hybrid work?",
+        "a": "Many do, especially at technology companies. Close week is usually in the office. State the office days in the posting so the drive from Cumming or Roswell is not a surprise."
+      },
+      {
+        "q": "Can we start with a contract staff accountant?",
+        "a": "Yes. Temp-to-hire lets you see a full close before an offer. Staff Financial Group payrolls the contract period, and you can hire the person directly later."
+      },
+      {
+        "q": "How do we see staff accountants near Alpharetta?",
+        "a": "Use the search on this page. It loads live candidate previews near Alpharetta, and you can narrow by years, skills, or education before you pick up to five for a recruiter."
+      }
+    ]
+  },
+  "johns-creek": {
+    "faqs": [
+      {
+        "q": "What does a Johns Creek staff accountant work on?",
+        "a": "Johns Creek employers near Medlock Bridge include technology, life sciences, and healthcare companies. The staff accountant posts entries, reconciles accounts, and builds the schedules a controller reviews. Ask how much of the role is billing or inventory."
+      },
+      {
+        "q": "Where do Johns Creek staff accountants commute from?",
+        "a": "Duluth, Suwanee, Alpharetta, Cumming, and Roswell. Many live north of the river and would rather not drive to Perimeter or Midtown, so a Johns Creek seat is a selling point."
+      },
+      {
+        "q": "Can we start a staff accountant on contract?",
+        "a": "Yes. Contract or temp-to-hire lets you see the work through a close first. Staff Financial Group payrolls the contract period, and you can hire the person directly later."
+      },
+      {
+        "q": "How do we see staff accountants near Johns Creek?",
+        "a": "Use the search on this page. It loads live candidate previews near Johns Creek, and you can change the miles or the title before you pick up to five for a recruiter."
+      }
+    ]
+  },
+  "remote": {
+    "faqs": [
+      {
+        "q": "Can a staff accountant work fully remote?",
+        "a": "Yes, when the close, the approvals, and the files all live in shared systems. Few candidate profiles set the remote flag, so ask about remote work on the first call rather than relying on it."
+      },
+      {
+        "q": "Do we have to hire in Georgia for a remote staff accountant?",
+        "a": "No. Direct Hire works in any state. For contract roles we payroll as Employer of Record in the states we support, and we confirm the state at the start of the search."
+      },
+      {
+        "q": "How do remote staff accountants stay on the close calendar?",
+        "a": "Write the calendar into the job note: due dates, the review meeting, and the hours you need them online. Candidates who have worked remote before will ask for it anyway."
+      },
+      {
+        "q": "How do we see remote staff accountant candidates?",
+        "a": "Use the search on this page. Leave the ZIP blank to see candidates in every location, then pick up to five for a recruiter to confirm who will work remote."
+      }
+    ]
+  }
+}

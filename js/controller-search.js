@@ -4,7 +4,12 @@
    Titles:  GET https://100xrecruiting.com/api/public/search-titles?q=  (max 10, titles only).
    If that call fails, suggestions fall back to the public title catalog.
    Cards show at most 9: ref, title, city, state, degree, and titles when the API sends it.
-   The count uses the real total key. It never invents a larger number. */
+   The count uses the real total key. It never invents a larger number.
+   SEARCH_CITY_FIRST_v1: the search needs a ZIP, so on load it uses the page's own
+   data-zip and data-miles (Buckhead, Marietta...). If that comes back empty it widens
+   to metro Atlanta and says so. A ZIP the visitor enters is searched as is.
+   SEARCH_MILES_FIX_v1: the search takes 10, 25 or 50 miles (anything else runs as 25),
+   so metro Atlanta is 50 miles and the radius menu offers only those three. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -131,7 +136,7 @@
 
   function resultCity(data) {
     if (!data || typeof data !== "object" || Array.isArray(data)) return "";
-    return cleanText(data.city, 80);
+    return cleanText(data.city, 80) || cleanText(data.near, 80);
   }
 
   function countLine(shown, total) {
@@ -218,8 +223,48 @@
     return out;
   }
 
+  /* For a ZIP the visitor entered. Page searches use the page's own wording (data-place). */
   function placePhrase(city) {
-    return city ? "near " + city : "in Atlanta";
+    return city ? "near " + city : "near your ZIP";
+  }
+
+  /* Where the search goes when this page loads: the page's own ZIP first, then metro
+     Atlanta if that is empty. The 100X search needs a ZIP, so pages without one
+     (remote roles, the role index) start at metro Atlanta. */
+  /* The 100X search takes 10, 25 or 50 miles and reads anything else as 25
+     (MILES_CHOICES in its public_candidate_search.py), so metro Atlanta is 50. */
+  var API_MILES = ["10", "25", "50"];
+  var METRO_STEP = { zip: "30303", miles: "50", place: "in metro Atlanta" };
+
+  function apiMiles(miles) {
+    miles = cleanText(miles, 3);
+    return API_MILES.indexOf(miles) !== -1 ? miles : "25";
+  }
+
+  function locationSteps(zip, miles, place) {
+    zip = cleanText(zip, 10);
+    place = cleanText(place, 80);
+    var steps = [];
+    /* A page that already says "in metro Atlanta" (the role hubs) searches metro Atlanta. */
+    if (ZIP_PATTERN.test(zip) && place !== METRO_STEP.place) {
+      steps.push({ zip: zip, miles: apiMiles(miles), place: place || "near " + zip });
+    }
+    var first = steps[0];
+    if (!first || first.zip !== METRO_STEP.zip || Number(first.miles) < Number(METRO_STEP.miles)) {
+      steps.push(METRO_STEP);
+    }
+    return steps;
+  }
+
+  function widenNote(role, from, to) {
+    return "No " + role + " candidates " + from.place + " right now, so these are " + to.place + ".";
+  }
+
+  function emptyNote(role, place, ownZip) {
+    var line = "No matching " + role + " candidates " + place + " right now.";
+    if (ownZip) line += " Try a wider radius, or call " + RECRUITER_PHONE + " and a recruiter will look for you.";
+    else line += " Call " + RECRUITER_PHONE + " and a recruiter will look for you.";
+    return line;
   }
 
   function refId(item) {
@@ -332,7 +377,16 @@
     var clearTitleBtn = document.getElementById("talent-clear-title");
     var previewBtn = document.getElementById("talent-preview");
 
-    var applied = { zip: "", miles: "", skills: [], edu: "", minYears: "" };
+    var pageSteps = locationSteps(
+      rootEl.getAttribute("data-zip"),
+      rootEl.getAttribute("data-miles"),
+      rootEl.getAttribute("data-place")
+    );
+    var applied = { zip: pageSteps[0].zip, miles: pageSteps[0].miles, skills: [], edu: "", minYears: "" };
+    /* True once the visitor applies a ZIP of their own; then there is no widening. */
+    var ownLocation = false;
+    var searchSeq = 0;
+    var widenEl = null;
     var selected = [];
     var skillChoices = [];
     var searchTimer = 0;
@@ -344,8 +398,29 @@
       return titleInput ? titleInput.value.trim() : "";
     }
 
+    /* The page's own wording ("Controller", or "accounting" ... "by role" on the role index),
+       kept when no job title is chosen. */
+    var defaultRole = (roleEl && roleEl.textContent.trim()) || "Controller";
+    var defaultPlace = placeEl ? placeEl.textContent : "";
+
+    function roleName() {
+      return titleValue() || defaultRole;
+    }
+
     function updateRole() {
-      if (roleEl) roleEl.textContent = titleValue() || "Controller";
+      if (roleEl) roleEl.textContent = roleName();
+    }
+
+    function setWidened(text) {
+      if (!widenEl && text && countEl && countEl.parentNode) {
+        widenEl = document.createElement("p");
+        widenEl.id = "talent-widened";
+        widenEl.className = "talent-count";
+        countEl.parentNode.insertBefore(widenEl, countEl.nextSibling);
+      }
+      if (!widenEl) return;
+      widenEl.textContent = text;
+      widenEl.hidden = !text;
     }
 
     function optInHref(withRefs) {
@@ -512,9 +587,10 @@
         gridEl.textContent = "";
       }
       if (limitEl) limitEl.hidden = true;
+      setWidened("");
     }
 
-    function showEmpty() {
+    function showEmpty(message, place) {
       selected = [];
       if (countEl) countEl.hidden = true;
       if (bannerEl) bannerEl.hidden = true;
@@ -523,24 +599,31 @@
         gridEl.textContent = "";
       }
       if (limitEl) limitEl.hidden = true;
-      if (placeEl) placeEl.textContent = placePhrase("");
-      if (emptyEl) emptyEl.hidden = false;
+      setWidened("");
+      if (placeEl && place) placeEl.textContent = place;
+      if (emptyEl) {
+        emptyEl.textContent = "";
+        if (message) {
+          var line = document.createElement("p");
+          line.className = "talent-empty";
+          line.textContent = message;
+          emptyEl.appendChild(line);
+        }
+        emptyEl.hidden = false;
+      }
       updateLinks();
     }
 
-    function showResults(data) {
+    function showResults(data, step, widenedFrom) {
       var items = resultItems(data);
-      if (!items.length) {
-        showEmpty();
-        return;
-      }
       var keep = {};
       items.forEach(function (item) {
         var ref = refId(item);
         if (ref) keep[ref] = true;
       });
       selected = selected.filter(function (ref) { return keep[ref]; }).slice(0, MAX_SELECT);
-      if (placeEl) placeEl.textContent = placePhrase(resultCity(data));
+      if (placeEl) placeEl.textContent = ownLocation ? placePhrase(resultCity(data)) : step.place;
+      setWidened(widenedFrom ? widenNote(roleName(), widenedFrom, step) : "");
       if (countEl) {
         countEl.hidden = false;
         countEl.textContent = countLine(items.length, resultTotal(data));
@@ -572,7 +655,7 @@
       var mark = document.createElement("img");
       mark.className = "talent-mark";
       mark.src = "/img/sfg-mark.png";
-      mark.alt = "Staff Financial";
+      mark.alt = "Staff Financial Group";
       mark.width = 22;
       mark.height = 26;
       wrap.appendChild(mark);
@@ -668,15 +751,34 @@
       return card;
     }
 
-    function search() {
+    /* stepIndex walks pageSteps (the page's city, then metro Atlanta) until one has
+       candidates. A ZIP the visitor entered is a single step. */
+    function search(stepIndex) {
       if (searchAbort) searchAbort.abort();
       searchAbort = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var seq = ++searchSeq;
+      var steps = ownLocation
+        ? [{ zip: applied.zip, miles: applied.miles || "25", place: "" }]
+        : pageSteps;
+      var index = typeof stepIndex === "number" ? stepIndex : 0;
+      var step = steps[index];
+      if (!ownLocation) {
+        applied.zip = step.zip;
+        applied.miles = step.miles;
+        if (placeEl) placeEl.textContent = step.place;
+        syncPills();
+      }
       showLoading();
       updateRole();
+      updateLinks();
+      if (!titleValue()) {
+        showEmpty("Choose a job title to preview candidates.", defaultPlace);
+        return;
+      }
       var params = new URLSearchParams();
       params.set("title", titleValue());
-      params.set("zip", applied.zip);
-      params.set("miles", applied.zip ? (applied.miles || "25") : "");
+      params.set("zip", step.zip);
+      params.set("miles", step.miles);
       params.set("min_years", applied.minYears);
       params.set("skills", applied.skills.join(","));
       params.set("edu", applied.edu);
@@ -687,10 +789,21 @@
           if (!res.ok) throw new Error("search failed");
           return res.json();
         })
-        .then(showResults)
+        .then(function (data) {
+          if (seq !== searchSeq) return;
+          if (resultItems(data).length) {
+            showResults(data, step, index > 0 ? steps[0] : null);
+          } else if (index + 1 < steps.length) {
+            search(index + 1);
+          } else {
+            var place = ownLocation ? placePhrase(resultCity(data)) : step.place;
+            showEmpty(emptyNote(roleName(), place, ownLocation), place);
+          }
+        })
         .catch(function (err) {
           if (err && err.name === "AbortError") return;
-          showEmpty();
+          if (seq !== searchSeq) return;
+          showEmpty("The candidate preview is not loading right now. Call " + RECRUITER_PHONE + " and a recruiter will look for you.");
         });
     }
 
@@ -750,6 +863,8 @@
         return;
       }
       if (zipError) zipError.hidden = true;
+      /* An empty ZIP goes back to the page's own location. */
+      ownLocation = !!zip;
       applied.zip = zip;
       applied.miles = zip && milesInput ? milesInput.value : "";
       closePanels();
@@ -786,6 +901,7 @@
     }
 
     function clearLocation() {
+      ownLocation = false;
       applied.zip = "";
       applied.miles = "";
       if (zipInput) zipInput.value = "";
@@ -822,6 +938,7 @@
     }
 
     function clearAll() {
+      ownLocation = false;
       applied.zip = "";
       applied.miles = "";
       applied.skills = [];
@@ -1120,6 +1237,13 @@
     });
     syncClearTitle();
 
+    /* Built pages offer 40 and 100 miles, which the search runs as 25. Keep only real choices. */
+    if (milesInput) {
+      Array.prototype.slice.call(milesInput.options).forEach(function (option) {
+        if (API_MILES.indexOf(option.value) === -1) option.parentNode.removeChild(option);
+      });
+      milesInput.value = applied.miles;
+    }
     fillChoices(eduList, "talent-edu", DEFAULT_EDU, "");
     fillChoices(yearsList, "talent-years", DEFAULT_YEARS, "");
     updateRole();
@@ -1138,6 +1262,9 @@
     resultCity: resultCity,
     countLine: countLine,
     placePhrase: placePhrase,
+    locationSteps: locationSteps,
+    widenNote: widenNote,
+    emptyNote: emptyNote,
     refId: refId,
     titlesHeld: titlesHeld,
     whereText: whereText,
