@@ -397,11 +397,10 @@
     <div id="talentBanner" class="talent-banner" hidden>
       <div>
         <h3 class="talent-banner-title">Let’s talk about your shortlist</h3>
-        <p>Choose up to five profiles and tell us what you’re looking for. Prefer to talk now? Call <a href="tel:+16787775627">678-777-5627</a>.</p>
+        <p>Tell us what you’re looking for. Prefer to talk now? Call <a href="tel:+16787775627">678-777-5627</a>.</p>
       </div>
       <a id="talentConnect" class="talent-connect" href="/opt-in.html">Get Started Now</a>
     </div>
-    <p id="talentLimit" class="talent-limit" hidden>You can pick up to 5 people.</p>
     <div class="talent-grid" id="talentGrid"></div>
     <p class="talent-empty" id="talentEmpty" hidden></p>
   </div>
@@ -487,7 +486,6 @@
   var TITLES_URL = "https://100xrecruiting.com/api/public/search-titles";
   var BRAND = "stafffinancial";
   var TITLE_WAIT = 200;
-  var MAX_SELECT = 5;
   var titleTimer = 0;
   var titleAbort = null;
   var titleInput = document.getElementById("htTitle");
@@ -499,9 +497,7 @@
   var filters = document.getElementById("heroFilters");
   var bannerEl = document.getElementById("talentBanner");
   var connectEl = document.getElementById("talentConnect");
-  var limitEl = document.getElementById("talentLimit");
   var applied = { location: [], skill: [], edu: [], years: [] };
-  var selected = [];
   var currentQ = "";
   var runNo = 0;
   var openName = "";
@@ -847,28 +843,28 @@
     fillGroup("edu", "eduOpts", facets.education);
     fillGroup("years", "yearOpts", facets.years);
     grid.textContent = "";
+    markPills();
+    if (connectEl) {
+      var q = new URLSearchParams();
+      if (currentQ) q.set("title", currentQ);
+      connectEl.setAttribute("href", "/opt-in.html" + (q.toString() ? "?" + q.toString() : ""));
+    }
+    // As on main: the shortlist banner shows even when nobody matched, so "schedule a call" has a button.
+    if (bannerEl) bannerEl.hidden = false;
     if (!rows.length) {
       stopProgress();
       var filtering = applied.location.length || applied.skill.length || applied.edu.length || applied.years.length;
       countEl.textContent = filtering ? "No candidates matched those filters." : "No candidates matched that title.";
       emptyEl.hidden = false;
       emptyEl.textContent = "Try another title, or schedule a call.";
-      if (bannerEl) bannerEl.hidden = true;
       return;
     }
     endProgress();
     emptyEl.hidden = true;
-    if (bannerEl) bannerEl.hidden = false;
     var shown = rows.length;
     var total = typeof data.total === "number" ? data.total : shown;
     countEl.textContent = total > shown ? ("Top " + shown + " of " + fmtCount(total) + " candidates") : (shown + (shown === 1 ? " candidate" : " candidates"));
     rows.forEach(function (c) { grid.appendChild(card(c)); });
-    if (connectEl) {
-      var q = new URLSearchParams();
-      if (currentQ) q.set("title", currentQ);
-      connectEl.setAttribute("href", "/opt-in.html" + (q.toString() ? "?" + q.toString() : ""));
-    }
-    markPills();
   }
   function card(c) {
     var el = document.createElement("article");
@@ -936,7 +932,6 @@
     currentQ = q || "";
     titleInput.value = currentQ;
     setClear();
-    if (limitEl) limitEl.hidden = true;
     countEl.textContent = "Searching our candidates…";
     startProgress();
     function once() {
