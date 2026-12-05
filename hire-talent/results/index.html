@@ -882,16 +882,30 @@
       });
       el.appendChild(chips);
     }
-    if (c.resume_url) {
-      var link = document.createElement("a");
-      link.className = "talent-resume";
-      link.href = c.resume_url;
+    // As on main: link only a résumé page on 100X or this site. Without one (the search leaves
+    // resume_url out when PUBLIC_FULL_SEARCH_SECRET is not set), offer the request form instead.
+    var link = document.createElement("a");
+    link.className = "talent-resume";
+    var preview = resumeHref(c);
+    if (preview) {
+      link.href = preview;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = "View digital résumé";
-      el.appendChild(link);
+    } else {
+      var ask = new URLSearchParams();
+      var askTitle = currentQ || c.title || "";
+      if (askTitle) ask.set("title", askTitle);
+      link.href = "/opt-in.html" + (ask.toString() ? "?" + ask.toString() : "");
+      link.textContent = "Ask about this candidate";
     }
+    el.appendChild(link);
     return el;
+  }
+  function resumeHref(c) {
+    var u = c && typeof c.resume_url === "string" ? c.resume_url.trim() : "";
+    if (/^https:\/\/([a-z0-9-]+\.)?(100xrecruiting\.com|stafffinancial\.com)\//i.test(u)) return u;
+    return "";
   }
   function run(q) {
     var mine = ++runNo;
