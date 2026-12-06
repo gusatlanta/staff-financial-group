@@ -47,8 +47,13 @@ class HiringClubNavTest(unittest.TestCase):
                 rel,
             )
             self.assertIn("$249", text, rel)
+            self.assertIn(
+                '<p class="jtc-price">$249 <span class="jtc-per">a year</span></p>\n'
+                "      <p class=\"jtc-later\">Join by Dec 31, then $399.</p>",
+                text,
+                rel,
+            )
             self.assertNotIn("After December 31", text, rel)
-            self.assertNotIn("$399", text, rel)
 
 
 
