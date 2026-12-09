@@ -46,10 +46,10 @@ class HiringClubNavTest(unittest.TestCase):
                 text,
                 rel,
             )
-            self.assertIn("$249", text, rel)
+            self.assertIn("$995", text, rel)
             self.assertIn(
-                '<p class="jtc-price">$249 <span class="jtc-per">a year</span></p>\n'
-                "      <p class=\"jtc-later\">Join by Dec 31, then $399.</p>",
+                '<p class="jtc-price">$995 <span class="jtc-per">a year</span></p>\n'
+                "      <p class=\"jtc-later\">One plan. A year of membership.</p>",
                 text,
                 rel,
             )
