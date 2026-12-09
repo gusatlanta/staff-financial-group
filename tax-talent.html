@@ -375,6 +375,7 @@ function card(c) {
     + ((c.credentials || []).length ? '<div class="tax-k">Credentials</div><div class="tax-v">' + esc(c.credentials.join(" · ")) + "</div>" : "")
     + ((c.return_types || []).length ? '<div class="tax-k">Returns prepared / reviewed</div>' + tags(c.return_types) : "")
     + ((c.specialties || []).length ? '<div class="tax-k">Specialties</div>' + tags(c.specialties) : "")
+    + (c.prep_review ? '<div class="tax-k">Prepare vs. review</div><div class="tax-v">' + esc(c.prep_review) + "</div>" : "")
     + (c.review_level ? '<div class="tax-k">Review</div><div class="tax-v">' + esc(c.review_level) + "</div>" : "")
     + (sws.length ? '<div class="tax-k">Software</div><div class="tax-v">' + esc(sws.join(" · ")) + "</div>" : "")
     + ((c.clients || []).length ? '<div class="tax-k">Clients</div><div class="tax-v">' + esc(c.clients.join(", ")) + "</div>" : "")
