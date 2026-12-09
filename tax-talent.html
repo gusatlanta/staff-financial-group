@@ -243,6 +243,7 @@
   <div class="tax-filters" id="taxFilters"></div>
   <div class="tax-count" id="taxCount">Loading tax candidates…</div>
   <div class="tax-grid" id="taxGrid"></div>
+  <div style="text-align:center;margin:28px 0 8px"><button class="tax-req" id="taxMore" style="display:none" onclick="taxShowMore()">Show more candidates</button></div>
   <p class="tax-cta">Don't see the right fit? <a href="opt-in.html">Tell us what you need</a> and we'll find them.</p>
 </main>
 
@@ -400,14 +401,31 @@ function card(c) {
     + '<div class="tax-foot">' + (c.share_url ? '<a href="' + esc(c.share_url) + '" target="_blank" rel="noopener">Preview candidate →</a>' : "")
     + '<button class="tax-req" onclick="openModal(' + Number(c.id) + ', \'' + esc(c.title).replace(/'/g, "&#39;") + '\')">Request this candidate</button></div></div>';
 }
+// Show more: the page starts with the top 48; the button pulls the whole bench (?all=1) once, then reveals 48 at a time.
+const TAX_ALL_API = "https://100xrecruiting.com/api/public/tax-candidates?all=1";
+let taxTotal = 0, taxShown = 48, taxAllLoaded = false, taxLoadingAll = false;
 function drawTax() {
-  const list = TAX.filter(matches);
+  const list = TAX.filter(matches), shown = list.slice(0, taxShown);
+  const total = Math.max(taxTotal, TAX.length);
   document.getElementById("taxCount").textContent = TAX.length
-    ? (list.length + " of " + TAX.length + " tax candidates available now") : "";
-  document.getElementById("taxGrid").innerHTML = list.length ? list.map(card).join("")
+    ? ("Showing " + shown.length + " of " + (taxAllLoaded ? list.length : total) + " tax candidates available now") : "";
+  document.getElementById("taxGrid").innerHTML = list.length ? shown.map(card).join("")
     : '<div class="tax-empty">' + (TAX.length ? "No one matches that filter yet." : "New tax candidates are being added - check back soon, or <a href=\"opt-in.html\">tell us what you need</a>.") + "</div>";
+  const more = document.getElementById("taxMore");
+  const canMore = TAX.length && (list.length > shown.length || (!taxAllLoaded && total > TAX.length));
+  more.style.display = canMore ? "" : "none";
+  more.disabled = taxLoadingAll;
+  more.textContent = taxLoadingAll ? "Loading…" : "Show more candidates";
 }
-fetch(TAX_API).then(r => r.json()).then(d => { TAX = (d && d.candidates) || []; drawTax(); })
+function taxShowMore() {
+  if (taxAllLoaded) { taxShown += 48; drawTax(); return; }
+  taxLoadingAll = true; drawTax();
+  fetch(TAX_ALL_API).then(r => r.json()).then(d => {
+    const all = (d && d.candidates) || [];
+    if (all.length) { TAX = all; taxTotal = d.total || all.length; taxAllLoaded = true; taxShown += 48; }
+  }).catch(() => {}).finally(() => { taxLoadingAll = false; drawTax(); });
+}
+fetch(TAX_API).then(r => r.json()).then(d => { TAX = (d && d.candidates) || []; taxTotal = (d && d.total) || TAX.length; drawTax(); })
   .catch(() => { document.getElementById("taxCount").textContent = ""; drawTax(); });
 drawFilters();
 
