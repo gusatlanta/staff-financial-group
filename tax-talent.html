@@ -391,10 +391,10 @@ function card(c) {
   return '<div class="tax-card"><h3>' + esc(c.title) + "</h3>"
     + '<div class="tax-loc">' + esc(c.location) + (c.years ? " · " + esc(c.years) + " years in tax" : "") + "</div>"
     + '<div class="tax-badges">' + (c.badges || []).map(b => '<span class="tax-badge' + (b === "Remote" ? " remote" : "") + '">' + esc(b) + "</span>").join("") + "</div>"
+    + prepReview(c.prep_review)
     + ((c.credentials || []).length ? '<div class="tax-k">Credentials</div><div class="tax-v">' + esc(c.credentials.join(" · ")) + "</div>" : "")
     + ((c.return_types || []).length ? '<div class="tax-k">Returns prepared / reviewed</div>' + tags(c.return_types) : "")
     + ((c.specialties || []).length ? '<div class="tax-k">Specialties</div>' + tags(c.specialties) : "")
-    + prepReview(c.prep_review)
     + (c.review_level ? '<div class="tax-k">Review</div><div class="tax-v">' + esc(c.review_level) + "</div>" : "")
     + (sws.length ? '<div class="tax-k">Software</div><div class="tax-v">' + esc(sws.join(" · ")) + "</div>" : "")
     + ((c.clients || []).length ? '<div class="tax-k">Clients</div><div class="tax-v">' + esc(c.clients.join(", ")) + "</div>" : "")
