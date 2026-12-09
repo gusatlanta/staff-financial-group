@@ -42,6 +42,14 @@
     .tax-badge { background: #fff4dc; color: #8a5a00; border: 1px solid #f3d38c; border-radius: 6px; padding: 2px 9px;
       font-size: .76rem; font-weight: 700; }
     .tax-badge.remote { background: #e6f6fa; color: #11647a; border-color: #a8dde9; }
+    .tax-split { margin: 10px 0 4px; padding: 10px 12px; background: #eef7ff; border: 1px solid #bcdcf7; border-radius: 10px; }
+    .tax-split-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .tax-split-rev { font-size: .95rem; color: var(--navy); font-weight: 700; }
+    .tax-split-rev b { font-size: 1.5rem; color: var(--blue); }
+    .tax-split-prep { font-size: .82rem; color: var(--text-muted); }
+    .tax-split-bar { height: 8px; background: #d5dde6; border-radius: 4px; overflow: hidden; margin-top: 6px; }
+    .tax-split-bar i { display: block; height: 100%; background: var(--blue); border-radius: 4px; }
+    .tax-split-est { font-size: .7rem; color: var(--text-muted); margin-top: 4px; font-style: italic; }
     .tax-k { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted);
       margin-top: 9px; }
     .tax-v { font-size: .9rem; color: var(--text); }
@@ -366,6 +374,16 @@ function matches(c) {
   if (["1065", "1120", "1040"].includes(taxFilter)) return (c.return_types || []).some(r => r.includes(taxFilter));
   return true;
 }
+function prepReview(label) {
+  // "about 35% preparing · 65% reviewing" -> highlighted bar. Reviewers are the scarce side, so review leads.
+  const m = /(\d+)%\s*preparing\D+(\d+)%\s*reviewing/i.exec(label || "");
+  if (!m) return "";
+  const p = +m[1], r = +m[2], est = /^about/i.test(label);
+  return '<div class="tax-split"><div class="tax-split-top"><span class="tax-split-rev"><b>' + r + '%</b> reviewing</span>'
+    + '<span class="tax-split-prep">' + p + '% preparing</span></div>'
+    + '<div class="tax-split-bar"><i style="width:' + r + '%"></i></div>'
+    + (est ? '<div class="tax-split-est">Estimated from title and experience</div>' : "") + "</div>";
+}
 function card(c) {
   const sw = c.software || {}, sws = [sw.primary, ...(sw.other || [])].filter(Boolean);
   const tags = a => '<div class="tax-tags">' + a.map(x => '<span class="tax-tag">' + esc(x) + "</span>").join("") + "</div>";
@@ -375,7 +393,7 @@ function card(c) {
     + ((c.credentials || []).length ? '<div class="tax-k">Credentials</div><div class="tax-v">' + esc(c.credentials.join(" · ")) + "</div>" : "")
     + ((c.return_types || []).length ? '<div class="tax-k">Returns prepared / reviewed</div>' + tags(c.return_types) : "")
     + ((c.specialties || []).length ? '<div class="tax-k">Specialties</div>' + tags(c.specialties) : "")
-    + (c.prep_review ? '<div class="tax-k">Prepare vs. review</div><div class="tax-v">' + esc(c.prep_review) + "</div>" : "")
+    + prepReview(c.prep_review)
     + (c.review_level ? '<div class="tax-k">Review</div><div class="tax-v">' + esc(c.review_level) + "</div>" : "")
     + (sws.length ? '<div class="tax-k">Software</div><div class="tax-v">' + esc(sws.join(" · ")) + "</div>" : "")
     + ((c.clients || []).length ? '<div class="tax-k">Clients</div><div class="tax-v">' + esc(c.clients.join(", ")) + "</div>" : "")
