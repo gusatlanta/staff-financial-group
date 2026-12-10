@@ -3,8 +3,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NAV_HREF = "https://100xrecruiting.com/hiring-club/join?b=stafffinancial"
-JOIN_HREF = "https://100xrecruiting.com/hiring-club/join?b=stafffinancial"
+NAV_HREF = "https://100xrecruiting.com/hiring-club?b=stafffinancial"
+JOIN_HREF = "https://100xrecruiting.com/hiring-club/join?register=1&b=stafffinancial#join-form"
 PILL = (
     'href="' + NAV_HREF + '" style="font-weight:700;white-space:nowrap;">Hiring Club'
     '<span style="display:inline-block;margin-left:.35rem;padding:.08rem .45rem;'
@@ -46,10 +46,10 @@ class HiringClubNavTest(unittest.TestCase):
                 text,
                 rel,
             )
-            self.assertIn("$995", text, rel)
+            self.assertIn("$99 ", text, rel)
             self.assertIn(
-                '<p class="jtc-price">$995 <span class="jtc-per">a year</span></p>\n'
-                "      <p class=\"jtc-later\">One plan. A year of membership.</p>",
+                '<p class="jtc-price">$99 <span class="jtc-per">a month</span></p>\n'
+                "      <p class=\"jtc-later\">Or $990 a year (two months free).</p>",
                 text,
                 rel,
             )
