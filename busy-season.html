@@ -37,7 +37,6 @@
       --radius: 12px;
       --shadow: 0 16px 40px rgba(11, 42, 74, 0.12);
       --header-h: 80px;
-      --bar-h: 64px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -49,7 +48,6 @@
       color: var(--text);
       background: var(--bg);
       line-height: 1.6;
-      padding-bottom: var(--bar-h);
     }
 
     img { max-width: 100%; height: auto; display: block; }
@@ -110,33 +108,18 @@
     .btn-outline:hover { border-color: var(--blue); color: var(--blue); background: var(--bg); }
 
     /* Header */
-    header.site {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-      height: var(--header-h);
-    }
-    .header-inner {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
+    header.site { background: var(--white); border-bottom: 3px solid var(--blue); height: var(--header-h); }
+    .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .logo img { height: 52px; width: auto; }
-    .header-cta { flex-shrink: 0; }
+    .header-nav { display: flex; align-items: center; gap: 22px; font-weight: 600; font-size: 0.98rem; }
+    .header-nav a { color: var(--navy); text-decoration: none; }
+    .header-nav a:hover { color: var(--blue); }
 
     /* Hero — headline, proof subline, video, one primary CTA above the fold */
     .hero {
       background: linear-gradient(180deg, #F7FBFD 0%, #FFFFFF 100%);
       padding: 48px 0 64px;
-      min-height: calc(100svh - var(--header-h) - var(--bar-h));
-      display: flex;
-      align-items: center;
-    }
+          }
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -223,31 +206,10 @@
     }
     .card p, .step p { margin-top: 0.6rem; font-size: 0.98rem; }
 
-    /* How it works — numbered steps */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 48px;
-      counter-reset: step;
-    }
-    .step {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 32px 28px;
-      border: 1px solid var(--line);
-      position: relative;
-    }
-    .step .badge {
-      width: 44px; height: 44px;
-      border-radius: 50%;
-      background: var(--blue);
-      color: var(--white);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 1.1rem;
-    }
+    /* How it works */
+    .steps { max-width: 760px; margin: 40px auto 0; border-top: 1px solid var(--line); }
+    .step { display: grid; grid-template-columns: 110px 1fr; column-gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+    .step .label { grid-row: span 2; color: var(--blue); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 4px; }
 
     /* Why */
     .why-grid {
@@ -337,26 +299,9 @@
     .final-cta .email-note { margin-top: 1rem; font-size: 0.95rem; color: rgba(255,255,255,0.7); }
     .final-cta .email-note a { color: #C9E6F5; }
 
-    /* Sticky bottom bar */
-    .book-bar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 50;
-      background: var(--navy);
-      color: var(--white);
-      min-height: var(--bar-h);
-      display: flex;
-      align-items: center;
-    }
-    .book-bar .wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      width: min(1120px, calc(100% - 32px));
-    }
-    .book-bar p { color: var(--white); font-weight: 600; font-size: 1rem; }
-    .book-bar .btn { padding: 0.75rem 1.15rem; }
+    /* Candidates available now */
+    .talent-strip { background: var(--navy); color: var(--white); min-height: 64px; display: flex; align-items: center; }
+    .talent-strip p { color: var(--white); font-weight: 600; font-size: 1rem; }
 
     footer.site {
       background: var(--navy-deep);
@@ -382,7 +327,6 @@
     footer.site a:hover { text-decoration: underline; color: var(--white); }
 
     /* BUSY_OPTIN_v1: opt-in form, candidate preview search, tax pros scrolling across the bottom */
-    section { scroll-margin-top: var(--header-h); }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
     .find-box { max-width: 760px; margin: 32px auto 0; }
     .find-row { display: flex; gap: 10px; }
@@ -464,7 +408,6 @@
     .optin-done h3 { margin-bottom: 8px; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-    .book-bar { gap: 14px; padding-right: 16px; }
     .ticker { flex: 1; min-width: 0; overflow: hidden; position: relative; align-self: stretch; display: flex; align-items: center; }
     .ticker::after {
       content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 48px; pointer-events: none;
@@ -481,8 +424,7 @@
     .tick:hover { color: #C9E6F5; }
     .tick b { font-weight: 700; }
     .tick span { color: rgba(255,255,255,0.75); }
-    .book-bar .tick-static { padding: 0 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .book-bar > .btn { flex-shrink: 0; }
+    .talent-strip .tick-static { padding: 0 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     @media (prefers-reduced-motion: reduce) {
       .ticker-track { animation: none; }
       .ticker { overflow-x: auto; }
@@ -492,23 +434,21 @@
       :root { --header-h: 68px; }
       .res-grid { grid-template-columns: 1fr 1fr; }
       .logo img { height: 42px; }
-      .hero { padding: 24px 0 32px; min-height: 0; display: block; }
+      .hero { padding: 24px 0 32px; }
+      .header-nav a:not([href^="tel"]) { display: none; }
       .hero-grid, .why-grid, .cards-3, .cards-4, .steps, .quotes {
         grid-template-columns: 1fr;
       }
       .cards-4 { grid-template-columns: 1fr 1fr; }
       section { padding: 64px 0; }
-      .header-cta .btn { padding: 0.7rem 1rem; font-size: 0.92rem; }
     }
 
     @media (max-width: 560px) {
       .wrap { width: calc(100% - 28px); }
       .cards-4 { grid-template-columns: 1fr; }
       .hero p.sub { font-size: 1.02rem; }
-      .book-bar p { font-size: 0.88rem; }
+      .talent-strip p { font-size: 0.88rem; }
       .btn { width: 100%; }
-      .header-cta .btn { width: auto; }
-      .book-bar .btn { width: auto; }
       .res-grid, .optin-grid { grid-template-columns: 1fr; }
       .find-row { flex-direction: column; }
       .optin { padding: 20px; }
@@ -522,9 +462,12 @@
       <a class="logo" href="#top" aria-label="Staff Financial Group">
         <img src="img/busy-season-logo.png" alt="Staff Financial Group, powered by NorthPoint">
       </a>
-      <div class="header-cta">
-        <a class="btn" href="#contact">Get Started</a>
-      </div>
+      <nav class="header-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="tel:+14042500790">404-250-0790</a>
+      </nav>
     </div>
   </header>
 
@@ -561,6 +504,13 @@
         </div>
       </div>
     </section>
+
+  <div class="talent-strip">
+    <div class="ticker" id="taxTicker" aria-label="Tax professionals available now">
+      <p class="tick-static">Busy season is coming. Let’s build your tax team.</p>
+    </div>
+  </div>
+
 
     <section id="search">
       <div class="wrap">
@@ -650,17 +600,17 @@
         </div>
         <div class="steps">
           <article class="step">
-            <div class="badge" aria-hidden="true">1</div>
+            <p class="label">Step 1</p>
             <h3>Tell us what you need</h3>
             <p>Tell us the roles, timing, and whether you want Direct Hire, Contract, or both. A short note is enough to start.</p>
           </article>
           <article class="step">
-            <div class="badge" aria-hidden="true">2</div>
+            <p class="label">Step 2</p>
             <h3>Get a shortlist of five</h3>
             <p>We send a fast, curated shortlist of five vetted candidates — a Fab Five matched to your search, not a stack of unscreened résumés.</p>
           </article>
           <article class="step">
-            <div class="badge" aria-hidden="true">3</div>
+            <p class="label">Step 3</p>
             <h3>Interview and hire</h3>
             <p>You meet the people who fit. Then you hire Direct Hire or Contract, US-based or international, on the terms that work for your season.</p>
           </article>
@@ -777,13 +727,6 @@
       </div>
     </section>
   </main>
-
-  <div class="book-bar">
-    <div class="ticker" id="taxTicker" aria-label="Tax professionals available now">
-      <p class="tick-static">Busy season is coming. Let’s build your tax team.</p>
-    </div>
-    <a class="btn" href="#contact">Get Started</a>
-  </div>
 
   <footer class="site">
     <div class="wrap foot-grid">
