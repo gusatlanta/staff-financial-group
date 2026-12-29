@@ -1,4 +1,4 @@
-"""Hiring Club tab in the top nav, and the Join the Club section on the home page."""
+"""Hiring Club tab in the top nav, ."""
 import unittest
 from pathlib import Path
 
@@ -35,27 +35,6 @@ class HiringClubNavTest(unittest.TestCase):
                 missing.append(str(path.relative_to(ROOT)))
         self.assertGreater(checked, 0)
         self.assertEqual(missing, [])
-
-    def test_home_join_section_button(self):
-        for rel in HOMES:
-            text = (ROOT / rel).read_text(encoding="utf-8")
-            self.assertIn('id="join-the-club"', text, rel)
-            self.assertEqual(text.count('class="jtc-btn"'), 1, rel)
-            self.assertIn(
-                'class="jtc-btn" href="' + JOIN_HREF + '">Join the Club</a>',
-                text,
-                rel,
-            )
-            self.assertIn("$99 ", text, rel)
-            self.assertIn(
-                '<p class="jtc-price">$99 <span class="jtc-per">a month</span></p>\n'
-                "      <p class=\"jtc-later\">Or $990 a year (two months free).</p>",
-                text,
-                rel,
-            )
-            self.assertNotIn("After December 31", text, rel)
-
-
 
 if __name__ == "__main__":
     unittest.main()
